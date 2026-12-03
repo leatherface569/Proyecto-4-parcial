@@ -11,14 +11,14 @@ namespace Proyecto_4_parcial.Presentacion
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Nombre
         {
-            get { return txtNombre.Text; }
-            set { txtNombre.Text = value; }
+            get { return ucDatosPersona1.Nombre; }
+            set { ucDatosPersona1.Nombre = value; }
         }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Telefono
         {
-            get { return txtTelefono.Text; }
-            set { txtTelefono.Text = value; }
+            get { return ucDatosPersona1.Telefono; }
+            set { ucDatosPersona1.Telefono = value; }
         }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Correo
@@ -30,30 +30,8 @@ namespace Proyecto_4_parcial.Presentacion
         // Valida la captura antes de crear el objeto Cliente.
         public bool ValidarCampos()
         {
-            bool correcto = true;
+            bool correcto = ucDatosPersona1.ValidarCampos();
             errorProvider1.Clear();
-            if (string.IsNullOrWhiteSpace(txtNombre.Text))
-            {
-                errorProvider1.SetError(txtNombre, "El nombre es obligatorio.");
-                correcto = false;
-            }
-            if (string.IsNullOrWhiteSpace(txtTelefono.Text) || txtTelefono.Text.Length != 10)
-            {
-                errorProvider1.SetError(txtTelefono, "El teléfono debe tener 10 dígitos.");
-                correcto = false;
-            }
-            else
-            {
-                foreach (char caracter in txtTelefono.Text)
-                {
-                    if (!char.IsDigit(caracter))
-                    {
-                        errorProvider1.SetError(txtTelefono, "El teléfono solo puede contener números.");
-                        correcto = false;
-                        break;
-                    }
-                }
-            }
             if (string.IsNullOrWhiteSpace(txtCorreo.Text))
             {
                 errorProvider1.SetError(txtCorreo, "El correo es obligatorio.");
@@ -69,8 +47,7 @@ namespace Proyecto_4_parcial.Presentacion
 
         public void Limpiar()
         {
-            txtNombre.Clear();
-            txtTelefono.Clear();
+            ucDatosPersona1.Limpiar();
             txtCorreo.Clear();
             errorProvider1.Clear();
         }

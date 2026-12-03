@@ -104,5 +104,142 @@ namespace Proyecto_4_parcial.Datos
             Vehiculo vehiculo = ObtenerVehiculo(id);
             vehiculo.Activo = false;
         }
+
+        private List<Servicio> servicios = new List<Servicio>();
+        private int siguienteServicio = 1;
+
+        public List<Servicio> MostrarServicios()
+        {
+            List<Servicio> lista = new List<Servicio>();
+            foreach (Servicio registro in servicios)
+            {
+                if (registro.Activo) lista.Add(registro);
+            }
+            return lista;
+        }
+
+        public void GuardarServicio(Servicio registro)
+        {
+            if (registro.Id == 0)
+            {
+                registro.Id = siguienteServicio++;
+                servicios.Add(registro);
+            }
+            else
+            {
+                int posicion = BuscarPosicionServicio(registro.Id);
+                servicios[posicion] = registro;
+            }
+        }
+
+        private int BuscarPosicionServicio(int id)
+        {
+            for (int i = 0; i < servicios.Count; i++)
+            {
+                if (servicios[i].Id == id && servicios[i].Activo) return i;
+            }
+            throw new ArgumentException("El registro no existe o ya fue dado de baja.");
+        }
+
+        public Servicio ObtenerServicio(int id)
+        {
+            return servicios[BuscarPosicionServicio(id)];
+        }
+
+        public void EliminarServicio(int id)
+        {
+            Servicio registro = ObtenerServicio(id);
+            registro.Activo = false;
+        }
+
+
+        private List<Mecanico> mecanicos = new List<Mecanico>();
+        private int siguienteMecanico = 1;
+
+        public List<Mecanico> MostrarMecanicos()
+        {
+            List<Mecanico> lista = new List<Mecanico>();
+            foreach (Mecanico registro in mecanicos)
+            {
+                if (registro.Activo) lista.Add(registro);
+            }
+            return lista;
+        }
+
+        public void GuardarMecanico(Mecanico registro)
+        {
+            if (registro.Id == 0)
+            {
+                registro.Id = siguienteMecanico++;
+                mecanicos.Add(registro);
+            }
+            else
+            {
+                int posicion = BuscarPosicionMecanico(registro.Id);
+                mecanicos[posicion] = registro;
+            }
+        }
+
+        private int BuscarPosicionMecanico(int id)
+        {
+            for (int i = 0; i < mecanicos.Count; i++)
+            {
+                if (mecanicos[i].Id == id && mecanicos[i].Activo) return i;
+            }
+            throw new ArgumentException("El registro no existe o ya fue dado de baja.");
+        }
+
+        public Mecanico ObtenerMecanico(int id)
+        {
+            return mecanicos[BuscarPosicionMecanico(id)];
+        }
+
+        public void EliminarMecanico(int id)
+        {
+            Mecanico registro = ObtenerMecanico(id);
+            registro.Activo = false;
+        }
+
+
+        private List<OrdenServicio> ordenes = new List<OrdenServicio>();
+        private int siguienteOrden = 1;
+
+        public List<OrdenServicio> MostrarOrdenes()
+        {
+            List<OrdenServicio> lista = new List<OrdenServicio>();
+            foreach (OrdenServicio orden in ordenes) lista.Add(orden);
+            return lista;
+        }
+
+        public OrdenServicio ObtenerOrden(int id)
+        {
+            foreach (OrdenServicio orden in ordenes)
+            {
+                if (orden.Id == id) return orden;
+            }
+            throw new ArgumentException("La orden no existe.");
+        }
+
+        public void GuardarOrden(OrdenServicio orden)
+        {
+            if (orden.Id == 0)
+            {
+                orden.Id = siguienteOrden++;
+                ordenes.Add(orden);
+            }
+            else
+            {
+                for (int i = 0; i < ordenes.Count; i++)
+                {
+                    if (ordenes[i].Id == orden.Id)
+                    {
+                        ordenes[i] = orden;
+                        return;
+                    }
+                }
+                throw new ArgumentException("La orden no existe.");
+            }
+        }
+
     }
 }

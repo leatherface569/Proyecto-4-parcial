@@ -1,63 +1,49 @@
-﻿using System.Drawing;
-using System.Windows.Forms;
-namespace Proyecto_4_parcial.Presentacion
+﻿namespace Proyecto_4_parcial.Presentacion
 {
     partial class ucCliente
     {
         private System.ComponentModel.IContainer components = null;
+        private ucDatosPersona ucDatosPersona1;
         private ErrorProvider errorProvider1;
-        private TextBox txtNombre;
-        private Label lbltxtNombre;
-        private TextBox txtTelefono;
-        private Label lbltxtTelefono;
+        private Label lblCorreo;
         private TextBox txtCorreo;
-        private Label lbltxtCorreo;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
+
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            ucDatosPersona1 = new ucDatosPersona();
             errorProvider1 = new ErrorProvider(components);
-            txtNombre = new TextBox();
-            lbltxtNombre = new Label();
-            txtTelefono = new TextBox();
-            lbltxtTelefono = new Label();
+            lblCorreo = new Label();
             txtCorreo = new TextBox();
-            lbltxtCorreo = new Label();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
+            ucDatosPersona1.Name = "ucDatosPersona1";
+            ucDatosPersona1.Location = new Point(0, 0);
+            ucDatosPersona1.Size = new Size(515, 90);
+            ucDatosPersona1.TabIndex = 0;
             errorProvider1.ContainerControl = this;
-            lbltxtNombre.AutoSize = true;
-            lbltxtNombre.Location = new Point(20, 15);
-            lbltxtNombre.Text = "Nombre";
-            txtNombre.Name = "txtNombre";
-            txtNombre.Location = new Point(20, 40);
-            txtNombre.Size = new Size(225, 27);
-            Controls.Add(lbltxtNombre);
-            Controls.Add(txtNombre);
-            lbltxtTelefono.AutoSize = true;
-            lbltxtTelefono.Location = new Point(270, 15);
-            lbltxtTelefono.Text = "Teléfono (10)";
-            txtTelefono.Name = "txtTelefono";
-            txtTelefono.MaxLength = 10;
-            txtTelefono.Location = new Point(270, 40);
-            txtTelefono.Size = new Size(225, 27);
-            Controls.Add(lbltxtTelefono);
-            Controls.Add(txtTelefono);
-            lbltxtCorreo.AutoSize = true;
-            lbltxtCorreo.Location = new Point(520, 15);
-            lbltxtCorreo.Text = "Correo";
+            lblCorreo.Name = "lblCorreo";
+            lblCorreo.Text = "Correo:";
+            lblCorreo.AutoSize = true;
+            lblCorreo.Location = new Point(520, 15);
             txtCorreo.Name = "txtCorreo";
             txtCorreo.Location = new Point(520, 40);
-            txtCorreo.Size = new Size(225, 27);
-            Controls.Add(lbltxtCorreo);
+            txtCorreo.Size = new Size(285, 27);
+            txtCorreo.TabIndex = 1;
+            Controls.Add(ucDatosPersona1);
+            Controls.Add(lblCorreo);
             Controls.Add(txtCorreo);
             AutoScaleMode = AutoScaleMode.Font;
             Font = new Font("Segoe UI", 10F);
             Name = "ucCliente";
             Size = new Size(1020, 95);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

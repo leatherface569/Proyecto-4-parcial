@@ -5,18 +5,24 @@
         private MenuStrip menuPrincipal;
         private ToolStripMenuItem clientesMenu;
         private ToolStripMenuItem vehiculosMenu;
+        private ToolStripMenuItem serviciosMenu;
+        private ToolStripMenuItem mecanicosMenu;
+        private ToolStripMenuItem ordenesMenu;
         private void InitializeComponent()
         {
             menuPrincipal = new MenuStrip();
             clientesMenu = new ToolStripMenuItem();
             vehiculosMenu = new ToolStripMenuItem();
+            serviciosMenu = new ToolStripMenuItem();
+            mecanicosMenu = new ToolStripMenuItem();
+            ordenesMenu = new ToolStripMenuItem();
             menuPrincipal.SuspendLayout();
             SuspendLayout();
             // 
             // menuPrincipal
             // 
             menuPrincipal.ImageScalingSize = new Size(20, 20);
-            menuPrincipal.Items.AddRange(new ToolStripItem[] { clientesMenu, vehiculosMenu });
+            menuPrincipal.Items.AddRange(new ToolStripItem[] { clientesMenu, vehiculosMenu, serviciosMenu, mecanicosMenu, ordenesMenu });
             menuPrincipal.Location = new Point(0, 0);
             menuPrincipal.Name = "menuPrincipal";
             menuPrincipal.Size = new Size(1200, 28);
@@ -36,6 +42,15 @@
             vehiculosMenu.Text = "Vehículos";
             vehiculosMenu.Click += vehiculosMenu_Click;
             // 
+            serviciosMenu.Name = "serviciosMenu";
+            serviciosMenu.Text = "Servicios";
+            serviciosMenu.Click += serviciosMenu_Click;
+            mecanicosMenu.Name = "mecanicosMenu";
+            mecanicosMenu.Text = "Mecánicos";
+            mecanicosMenu.Click += mecanicosMenu_Click;
+            ordenesMenu.Name = "ordenesMenu";
+            ordenesMenu.Text = "Órdenes de servicio";
+            ordenesMenu.Click += ordenesMenu_Click;
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
