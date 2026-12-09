@@ -10,6 +10,7 @@ namespace Proyecto_4_parcial.Presentacion
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
 
+        //Constructor del formulario que inicializa los controles.
         public FrmClientes()
         {
             InitializeComponent();
@@ -17,24 +18,38 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns.Add("Nombre", "Nombre");
             dgvDatos.Columns.Add("Telefono", "Teléfono");
             dgvDatos.Columns.Add("Correo", "Correo");
+            dgvDatos.Columns.Add("Apellidos", "Apellidos");
+            dgvDatos.Columns.Add("Direccion", "Dirección");
+            dgvDatos.Columns["Id"].FillWeight = 45;
+            dgvDatos.Columns["Nombre"].FillWeight = 140;
+            dgvDatos.Columns["Apellidos"].FillWeight = 170;
+            dgvDatos.Columns["Telefono"].FillWeight = 130;
+            dgvDatos.Columns["Correo"].FillWeight = 230;
+            dgvDatos.Columns["Direccion"].FillWeight = 240;
+            dgvDatos.Columns["Apellidos"].DisplayIndex = 2;
+
         }
+        //Constructor del formulario que recibe el servicio de negocio.
         public FrmClientes(TallerServicio servicio) : this()
         {
             negocio = servicio;
         }
 
+        //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ucCliente1.ValidarCampos()) return;
+            if (!ValidarCampos()) return;
             try
             {
-                Cliente cliente = new Cliente(idSeleccionado, ucCliente1.Nombre.Trim(),
-                    ucCliente1.Telefono.Trim(), ucCliente1.Correo.Trim());
+                Cliente cliente = new Cliente(idSeleccionado, Nombre.Trim(),
+                    Telefono.Trim(), Correo.Trim());
+                cliente.Apellidos = Apellidos.Trim();
+                cliente.Direccion = Direccion.Trim();
                 negocio.GuardarCliente(cliente);
                 MessageBox.Show("Cliente guardado correctamente.");
                 idSeleccionado = 0;
-                ucCliente1.Limpiar();
-                dgvDatos.Rows.Clear();
+                LimpiarCampos();
+                btnMostrar_Click(sender, e);
             }
             catch (Exception ex)
             {
@@ -42,23 +57,28 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
+        //Boton para consultar los registros y mostrarlos en la tabla.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
-            dgvDatos.Rows.Clear();
-            foreach (Cliente cliente in negocio.ObtenerClientes())
+            try
             {
-                dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo);
+                dgvDatos.Rows.Clear();
+                foreach (Cliente cliente in negocio.ObtenerClientes())
+                {
+                    dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
+                }
             }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
+        //Boton para buscar clientes por nombre, teléfono, correo o ID.
         private void btnBuscar_Click(object sender, EventArgs e)
         {
             dgvDatos.Rows.Clear();
             try
             {
-                int id = Convert.ToInt32(txtBuscar.Text);
-                Cliente cliente = negocio.ObtenerCliente(id);
-                dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo);
+                foreach (Cliente cliente in negocio.BuscarClientes(txtBuscar.Text))
+                    dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
             }
             catch (Exception ex)
             {
@@ -66,6 +86,7 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
+        //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -73,9 +94,11 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
                 Cliente cliente = negocio.ObtenerCliente(idSeleccionado);
-                ucCliente1.Nombre = cliente.Nombre;
-                ucCliente1.Telefono = cliente.Telefono;
-                ucCliente1.Correo = cliente.Correo;
+                Nombre = cliente.Nombre;
+                Telefono = cliente.Telefono;
+                Correo = cliente.Correo;
+                Apellidos = cliente.Apellidos;
+                Direccion = cliente.Direccion;
             }
             catch (Exception ex)
             {
@@ -83,6 +106,7 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
+        //Boton para dar de baja el registro después de confirmar la operación.
         private void btnDarDeBaja_Click(object sender, EventArgs e)
         {
             try
@@ -93,8 +117,8 @@ namespace Proyecto_4_parcial.Presentacion
                 {
                     negocio.EliminarCliente(idSeleccionado);
                     idSeleccionado = 0;
-                    ucCliente1.Limpiar();
-                    dgvDatos.Rows.Clear();
+                    LimpiarCampos();
+                    btnMostrar_Click(sender, e);
                     MessageBox.Show("Cliente dado de baja correctamente.");
                 }
             }
@@ -104,14 +128,141 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
-        private void btnNuevo_Click(object sender, EventArgs e)
+        //Boton para limpiar la captura y quitar la selección actual.
+        private void btnBorrar_Click(object sender, EventArgs e)
         {
             idSeleccionado = 0;
-            ucCliente1.Limpiar();
+            LimpiarCampos();
+            txtBuscar.Clear();
+            dgvDatos.ClearSelection();
         }
+        //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();
         }
+
+
+
+        private string Nombre
+        {
+            get { return txtNombre.Text; }
+            set { txtNombre.Text = value; }
+        }
+        private string Telefono
+        {
+            get { return txtTelefono.Text; }
+            set { txtTelefono.Text = value; }
+        }
+        private string Correo
+        {
+            get { return txtCorreo.Text; }
+            set { txtCorreo.Text = value; }
+        }
+
+        // Valida la captura antes de crear el objeto Cliente.
+        private string Apellidos
+        {
+            get { return txtApellidos.Text; }
+            set { txtApellidos.Text = value; }
+        }
+
+        private string Direccion
+        {
+            get { return txtDireccion.Text; }
+            set { txtDireccion.Text = value; }
+        }
+
+        //Metodo para validar la captura y muestra los errores junto a los campos.
+        private bool ValidarCampos()
+        {
+            errorProvider1.Clear();
+            bool correcto = ValidarPersona();
+            if (string.IsNullOrWhiteSpace(txtDireccion.Text))
+            {
+                errorProvider1.SetError(txtDireccion, "Este dato es obligatorio.");
+                correcto = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtApellidos.Text))
+            {
+                errorProvider1.SetError(txtApellidos, "Este dato es obligatorio.");
+                correcto = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtCorreo.Text))
+            {
+                errorProvider1.SetError(txtCorreo, "El correo es obligatorio.");
+                correcto = false;
+            }
+            else if (!txtCorreo.Text.Contains("@") || !txtCorreo.Text.Contains("."))
+            {
+                errorProvider1.SetError(txtCorreo, "El correo no es válido.");
+                correcto = false;
+            }
+            return correcto;
+        }
+
+        //Metodo para limpiar los campos y restablece los valores de la captura.
+        private void LimpiarCampos()
+        {
+            LimpiarPersona();
+            txtCorreo.Clear();
+            txtApellidos.Clear();
+            txtDireccion.Clear();
+            errorProvider1.Clear();
+        }
+
+        //Metodo para validar el nombre y el teléfono capturados en el formulario.
+        private bool ValidarPersona()
+        {
+            bool correcto = true;
+            errorProvider1.Clear();
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
+                errorProvider1.SetError(txtNombre, "El nombre es obligatorio.");
+                correcto = false;
+            }
+            if (txtTelefono.Text.Length != 10)
+            {
+                errorProvider1.SetError(txtTelefono, "El teléfono debe tener 10 dígitos.");
+                correcto = false;
+            }
+            else
+            {
+                foreach (char numero in txtTelefono.Text)
+                {
+                    if (!char.IsDigit(numero))
+                    {
+                        errorProvider1.SetError(txtTelefono, "El teléfono solo admite números.");
+                        correcto = false;
+                        break;
+                    }
+                }
+            }
+            return correcto;
+        }
+        //Metodo para limpiar los campos de nombre y teléfono.
+        private void LimpiarPersona()
+        {
+            txtNombre.Clear();
+            txtTelefono.Clear();
+            errorProvider1.Clear();
+        }
+
+
+        //Boton para consultar los vehículos y las órdenes del cliente seleccionado.
+        private void btnHistorial_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                negocio.ObtenerCliente(idSeleccionado);
+                FrmHistorialCliente formulario = new FrmHistorialCliente(negocio, idSeleccionado);
+                formulario.MdiParent = MdiParent;
+                formulario.Show();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+        }
+
     }
 }

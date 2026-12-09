@@ -1,243 +1,641 @@
-﻿using Proyecto_4_parcial.Modelos;
+﻿using Microsoft.EntityFrameworkCore;
+using Proyecto_4_parcial.Data;
+using Proyecto_4_parcial.Modelos;
 
 namespace Proyecto_4_parcial.Datos
 {
-    public class TallerDatos
+    public class TallerDatos : ITallerDatos
     {
-        private List<Cliente> clientes = new List<Cliente>();
-        private List<Vehiculo> vehiculos = new List<Vehiculo>();
-        private int siguienteCliente = 1;
-        private int siguienteVehiculo = 1;
 
+        //Metodo para obtener la lista de clientes.
         public List<Cliente> MostrarClientes()
         {
-            List<Cliente> lista = new List<Cliente>();
-            foreach (Cliente cliente in clientes)
+            using (AppDbContext context = new AppDbContext())
             {
-                if (cliente.Activo) lista.Add(cliente);
-            }
-            return lista;
-        }
-
-        public List<Vehiculo> MostrarVehiculos()
-        {
-            List<Vehiculo> lista = new List<Vehiculo>();
-            foreach (Vehiculo vehiculo in vehiculos)
-            {
-                if (vehiculo.Activo) lista.Add(vehiculo);
-            }
-            return lista;
-        }
-
-        public void GuardarCliente(Cliente cliente)
-        {
-            if (cliente == null)
-            {
-                throw new ArgumentException("No se recibieron los datos del cliente.");
-            }
-            if (cliente.Id == 0)
-            {
-                cliente.Id = siguienteCliente++;
-                clientes.Add(cliente);
-            }
-            else
-            {
-                int posicion = BuscarPosicionCliente(cliente.Id);
-                clientes[posicion] = cliente;
+                return context.Clientes.Where(registro => registro.Activo).OrderBy(registro => registro.Id).ToList();
             }
         }
 
-        public void GuardarVehiculo(Vehiculo vehiculo)
-        {
-            if (vehiculo == null)
-            {
-                throw new ArgumentException("No se recibieron los datos del vehículo.");
-            }
-            if (vehiculo.Id == 0)
-            {
-                vehiculo.Id = siguienteVehiculo++;
-                vehiculos.Add(vehiculo);
-            }
-            else
-            {
-                int posicion = BuscarPosicionVehiculo(vehiculo.Id);
-                vehiculos[posicion] = vehiculo;
-            }
-        }
-
-        private int BuscarPosicionCliente(int id)
-        {
-            for (int i = 0; i < clientes.Count; i++)
-            {
-                if (clientes[i].Id == id && clientes[i].Activo) return i;
-            }
-            throw new ArgumentException("El cliente no existe o ya fue dado de baja.");
-        }
-
-        private int BuscarPosicionVehiculo(int id)
-        {
-            for (int i = 0; i < vehiculos.Count; i++)
-            {
-                if (vehiculos[i].Id == id && vehiculos[i].Activo) return i;
-            }
-            throw new ArgumentException("El vehículo no existe o ya fue dado de baja.");
-        }
-
+        //Metodo para consultar cliente.
         public Cliente ObtenerCliente(int id)
         {
-            return clientes[BuscarPosicionCliente(id)];
+            using (AppDbContext context = new AppDbContext())
+            {
+                Cliente registro = context.Clientes.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                return registro;
+            }
         }
 
-        public Vehiculo ObtenerVehiculo(int id)
+        //Metodo para guardar cliente.
+        public void GuardarCliente(Cliente registro)
         {
-            return vehiculos[BuscarPosicionVehiculo(id)];
+            using (AppDbContext context = new AppDbContext())
+            {
+                if (registro.Id == 0) context.Clientes.Add(registro);
+                else
+                {
+                    Cliente guardado = context.Clientes.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
+                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    guardado.Nombre = registro.Nombre;
+                    guardado.Apellidos = registro.Apellidos;
+                    guardado.Telefono = registro.Telefono;
+                    guardado.Correo = registro.Correo;
+                    guardado.Direccion = registro.Direccion;
+                }
+                context.SaveChanges();
+            }
         }
 
+        //Metodo para dar de baja cliente.
         public void EliminarCliente(int id)
         {
-            Cliente cliente = ObtenerCliente(id);
-            cliente.Activo = false;
-        }
-
-        public void EliminarVehiculo(int id)
-        {
-            Vehiculo vehiculo = ObtenerVehiculo(id);
-            vehiculo.Activo = false;
-        }
-
-        private List<Servicio> servicios = new List<Servicio>();
-        private int siguienteServicio = 1;
-
-        public List<Servicio> MostrarServicios()
-        {
-            List<Servicio> lista = new List<Servicio>();
-            foreach (Servicio registro in servicios)
+            using (AppDbContext context = new AppDbContext())
             {
-                if (registro.Activo) lista.Add(registro);
-            }
-            return lista;
-        }
-
-        public void GuardarServicio(Servicio registro)
-        {
-            if (registro.Id == 0)
-            {
-                registro.Id = siguienteServicio++;
-                servicios.Add(registro);
-            }
-            else
-            {
-                int posicion = BuscarPosicionServicio(registro.Id);
-                servicios[posicion] = registro;
+                Cliente registro = context.Clientes.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                registro.Activo = false;
+                context.SaveChanges();
             }
         }
 
-        private int BuscarPosicionServicio(int id)
+        //Metodo para obtener la lista de vehículos.
+        public List<Vehiculo> MostrarVehiculos()
         {
-            for (int i = 0; i < servicios.Count; i++)
+            using (AppDbContext context = new AppDbContext())
             {
-                if (servicios[i].Id == id && servicios[i].Activo) return i;
-            }
-            throw new ArgumentException("El registro no existe o ya fue dado de baja.");
-        }
-
-        public Servicio ObtenerServicio(int id)
-        {
-            return servicios[BuscarPosicionServicio(id)];
-        }
-
-        public void EliminarServicio(int id)
-        {
-            Servicio registro = ObtenerServicio(id);
-            registro.Activo = false;
-        }
-
-
-        private List<Mecanico> mecanicos = new List<Mecanico>();
-        private int siguienteMecanico = 1;
-
-        public List<Mecanico> MostrarMecanicos()
-        {
-            List<Mecanico> lista = new List<Mecanico>();
-            foreach (Mecanico registro in mecanicos)
-            {
-                if (registro.Activo) lista.Add(registro);
-            }
-            return lista;
-        }
-
-        public void GuardarMecanico(Mecanico registro)
-        {
-            if (registro.Id == 0)
-            {
-                registro.Id = siguienteMecanico++;
-                mecanicos.Add(registro);
-            }
-            else
-            {
-                int posicion = BuscarPosicionMecanico(registro.Id);
-                mecanicos[posicion] = registro;
+                return context.Vehiculos.Where(registro => registro.Activo).OrderBy(registro => registro.Id).ToList();
             }
         }
 
-        private int BuscarPosicionMecanico(int id)
+        //Metodo para consultar vehículo.
+        public Vehiculo ObtenerVehiculo(int id)
         {
-            for (int i = 0; i < mecanicos.Count; i++)
+            using (AppDbContext context = new AppDbContext())
             {
-                if (mecanicos[i].Id == id && mecanicos[i].Activo) return i;
+                Vehiculo registro = context.Vehiculos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                return registro;
             }
-            throw new ArgumentException("El registro no existe o ya fue dado de baja.");
         }
 
-        public Mecanico ObtenerMecanico(int id)
+        //Metodo para guardar vehículo.
+        public void GuardarVehiculo(Vehiculo registro)
         {
-            return mecanicos[BuscarPosicionMecanico(id)];
-        }
-
-        public void EliminarMecanico(int id)
-        {
-            Mecanico registro = ObtenerMecanico(id);
-            registro.Activo = false;
-        }
-
-
-        private List<OrdenServicio> ordenes = new List<OrdenServicio>();
-        private int siguienteOrden = 1;
-
-        public List<OrdenServicio> MostrarOrdenes()
-        {
-            List<OrdenServicio> lista = new List<OrdenServicio>();
-            foreach (OrdenServicio orden in ordenes) lista.Add(orden);
-            return lista;
-        }
-
-        public OrdenServicio ObtenerOrden(int id)
-        {
-            foreach (OrdenServicio orden in ordenes)
+            using (AppDbContext context = new AppDbContext())
             {
-                if (orden.Id == id) return orden;
-            }
-            throw new ArgumentException("La orden no existe.");
-        }
-
-        public void GuardarOrden(OrdenServicio orden)
-        {
-            if (orden.Id == 0)
-            {
-                orden.Id = siguienteOrden++;
-                ordenes.Add(orden);
-            }
-            else
-            {
-                for (int i = 0; i < ordenes.Count; i++)
+                if (registro.Id == 0) context.Vehiculos.Add(registro);
+                else
                 {
-                    if (ordenes[i].Id == orden.Id)
+                    Vehiculo guardado = context.Vehiculos.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
+                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    //Al cambiar el tipo se conserva el Id del vehículo y sus relaciones con las órdenes.
+                    if (guardado.Tipo != registro.Tipo)
                     {
-                        ordenes[i] = orden;
+                        int? puertas = registro is Automovil ? registro.Caracteristica : null;
+                        int? cilindrada = registro is Motocicleta ? registro.Caracteristica : null;
+                        int? carga = registro is Camioneta ? registro.Caracteristica : null;
+                        context.Database.ExecuteSqlInterpolated($@"UPDATE dbo.Vehiculos SET
+                            IdCliente={registro.ClienteId}, TipoVehiculo={registro.Tipo},
+                            NumeroSerie={registro.NumeroSerie}, Placa={registro.Placa}, Marca={registro.Marca},
+                            Modelo={registro.Modelo}, Anio={registro.Anio}, Kilometraje={registro.Kilometraje},
+                            NumeroPuertas={puertas}, Cilindrada={cilindrada}, CapacidadCargaKg={carga}
+                            WHERE IdVehiculo={registro.Id} AND Activo=1");
                         return;
                     }
+                    guardado.ActualizarDatos(registro.ClienteId, registro.NumeroSerie, registro.Placa,
+                        registro.Marca, registro.Modelo, registro.Anio, registro.Kilometraje);
+                    guardado.CambiarCaracteristica(registro.Caracteristica);
                 }
-                throw new ArgumentException("La orden no existe.");
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para dar de baja vehículo.
+        public void EliminarVehiculo(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                Vehiculo registro = context.Vehiculos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                registro.Activo = false;
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para obtener la lista de servicios.
+        public List<Servicio> MostrarServicios()
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                return context.Servicios.Where(registro => registro.Activo).OrderBy(registro => registro.Id).ToList();
+            }
+        }
+
+        //Metodo para consultar servicio.
+        public Servicio ObtenerServicio(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                Servicio registro = context.Servicios.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                return registro;
+            }
+        }
+
+        //Metodo para guardar servicio.
+        public void GuardarServicio(Servicio registro)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                if (registro.Id == 0) context.Servicios.Add(registro);
+                else
+                {
+                    Servicio guardado = context.Servicios.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
+                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    guardado.Nombre = registro.Nombre;
+                    guardado.Descripcion = registro.Descripcion;
+                    guardado.Precio = registro.Precio;
+                    guardado.DuracionEstimadaMinutos = registro.DuracionEstimadaMinutos;
+                }
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para dar de baja servicio.
+        public void EliminarServicio(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                Servicio registro = context.Servicios.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                registro.Activo = false;
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para obtener la lista de mecánicos.
+        public List<Mecanico> MostrarMecanicos()
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                return context.Mecanicos.Where(registro => registro.Activo).OrderBy(registro => registro.Id).ToList();
+            }
+        }
+
+        //Metodo para consultar mecánico.
+        public Mecanico ObtenerMecanico(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                Mecanico registro = context.Mecanicos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                return registro;
+            }
+        }
+
+        //Metodo para guardar mecánico.
+        public void GuardarMecanico(Mecanico registro)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                if (registro.Id == 0) context.Mecanicos.Add(registro);
+                else
+                {
+                    Mecanico guardado = context.Mecanicos.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
+                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    guardado.Nombre = registro.Nombre;
+                    guardado.Telefono = registro.Telefono;
+                    guardado.Especialidad = registro.Especialidad;
+                    registro.FechaContratacion = guardado.FechaContratacion;
+                }
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para dar de baja mecánico.
+        public void EliminarMecanico(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                Mecanico registro = context.Mecanicos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
+                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                registro.Activo = false;
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para obtener los cambios de estado registrados para la orden.
+        public List<HistorialEstadoOrden> HistorialOrden(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+                return context.HistorialEstados.Where(historial => historial.OrdenId == id)
+                    .OrderBy(historial => historial.FechaCambio).ThenBy(historial => historial.Id).ToList();
+        }
+
+        //Metodo para obtener la lista de órdenes.
+        public List<OrdenServicio> MostrarOrdenes()
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                List<OrdenServicio> ordenes = context.Ordenes.OrderBy(orden => orden.Id).ToList();
+                CargarDetalles(context, ordenes);
+                return ordenes;
+            }
+        }
+
+        //Metodo para consultar orden.
+        public OrdenServicio ObtenerOrden(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                OrdenServicio orden = context.Ordenes.FirstOrDefault(orden => orden.Id == id);
+                if (orden == null) throw new ArgumentException("La orden no existe.");
+                List<OrdenServicio> ordenes = new List<OrdenServicio>();
+                ordenes.Add(orden);
+                CargarDetalles(context, ordenes);
+                return orden;
+            }
+        }
+
+        //Metodo para cargar los servicios, los nombres y el total de refacciones de las órdenes.
+        private void CargarDetalles(AppDbContext context, List<OrdenServicio> ordenes)
+        {
+            List<int> ids = new List<int>();
+            foreach (OrdenServicio orden in ordenes) ids.Add(orden.Id);
+            List<DetalleOrdenServicio> detalles = context.OrdenServicios.Where(detalle => ids.Contains(detalle.OrdenId)).ToList();
+            List<Servicio> servicios = context.Servicios.ToList();
+            List<Vehiculo> vehiculos = context.Vehiculos.ToList();
+            List<Cliente> clientes = context.Clientes.ToList();
+            List<Mecanico> mecanicos = context.Mecanicos.ToList();
+            List<TotalRefaccionesDTO> refacciones = context.TotalRefacciones.FromSqlRaw(
+                "SELECT IdOrden, SUM(Cantidad * PrecioUnitario) AS Total FROM dbo.OrdenRefacciones GROUP BY IdOrden").ToList();
+            foreach (OrdenServicio orden in ordenes)
+            {
+                foreach (Vehiculo vehiculo in vehiculos)
+                {
+                    if (vehiculo.Id == orden.VehiculoId)
+                    {
+                        orden.ClienteId = vehiculo.ClienteId;
+                        orden.DatosVehiculo = vehiculo.Placa + " · " + vehiculo.Marca + " " + vehiculo.Modelo;
+                    }
+                }
+                foreach (Cliente cliente in clientes)
+                {
+                    if (cliente.Id == orden.ClienteId) orden.NombreCliente = cliente.Nombre + " " + cliente.Apellidos;
+                }
+                foreach (Mecanico mecanico in mecanicos)
+                {
+                    if (mecanico.Id == orden.MecanicoId) orden.NombreMecanico = mecanico.Nombre;
+                }
+                orden.LimpiarServicios();
+                foreach (DetalleOrdenServicio detalle in detalles)
+                {
+                    if (detalle.OrdenId == orden.Id)
+                    {
+                        foreach (Servicio servicio in servicios)
+                        {
+                            if (servicio.Id == detalle.ServicioId) detalle.Nombre = servicio.Nombre;
+                        }
+                        orden.AgregarServicio(detalle);
+                    }
+                }
+                foreach (TotalRefaccionesDTO refaccion in refacciones)
+                {
+                    if (refaccion.IdOrden == orden.Id) orden.TotalRefacciones = refaccion.Total;
+                }
+            }
+        }
+
+        //Metodo para guardar orden.
+        public void GuardarOrden(OrdenServicio orden, string usuario)
+        {
+            using (AppDbContext context = new AppDbContext())
+            //Los cambios se confirman juntos; una excepción impide guardar una operación incompleta.
+            using (var transaccion = context.Database.BeginTransaction())
+            {
+                bool nueva = orden.Id == 0;
+                if (nueva)
+                {
+                    orden.FechaAutorizacion = orden.Autorizada ? DateTime.Now : null;
+                    context.Ordenes.Add(orden);
+                }
+                else
+                {
+                    OrdenServicio guardada = context.Ordenes.FirstOrDefault(dato => dato.Id == orden.Id);
+                    if (guardada == null) throw new ArgumentException("La orden no existe.");
+                    if (guardada.Estado == "Terminada" || guardada.Estado == "Entregada" || guardada.Estado == "Cancelada")
+                        throw new ArgumentException("No se puede modificar una orden cerrada.");
+                    guardada.VehiculoId = orden.VehiculoId;
+                    guardada.MecanicoId = orden.MecanicoId;
+                    guardada.Fecha = orden.Fecha;
+                    guardada.FechaEstimadaEntrega = orden.FechaEstimadaEntrega;
+                    guardada.KilometrajeIngreso = orden.KilometrajeIngreso;
+                    guardada.Descripcion = orden.Descripcion;
+                    guardada.Diagnostico = orden.Diagnostico;
+                    guardada.Autorizada = orden.Autorizada;
+                    if (orden.Autorizada && guardada.FechaAutorizacion == null) guardada.FechaAutorizacion = DateTime.Now;
+                    if (!orden.Autorizada) guardada.FechaAutorizacion = null;
+                    List<DetalleOrdenServicio> anteriores = context.OrdenServicios.Where(detalle => detalle.OrdenId == orden.Id).ToList();
+                    context.OrdenServicios.RemoveRange(anteriores);
+                }
+                context.SaveChanges();
+                foreach (DetalleOrdenServicio detalle in orden.Servicios)
+                {
+                    detalle.OrdenId = orden.Id;
+                    context.OrdenServicios.Add(detalle);
+                }
+                if (nueva)
+                {
+                    HistorialEstadoOrden historial = new HistorialEstadoOrden();
+                    historial.OrdenId = orden.Id;
+                    historial.EstadoNuevo = "Recibida";
+                    historial.UsuarioCambio = usuario;
+                    context.HistorialEstados.Add(historial);
+                }
+                if (!context.Asignaciones.Any(a => a.OrdenId == orden.Id && a.MecanicoId == orden.MecanicoId))
+                {
+                    AsignacionMecanico asignacion = new AsignacionMecanico();
+                    asignacion.OrdenId = orden.Id;
+                    asignacion.MecanicoId = orden.MecanicoId;
+                    asignacion.ActividadRealizada = "Responsable de la orden";
+                    context.Asignaciones.Add(asignacion);
+                }
+                context.SaveChanges();
+                transaccion.Commit();
+            }
+        }
+
+        //Metodo para cambiar el estado de la orden respetando las transiciones permitidas.
+        public void CambiarEstadoOrden(int id, string estadoAnterior, string estadoNuevo, string usuario)
+        {
+            using (AppDbContext context = new AppDbContext())
+            //Los cambios se confirman juntos; una excepción impide guardar una operación incompleta.
+            using (var transaccion = context.Database.BeginTransaction())
+            {
+                OrdenServicio orden = context.Ordenes.FirstOrDefault(o => o.Id == id);
+                if (orden == null || orden.Estado != estadoAnterior) throw new ArgumentException("Vuelve a consultar el estado de la orden.");
+                if (estadoNuevo == "Cancelada") context.Database.ExecuteSqlRaw("EXEC dbo.sp_CancelarOrden @IdOrden={0}", id);
+                else context.Database.ExecuteSqlRaw("EXEC dbo.sp_CambiarEstadoOrden @IdOrden={0}, @EstadoNuevo={1}", id, estadoNuevo);
+                HistorialEstadoOrden historial = context.HistorialEstados.Where(h => h.OrdenId == id).OrderByDescending(h => h.Id).First();
+                historial.UsuarioCambio = usuario;
+                context.SaveChanges();
+                transaccion.Commit();
+            }
+        }
+
+        //Metodo para buscar clientes.
+        public List<Cliente> BuscarClientes(string texto)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                int id = 0;
+                int.TryParse(texto, out id);
+                return context.Clientes.Where(c => c.Activo && (c.Id == id || c.Nombre.Contains(texto) || c.Apellidos.Contains(texto) || c.Telefono.Contains(texto) || c.Correo.Contains(texto))).OrderBy(c => c.Id).ToList();
+            }
+        }
+
+        //Metodo para obtener los vehículos del cliente, incluyendo los dados de baja.
+        public List<Vehiculo> HistorialVehiculosCliente(int id)
+        {
+            using (AppDbContext context = new AppDbContext()) return context.Vehiculos.Where(v => v.ClienteId == id).OrderBy(v => v.Id).ToList();
+        }
+
+        //Metodo para obtener las órdenes de los vehículos del cliente con sus detalles.
+        public List<OrdenServicio> HistorialOrdenesCliente(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                List<int> vehiculos = context.Vehiculos.Where(v => v.ClienteId == id).Select(v => v.Id).ToList();
+                List<OrdenServicio> ordenes = context.Ordenes.Where(o => vehiculos.Contains(o.VehiculoId)).OrderBy(o => o.Id).ToList();
+                CargarDetalles(context, ordenes);
+                return ordenes;
+            }
+        }
+
+        //Metodo para consultar las órdenes abiertas en las que participa el mecánico.
+        public List<OrdenServicio> CargaMecanico(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                List<int> asignadas = context.Asignaciones.Where(a => a.MecanicoId == id).Select(a => a.OrdenId).ToList();
+                List<OrdenServicio> ordenes = context.Ordenes.Where(o => (o.MecanicoId == id || asignadas.Contains(o.Id)) && o.Estado != "Terminada" && o.Estado != "Entregada" && o.Estado != "Cancelada").OrderBy(o => o.Id).ToList();
+                CargarDetalles(context, ordenes);
+                return ordenes;
+            }
+        }
+
+        //Metodo para asignar el mecánico a una orden abierta o actualiza su actividad.
+        public void AsignarMecanico(int ordenId, int mecanicoId, string actividad)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                OrdenServicio orden = context.Ordenes.FirstOrDefault(o => o.Id == ordenId);
+                if (orden == null || orden.Estado == "Terminada" || orden.Estado == "Entregada" || orden.Estado == "Cancelada") throw new ArgumentException("Selecciona una orden abierta.");
+                AsignacionMecanico asignacion = context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
+                if (asignacion == null)
+                {
+                    asignacion = new AsignacionMecanico();
+                    asignacion.OrdenId = ordenId;
+                    asignacion.MecanicoId = mecanicoId;
+                    context.Asignaciones.Add(asignacion);
+                }
+                asignacion.ActividadRealizada = actividad;
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para consultar la actividad y las horas del mecánico en una orden.
+        public AsignacionMecanico ObtenerAsignacion(int ordenId, int mecanicoId)
+        {
+            using (AppDbContext context = new AppDbContext()) return context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
+        }
+
+        //Metodo para guardar el diagnóstico, las horas y la actividad del mecánico asignado.
+        public void GuardarTrabajo(int ordenId, int mecanicoId, string diagnostico, decimal horas, string actividad)
+        {
+            using (AppDbContext context = new AppDbContext())
+            //Los cambios se confirman juntos; una excepción impide guardar una operación incompleta.
+            using (var transaccion = context.Database.BeginTransaction())
+            {
+                OrdenServicio orden = context.Ordenes.FirstOrDefault(o => o.Id == ordenId);
+                if (orden == null || orden.Estado == "Terminada" || orden.Estado == "Entregada" || orden.Estado == "Cancelada") throw new ArgumentException("La orden ya no admite cambios.");
+                AsignacionMecanico asignacion = context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
+                if (asignacion == null) throw new ArgumentException("La orden no está asignada a este mecánico.");
+                orden.Diagnostico = diagnostico;
+                asignacion.HorasTrabajadas = horas;
+                asignacion.ActividadRealizada = actividad;
+                context.SaveChanges();
+                transaccion.Commit();
+            }
+        }
+
+        //Metodo para consultar categorías.
+        public List<CategoriaRefaccion> ObtenerCategorias()
+        {
+            using (AppDbContext context = new AppDbContext()) return context.Categorias.OrderBy(c => c.Nombre).ToList();
+        }
+
+        //Metodo para consultar refacciones.
+        public List<Refaccion> ObtenerRefacciones()
+        {
+            using (AppDbContext context = new AppDbContext()) return context.Refacciones.Where(r => r.Activo).OrderBy(r => r.Id).ToList();
+        }
+
+        //Metodo para guardar categoría.
+        public void GuardarCategoria(CategoriaRefaccion categoria)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                if (context.Categorias.Any(c => c.Nombre == categoria.Nombre && c.Id != categoria.Id)) throw new ArgumentException("La categoría ya existe.");
+                if (categoria.Id == 0) context.Categorias.Add(categoria);
+                else
+                {
+                    CategoriaRefaccion guardada = context.Categorias.Find(categoria.Id);
+                    if (guardada == null) throw new ArgumentException("La categoría no existe.");
+                    guardada.Nombre = categoria.Nombre;
+                    guardada.Descripcion = categoria.Descripcion;
+                }
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para guardar refacción.
+        public void GuardarRefaccion(Refaccion refaccion)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                if (!context.Categorias.Any(c => c.Id == refaccion.CategoriaId)) throw new ArgumentException("Selecciona una categoría registrada.");
+                if (refaccion.Id == 0)
+                {
+                    refaccion.Stock = 0;
+                    context.Refacciones.Add(refaccion);
+                }
+                else
+                {
+                    Refaccion guardada = context.Refacciones.FirstOrDefault(r => r.Id == refaccion.Id && r.Activo);
+                    if (guardada == null) throw new ArgumentException("La refacción no existe.");
+                    guardada.Nombre = refaccion.Nombre;
+                    guardada.Marca = refaccion.Marca;
+                    guardada.CategoriaId = refaccion.CategoriaId;
+                    guardada.PrecioCompra = refaccion.PrecioCompra;
+                    guardada.PrecioVenta = refaccion.PrecioVenta;
+                    guardada.StockMinimo = refaccion.StockMinimo;
+                }
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para dar de baja refacción.
+        public void EliminarRefaccion(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                Refaccion refaccion = context.Refacciones.FirstOrDefault(r => r.Id == id && r.Activo);
+                if (refaccion == null) throw new ArgumentException("La refacción no existe.");
+                if (refaccion.Stock != 0) throw new ArgumentException("Registra la salida de las existencias antes de darla de baja.");
+                refaccion.Activo = false;
+                context.SaveChanges();
+            }
+        }
+
+        //Metodo para registrar una entrada o salida de inventario mediante el procedimiento de SQL Server.
+        public void RegistrarMovimiento(int id, int cantidad, string motivo)
+        {
+            using (AppDbContext context = new AppDbContext()) context.Database.ExecuteSqlRaw("EXEC dbo.sp_RegistrarMovimiento @IdRefaccion={0}, @Cantidad={1}, @Motivo={2}", id, cantidad, motivo);
+        }
+
+        //Metodo para agregar una refacción a la orden y descuenta las existencias mediante SQL Server.
+        public void AgregarRefaccionOrden(int ordenId, int refaccionId, int cantidad)
+        {
+            using (AppDbContext context = new AppDbContext()) context.Database.ExecuteSqlRaw("EXEC dbo.sp_AgregarRefaccion @IdOrden={0}, @IdRefaccion={1}, @Cantidad={2}", ordenId, refaccionId, cantidad);
+        }
+
+        //Metodo para registrar el pago mediante SQL Server, que valida el saldo pendiente.
+        public void RegistrarPago(int ordenId, decimal importe)
+        {
+            using (AppDbContext context = new AppDbContext()) context.Database.ExecuteSqlRaw("EXEC dbo.sp_RegistrarPago @IdOrden={0}, @Importe={1}", ordenId, importe);
+        }
+
+        //Metodo para obtener las refacciones utilizadas en la orden con sus nombres y precios.
+        public List<OrdenRefaccion> RefaccionesOrden(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                List<OrdenRefaccion> detalles = context.OrdenRefacciones.Where(r => r.OrdenId == id).ToList();
+                List<Refaccion> refacciones = context.Refacciones.ToList();
+                foreach (OrdenRefaccion detalle in detalles)
+                    foreach (Refaccion refaccion in refacciones)
+                        if (refaccion.Id == detalle.RefaccionId) detalle.NombreRefaccion = refaccion.Nombre;
+                return detalles;
+            }
+        }
+
+        //Metodo para obtener los mecánicos asignados a la orden y las actividades realizadas.
+        public List<AsignacionMecanico> MecanicosOrden(int id)
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                List<AsignacionMecanico> asignaciones = context.Asignaciones.Where(a => a.OrdenId == id).ToList();
+                List<Mecanico> mecanicos = context.Mecanicos.ToList();
+                foreach (AsignacionMecanico asignacion in asignaciones)
+                    foreach (Mecanico mecanico in mecanicos)
+                        if (mecanico.Id == asignacion.MecanicoId) asignacion.NombreMecanico = mecanico.Nombre;
+                return asignaciones;
+            }
+        }
+
+        //Metodo para obtener los pagos registrados para la orden.
+        public List<Pago> PagosOrden(int id)
+        {
+            using (AppDbContext context = new AppDbContext()) return context.Pagos.Where(p => p.OrdenId == id).OrderBy(p => p.Id).ToList();
+        }
+
+        //Metodo para ejecutar la consulta del reporte seleccionado.
+        public List<FilaReporte> ConsultarReporte(string tipo, int id)
+        {
+            string sql;
+            switch (tipo)
+            {
+                case "Historial por vehículo":
+                    sql = "SELECT IdOrden Id, Cliente Nombre, Placa Detalle, 1 Cantidad, COALESCE(TotalOrden,0) Importe, CAST(0 AS decimal(10,2)) Saldo, Estado, FechaIngreso Fecha FROM dbo.vw_ResumenOrdenes WHERE IdVehiculo={0} ORDER BY FechaIngreso DESC";
+                    break;
+                case "Órdenes activas":
+                    sql = "SELECT IdOrden Id, Cliente Nombre, CONCAT(Placa,N' - ',Mecanico) Detalle, 1 Cantidad, COALESCE(TotalOrden,0) Importe, CAST(0 AS decimal(10,2)) Saldo, Estado, FechaIngreso Fecha FROM dbo.vw_ResumenOrdenes WHERE Estado NOT IN (N'Terminada',N'Entregada',N'Cancelada') ORDER BY IdOrden";
+                    break;
+                case "Stock bajo":
+                    sql = "SELECT IdRefaccion Id, NombreRefaccion Nombre, NombreCategoria Detalle, Stock Cantidad, CAST(0 AS decimal(10,2)) Importe, CAST(0 AS decimal(10,2)) Saldo, EstadoInventario Estado, CAST(NULL AS datetime) Fecha FROM dbo.vw_InventarioRefacciones WHERE Stock<=StockMinimo ORDER BY Stock";
+                    break;
+                case "Servicios frecuentes":
+                    sql = "SELECT s.IdServicio Id, s.NombreServicio Nombre, s.Descripcion Detalle, SUM(d.Cantidad) Cantidad, SUM(d.Cantidad*d.PrecioAplicado-d.Descuento) Importe, CAST(0 AS decimal(10,2)) Saldo, N'' Estado, CAST(NULL AS datetime) Fecha FROM dbo.Servicios s JOIN dbo.OrdenServicios d ON d.IdServicio=s.IdServicio JOIN dbo.OrdenesServicio o ON o.IdOrden=d.IdOrden WHERE o.Estado<>N'Cancelada' GROUP BY s.IdServicio,s.NombreServicio,s.Descripcion ORDER BY SUM(d.Cantidad) DESC";
+                    break;
+                case "Productividad de mecánicos":
+                    sql = "SELECT p.IdMecanico Id, p.NombreCompleto Nombre, CONCAT(N'Servicios: ',p.Servicios) Detalle, p.Ordenes Cantidad, CAST(p.Horas AS decimal(18,2)) Importe, CAST(p.ImporteAsociado AS decimal(18,2)) Saldo, N'' Estado, CAST(NULL AS datetime) Fecha FROM dbo.vw_ProductividadMecanicos p ORDER BY p.Ordenes DESC";
+                    break;
+                case "Clientes con mayor facturación":
+                    sql = "SELECT c.IdCliente Id, CONCAT(c.Nombre,N' ',c.Apellidos) Nombre, c.Correo Detalle, COUNT(o.IdOrden) Cantidad, COALESCE(SUM(o.TotalOrden),0) Importe, CAST(0 AS decimal(10,2)) Saldo, N'' Estado, CAST(NULL AS datetime) Fecha FROM dbo.Clientes c JOIN dbo.Vehiculos v ON v.IdCliente=c.IdCliente JOIN dbo.vw_ResumenOrdenes o ON o.IdVehiculo=v.IdVehiculo WHERE o.Estado<>N'Cancelada' GROUP BY c.IdCliente,c.Nombre,c.Apellidos,c.Correo ORDER BY SUM(o.TotalOrden) DESC";
+                    break;
+                case "Saldos pendientes":
+                    sql = "SELECT IdOrden Id, Cliente Nombre, Placa Detalle, 1 Cantidad, COALESCE(TotalOrden,0) Importe, dbo.fn_SaldoOrden(IdOrden) Saldo, Estado, FechaIngreso Fecha FROM dbo.vw_ResumenOrdenes WHERE Estado<>N'Cancelada' AND dbo.fn_SaldoOrden(IdOrden)>0 ORDER BY IdOrden";
+                    break;
+                default: throw new ArgumentException("Selecciona un reporte.");
+            }
+            using (AppDbContext context = new AppDbContext()) return context.Reportes.FromSqlRaw(sql, id).ToList();
+        }
+
+
+        //Metodo para consultar cuántas órdenes abiertas tiene cada mecánico.
+        public List<FilaReporte> DisponibilidadMecanicos()
+        {
+            using (AppDbContext context = new AppDbContext())
+            {
+                return context.Reportes.FromSqlRaw(@"SELECT m.IdMecanico Id, m.NombreCompleto Nombre, m.Especialidad Detalle,
+                    COUNT(DISTINCT o.IdOrden) Cantidad, CAST(0 AS decimal(10,2)) Importe, CAST(0 AS decimal(10,2)) Saldo,
+                    CASE WHEN COUNT(DISTINCT o.IdOrden)=0 THEN N'Disponible' ELSE N'Ocupado' END Estado, CAST(NULL AS datetime) Fecha
+                    FROM dbo.Mecanicos m LEFT JOIN dbo.OrdenesServicio o ON
+                    (o.IdMecanicoResponsable=m.IdMecanico OR EXISTS(SELECT 1 FROM dbo.AsignacionesMecanicos a WHERE a.IdOrden=o.IdOrden AND a.IdMecanico=m.IdMecanico))
+                    AND o.Estado NOT IN (N'Terminada',N'Entregada',N'Cancelada') WHERE m.Activo=1
+                    GROUP BY m.IdMecanico,m.NombreCompleto,m.Especialidad").ToList();
             }
         }
 

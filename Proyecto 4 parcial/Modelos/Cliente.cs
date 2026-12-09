@@ -1,14 +1,26 @@
-﻿namespace Proyecto_4_parcial.Modelos
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Proyecto_4_parcial.Modelos
 {
+    [Table("Clientes")]
     public class Cliente
     {
+        [Key]
+        [Column("IdCliente")]
         public int Id { get; set; }
         public string Nombre { get; set; } = "";
         public string Telefono { get; set; } = "";
         public string Correo { get; set; } = "";
         public bool Activo { get; set; } = true;
 
+        public string Apellidos { get; set; } = "";
+        public string Direccion { get; set; } = "";
+        public DateTime FechaRegistro { get; set; } = DateTime.Now;
+
+        //Constructor de la clase Cliente.
         public Cliente() { }
+        //Constructor de la clase Cliente.
         public Cliente(int id, string nombre, string telefono, string correo)
         {
             Id = id;
@@ -16,6 +28,7 @@
             Telefono = telefono;
             Correo = correo;
         }
-        public override string ToString() { return Nombre; }
+        //Devuelve el nombre para mostrar el objeto en los controles del formulario.
+        public override string ToString() { return Nombre + " " + Apellidos; }
     }
 }

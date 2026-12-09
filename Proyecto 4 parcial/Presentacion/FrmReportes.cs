@@ -1,0 +1,101 @@
+﻿using Proyecto_4_parcial.Modelos;
+using Proyecto_4_parcial.Negocio;
+
+namespace Proyecto_4_parcial.Presentacion
+{
+    public partial class FrmReportes : Form
+    {
+        private TallerServicio negocio = new TallerServicio();
+        private string reporteConsultado = "";
+        //Constructor del formulario que inicializa los controles.
+        public FrmReportes()
+        {
+            InitializeComponent();
+            dgvDatos.Columns.Add("Id", "ID");
+            dgvDatos.Columns.Add("Nombre", "Nombre");
+            dgvDatos.Columns.Add("Detalle", "Detalle");
+            dgvDatos.Columns.Add("Cantidad", "Cantidad");
+            dgvDatos.Columns.Add("Importe", "Importe");
+            dgvDatos.Columns.Add("Saldo", "Saldo");
+            dgvDatos.Columns.Add("Estado", "Estado");
+            dgvDatos.Columns.Add("Fecha", "Fecha");
+            dgvDatos.Columns["Id"].FillWeight = 45;
+            dgvDatos.Columns["Nombre"].FillWeight = 200;
+            dgvDatos.Columns["Detalle"].FillWeight = 180;
+            dgvDatos.Columns["Fecha"].DefaultCellStyle.Format = "dd/MM/yyyy";
+            dgvDatos.Columns["Fecha"].MinimumWidth = 110;
+        }
+
+        //Constructor del formulario que recibe el servicio de negocio.
+        public FrmReportes(TallerServicio servicio) : this()
+        {
+            negocio = servicio;
+            if (negocio.UsuarioActual.Perfil == "Almacen") cmbReporte.Items.Add("Stock bajo");
+            else
+            {
+                cmbReporte.Items.Add("Historial por vehículo");
+                cmbReporte.Items.Add("Órdenes activas");
+                cmbReporte.Items.Add("Stock bajo");
+                cmbReporte.Items.Add("Servicios frecuentes");
+                cmbReporte.Items.Add("Productividad de mecánicos");
+                cmbReporte.Items.Add("Clientes con mayor facturación");
+                cmbReporte.Items.Add("Saldos pendientes");
+            }
+            cmbReporte.SelectedIndex = 0;
+        }
+        //Boton para consultar el reporte seleccionado y mostrar sus resultados.
+        private void btnConsultar_Click(object sender, EventArgs e)
+        {
+            errorProvider1.Clear();
+            int vehiculoId;
+            if (cmbReporte.SelectedIndex < 0) errorProvider1.SetError(cmbReporte, "Selecciona un reporte.");
+            if (cmbReporte.Text == "Historial por vehículo" && (!int.TryParse(txtId.Text, out vehiculoId) || vehiculoId <= 0))
+                errorProvider1.SetError(txtId, "Escribe el ID del vehículo.");
+            if (errorProvider1.HasErrors) return;
+            try
+            {
+                int id = 0;
+                if (cmbReporte.Text == "Historial por vehículo") id = Convert.ToInt32(txtId.Text);
+                dgvDatos.Rows.Clear();
+                reporteConsultado = "";
+                foreach (FilaReporte fila in negocio.ConsultarReporte(cmbReporte.Text, id))
+                    dgvDatos.Rows.Add(fila.Id, fila.Nombre, fila.Detalle, fila.Cantidad, fila.Importe, fila.Saldo, fila.Estado, fila.Fecha);
+                reporteConsultado = cmbReporte.Text;
+                dgvDatos.Columns[4].HeaderText = "Importe";
+                dgvDatos.Columns[5].HeaderText = "Saldo";
+                dgvDatos.Columns[4].DefaultCellStyle.Format = "C2";
+                if (cmbReporte.Text == "Productividad de mecánicos")
+                {
+                    dgvDatos.Columns[4].HeaderText = "Horas";
+                    dgvDatos.Columns[4].DefaultCellStyle.Format = "N2";
+                    dgvDatos.Columns[5].HeaderText = "Importe asociado";
+                }
+                dgvDatos.Columns[5].Visible = cmbReporte.Text == "Saldos pendientes" || cmbReporte.Text == "Productividad de mecánicos";
+                dgvDatos.Columns[4].Visible = cmbReporte.Text != "Stock bajo";
+            }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+        }
+        //Boton para abrir el detalle de la orden seleccionada.
+        private void btnVerOrden_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (reporteConsultado != "Historial por vehículo" && reporteConsultado != "Órdenes activas" && reporteConsultado != "Saldos pendientes")
+                    throw new ArgumentException("Selecciona un reporte de órdenes para ver el detalle.");
+                if (dgvDatos.CurrentRow == null) throw new ArgumentException("Selecciona una orden.");
+                int id = Convert.ToInt32(dgvDatos.CurrentRow.Cells[0].Value);
+                using (FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio))
+                {
+                    formulario.CargarOrden(id);
+                    formulario.StartPosition = FormStartPosition.CenterParent;
+                    formulario.ShowDialog(this);
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        //Boton para cerrar el formulario.
+        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
+
+    }
+}

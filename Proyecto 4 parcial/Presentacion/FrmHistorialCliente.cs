@@ -1,0 +1,58 @@
+﻿using Proyecto_4_parcial.Modelos;
+using Proyecto_4_parcial.Negocio;
+
+namespace Proyecto_4_parcial.Presentacion
+{
+    public partial class FrmHistorialCliente : Form
+    {
+        private TallerServicio negocio = new TallerServicio();
+        //Constructor del formulario que inicializa los controles.
+        public FrmHistorialCliente()
+        {
+            InitializeComponent();
+            dgvVehiculos.Columns.Add("Id", "ID");
+            dgvVehiculos.Columns.Add("Placa", "Placa");
+            dgvVehiculos.Columns.Add("Marca", "Marca");
+            dgvVehiculos.Columns.Add("Modelo", "Modelo");
+            dgvVehiculos.Columns.Add("Tipo", "Tipo");
+            dgvVehiculos.Columns.Add("Activo", "Activo");
+            dgvOrdenes.Columns.Add("Id", "Orden");
+            dgvOrdenes.Columns.Add("Vehiculo", "Vehículo");
+            dgvOrdenes.Columns.Add("Fecha", "Ingreso");
+            dgvOrdenes.Columns.Add("Estado", "Estado");
+            dgvOrdenes.Columns.Add("Total", "Total");
+            dgvVehiculos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        }
+
+        //Constructor del formulario que recibe el servicio de negocio.
+        public FrmHistorialCliente(TallerServicio servicio, int clienteId) : this()
+        {
+            negocio = servicio;
+            lblCliente.Text = "Cliente: " + negocio.ObtenerCliente(clienteId).ToString();
+            foreach (Vehiculo vehiculo in negocio.HistorialVehiculosCliente(clienteId))
+                dgvVehiculos.Rows.Add(vehiculo.Id, vehiculo.Placa, vehiculo.Marca, vehiculo.Modelo, vehiculo.Tipo, vehiculo.Activo);
+            foreach (OrdenServicio orden in negocio.HistorialOrdenesCliente(clienteId))
+                dgvOrdenes.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Fecha, orden.Estado, orden.Total);
+        }
+        //Boton para abrir el detalle de la orden seleccionada.
+        private void btnVerOrden_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (dgvOrdenes.CurrentRow == null) throw new ArgumentException("Selecciona una orden.");
+                int id = Convert.ToInt32(dgvOrdenes.CurrentRow.Cells[0].Value);
+                using (FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio))
+                {
+                    formulario.CargarOrden(id);
+                    formulario.StartPosition = FormStartPosition.CenterParent;
+                    formulario.ShowDialog(this);
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        //Boton para cerrar el formulario.
+        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
+
+    }
+}

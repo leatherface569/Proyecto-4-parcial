@@ -8,6 +8,14 @@
         private ToolStripMenuItem serviciosMenu;
         private ToolStripMenuItem mecanicosMenu;
         private ToolStripMenuItem ordenesMenu;
+        private ToolStripMenuItem capturarOrdenMenu;
+        private ToolStripMenuItem consultarOrdenesMenu;
+        private ToolStripMenuItem inventarioMenu;
+        private ToolStripMenuItem refaccionesMenu;
+        private ToolStripMenuItem categoriasMenu;
+        private ToolStripMenuItem reportesMenu;
+        private ToolStripMenuItem trabajoMenu;
+        private ToolStripMenuItem sesionMenu;
         private void InitializeComponent()
         {
             menuPrincipal = new MenuStrip();
@@ -16,13 +24,21 @@
             serviciosMenu = new ToolStripMenuItem();
             mecanicosMenu = new ToolStripMenuItem();
             ordenesMenu = new ToolStripMenuItem();
+            capturarOrdenMenu = new ToolStripMenuItem();
+            consultarOrdenesMenu = new ToolStripMenuItem();
+            inventarioMenu = new ToolStripMenuItem();
+            refaccionesMenu = new ToolStripMenuItem();
+            categoriasMenu = new ToolStripMenuItem();
+            reportesMenu = new ToolStripMenuItem();
+            trabajoMenu = new ToolStripMenuItem();
+            sesionMenu = new ToolStripMenuItem();
             menuPrincipal.SuspendLayout();
             SuspendLayout();
             // 
             // menuPrincipal
             // 
             menuPrincipal.ImageScalingSize = new Size(20, 20);
-            menuPrincipal.Items.AddRange(new ToolStripItem[] { clientesMenu, vehiculosMenu, serviciosMenu, mecanicosMenu, ordenesMenu });
+            menuPrincipal.Items.AddRange(new ToolStripItem[] { clientesMenu, vehiculosMenu, serviciosMenu, mecanicosMenu, ordenesMenu, inventarioMenu, reportesMenu, trabajoMenu, sesionMenu });
             menuPrincipal.Location = new Point(0, 0);
             menuPrincipal.Name = "menuPrincipal";
             menuPrincipal.Size = new Size(1200, 28);
@@ -50,7 +66,31 @@
             mecanicosMenu.Click += mecanicosMenu_Click;
             ordenesMenu.Name = "ordenesMenu";
             ordenesMenu.Text = "Órdenes de servicio";
-            ordenesMenu.Click += ordenesMenu_Click;
+            ordenesMenu.DropDownItems.AddRange(new ToolStripItem[] { capturarOrdenMenu, consultarOrdenesMenu });
+            capturarOrdenMenu.Name = "capturarOrdenMenu";
+            capturarOrdenMenu.Text = "Capturar orden";
+            capturarOrdenMenu.Click += capturarOrdenMenu_Click;
+            consultarOrdenesMenu.Name = "consultarOrdenesMenu";
+            consultarOrdenesMenu.Text = "Consultar órdenes y seguimiento";
+            consultarOrdenesMenu.Click += consultarOrdenesMenu_Click;
+            inventarioMenu.Name = "inventarioMenu";
+            inventarioMenu.Text = "Inventario";
+            refaccionesMenu.Name = "refaccionesMenu";
+            refaccionesMenu.Text = "Refacciones e inventario";
+            refaccionesMenu.Click += refaccionesMenu_Click;
+            categoriasMenu.Name = "categoriasMenu";
+            categoriasMenu.Text = "Categorías";
+            categoriasMenu.Click += categoriasMenu_Click;
+            reportesMenu.Name = "reportesMenu";
+            reportesMenu.Text = "Consultas y reportes";
+            reportesMenu.Click += reportesMenu_Click;
+            trabajoMenu.Name = "trabajoMenu";
+            trabajoMenu.Text = "Mi trabajo";
+            trabajoMenu.Click += trabajoMenu_Click;
+            sesionMenu.Name = "sesionMenu";
+            sesionMenu.Text = "Cerrar sesión";
+            sesionMenu.Click += sesionMenu_Click;
+            inventarioMenu.DropDownItems.AddRange(new ToolStripItem[] { refaccionesMenu, categoriasMenu });
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -64,7 +104,6 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Taller mecánico ";
             WindowState = FormWindowState.Maximized;
-            Load += Form1_Load;
             menuPrincipal.ResumeLayout(false);
             menuPrincipal.PerformLayout();
             ResumeLayout(false);

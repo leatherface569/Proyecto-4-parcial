@@ -7,12 +7,15 @@ namespace Proyecto_4_parcial
     {
         private TallerServicio negocio = new TallerServicio();
 
+        //Constructor del formulario que inicializa los controles.
         public Form1() { InitializeComponent(); }
 
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
         private void clientesMenu_Click(object sender, EventArgs e)
         {
             try
             {
+                negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
                     if (abierto is FrmClientes) { abierto.Activate(); return; }
@@ -27,10 +30,12 @@ namespace Proyecto_4_parcial
                 MessageBox.Show(ex.Message);
             }
         }
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
         private void vehiculosMenu_Click(object sender, EventArgs e)
         {
             try
             {
+                negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
                     if (abierto is FrmVehiculos) { abierto.Activate(); return; }
@@ -46,10 +51,12 @@ namespace Proyecto_4_parcial
             }
         }
 
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
         private void serviciosMenu_Click(object sender, EventArgs e)
         {
             try
             {
+                negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
                     if (abierto is FrmServicios) { abierto.Activate(); return; }
@@ -65,10 +72,12 @@ namespace Proyecto_4_parcial
             }
         }
 
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
         private void mecanicosMenu_Click(object sender, EventArgs e)
         {
             try
             {
+                negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
                     if (abierto is FrmMecanicos) { abierto.Activate(); return; }
@@ -84,10 +93,12 @@ namespace Proyecto_4_parcial
             }
         }
 
-        private void ordenesMenu_Click(object sender, EventArgs e)
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
+        private void capturarOrdenMenu_Click(object sender, EventArgs e)
         {
             try
             {
+                negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
                     if (abierto is FrmOrdenes) { abierto.Activate(); return; }
@@ -103,9 +114,125 @@ namespace Proyecto_4_parcial
             }
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
+        private void consultarOrdenesMenu_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                negocio.ValidarPermiso("Recepcion");
+                foreach (Form abierto in MdiChildren)
+                {
+                    if (abierto is FrmConsultaOrdenes) { abierto.Activate(); return; }
+                    abierto.Close();
+                }
+                FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio);
+                formulario.MdiParent = this;
+                formulario.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
+
+        public bool CambiarUsuario;
+        //Constructor del formulario que recibe el servicio de negocio.
+        public Form1(TallerServicio servicio) : this()
+        {
+            negocio = servicio;
+            string perfil = negocio.UsuarioActual.Perfil;
+            bool administrador = perfil == "Administrador";
+            bool recepcion = administrador || perfil == "Recepcion";
+            clientesMenu.Enabled = recepcion;
+            vehiculosMenu.Enabled = recepcion;
+            serviciosMenu.Enabled = recepcion;
+            mecanicosMenu.Enabled = recepcion;
+            ordenesMenu.Enabled = recepcion;
+            inventarioMenu.Enabled = administrador || perfil == "Almacen";
+            reportesMenu.Enabled = recepcion || perfil == "Almacen";
+            trabajoMenu.Enabled = administrador || perfil == "Mecanico";
+            Text = "Taller mecánico - " + negocio.UsuarioActual.NombreUsuario + " (" + perfil + ")";
+        }
+
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
+        private void refaccionesMenu_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                negocio.ValidarPermiso("Almacen");
+                foreach (Form abierto in MdiChildren)
+                {
+                    if (abierto is FrmRefacciones) { abierto.Activate(); return; }
+                    abierto.Close();
+                }
+                FrmRefacciones formulario = new FrmRefacciones(negocio);
+                formulario.MdiParent = this;
+                formulario.Show();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+        }
+
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
+        private void categoriasMenu_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                negocio.ValidarPermiso("Almacen");
+                foreach (Form abierto in MdiChildren)
+                {
+                    if (abierto is FrmCategorias) { abierto.Activate(); return; }
+                    abierto.Close();
+                }
+                FrmCategorias formulario = new FrmCategorias(negocio);
+                formulario.MdiParent = this;
+                formulario.Show();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+        }
+
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
+        private void reportesMenu_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                negocio.ValidarPermiso("Recepcion,Almacen");
+                foreach (Form abierto in MdiChildren)
+                {
+                    if (abierto is FrmReportes) { abierto.Activate(); return; }
+                    abierto.Close();
+                }
+                FrmReportes formulario = new FrmReportes(negocio);
+                formulario.MdiParent = this;
+                formulario.Show();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+        }
+
+        //Evento para abrir el módulo y activar su ventana si ya está abierta.
+        private void trabajoMenu_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                negocio.ValidarPermiso("Mecanico");
+                foreach (Form abierto in MdiChildren)
+                {
+                    if (abierto is FrmTrabajoMecanico) { abierto.Activate(); return; }
+                    abierto.Close();
+                }
+                FrmTrabajoMecanico formulario = new FrmTrabajoMecanico(negocio);
+                formulario.MdiParent = this;
+                formulario.Show();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+        }
+
+        //Evento para cerrar la sesión y volver a la ventana de acceso.
+        private void sesionMenu_Click(object sender, EventArgs e)
+        {
+            new SeguridadServicio().CerrarSesion(negocio.UsuarioActual);
+            CambiarUsuario = true;
+            Close();
+        }
+
     }
 }
