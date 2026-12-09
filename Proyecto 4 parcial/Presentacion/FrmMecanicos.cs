@@ -9,7 +9,6 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
-
         //Constructor del formulario que inicializa los controles.
         public FrmMecanicos()
         {
@@ -32,8 +31,8 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["Telefono"].FillWeight = 150;
             dgvDatos.Columns["Especialidad"].FillWeight = 230;
             dgvDatos.Columns["Telefono"].HeaderText = "Teléfono";
-
         }
+
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmMecanicos(TallerServicio servicio) : this()
         {
@@ -45,7 +44,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos()) return;
+            if (!ValidarCampos())
+                return;
             try
             {
                 Mecanico registro = new Mecanico(idSeleccionado, Nombre.Trim(), Telefono.Trim(), Especialidad.Trim());
@@ -98,7 +98,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
             try
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
@@ -143,43 +144,63 @@ namespace Proyecto_4_parcial.Presentacion
             txtBuscar.Clear();
             dgvDatos.ClearSelection();
         }
+
         //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-
-
         private string Nombre
         {
-            get { return txtNombre.Text; }
-            set { txtNombre.Text = value; }
+            get
+            {
+                return txtNombre.Text;
+            }
+
+            set
+            {
+                txtNombre.Text = value;
+            }
         }
+
         private string Telefono
         {
-            get { return txtTelefono.Text; }
-            set { txtTelefono.Text = value; }
+            get
+            {
+                return txtTelefono.Text;
+            }
+
+            set
+            {
+                txtTelefono.Text = value;
+            }
         }
+
         private string Especialidad
         {
-            get { return txtEspecialidad.Text; }
-            set { txtEspecialidad.Text = value; }
+            get
+            {
+                return txtEspecialidad.Text;
+            }
+
+            set
+            {
+                txtEspecialidad.Text = value;
+            }
         }
-
-
 
         //Metodo para validar la captura y muestra los errores junto a los campos.
         private bool ValidarCampos()
         {
             errorProvider1.Clear();
             bool correcto = ValidarPersona();
-
             if (string.IsNullOrWhiteSpace(txtEspecialidad.Text))
             {
                 errorProvider1.SetError(txtEspecialidad, "Este dato es obligatorio.");
                 correcto = false;
             }
+
             return correcto;
         }
 
@@ -204,6 +225,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtNombre, "El nombre es obligatorio.");
                 correcto = false;
             }
+
             if (txtTelefono.Text.Length != 10)
             {
                 errorProvider1.SetError(txtTelefono, "El teléfono debe tener 10 dígitos.");
@@ -221,8 +243,10 @@ namespace Proyecto_4_parcial.Presentacion
                     }
                 }
             }
+
             return correcto;
         }
+
         //Metodo para limpiar los campos de nombre y teléfono.
         private void LimpiarPersona()
         {
@@ -230,7 +254,6 @@ namespace Proyecto_4_parcial.Presentacion
             txtTelefono.Clear();
             errorProvider1.Clear();
         }
-
 
         //Metodo para agregar el mecánico a la tabla con su disponibilidad y carga de trabajo.
         private void AgregarFila(Mecanico mecanico, List<FilaReporte> cargas)
@@ -245,8 +268,10 @@ namespace Proyecto_4_parcial.Presentacion
                     disponibilidad = carga.Estado;
                 }
             }
+
             dgvDatos.Rows.Add(mecanico.Id, mecanico.Nombre, mecanico.Telefono, mecanico.Especialidad, cantidad, disponibilidad);
         }
+
         //Boton para consultar las órdenes abiertas del mecánico seleccionado.
         private void btnCarga_Click(object sender, EventArgs e)
         {
@@ -254,13 +279,15 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 negocio.ObtenerMecanico(idSeleccionado);
                 dgvCarga.Rows.Clear();
-                foreach (OrdenServicio orden in negocio.CargaMecanico(idSeleccionado)) dgvCarga.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado);
+                foreach (OrdenServicio orden in negocio.CargaMecanico(idSeleccionado))
+                    dgvCarga.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para asignar el registro seleccionado a la orden indicada.
         private void btnAsignar_Click(object sender, EventArgs e)
         {
@@ -275,6 +302,5 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
-
     }
 }

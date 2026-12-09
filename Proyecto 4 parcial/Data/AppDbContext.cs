@@ -13,7 +13,6 @@ namespace Proyecto_4_parcial.Data
         public DbSet<DetalleOrdenServicio> OrdenServicios { get; set; }
         public DbSet<HistorialEstadoOrden> HistorialEstados { get; set; }
         public DbSet<TotalRefaccionesDTO> TotalRefacciones { get; set; }
-
         public DbSet<UsuarioAplicacion> Usuarios { get; set; }
         public DbSet<AsignacionMecanico> Asignaciones { get; set; }
         public DbSet<CategoriaRefaccion> Categorias { get; set; }
@@ -25,19 +24,14 @@ namespace Proyecto_4_parcial.Data
         //Metodo para configurar la conexión con SQL Server.
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(
-                @"Server=ALDOOO\SQLEXPRESS03;Database=BD_TallerMecanico;Trusted_Connection=true;TrustServerCertificate=true;");
+            optionsBuilder.UseSqlServer(@"Server=ALDOOO\SQLEXPRESS03;Database=BD_TallerMecanico;Trusted_Connection=true;TrustServerCertificate=true;");
         }
 
         //Metodo para configurar las relaciones, llaves y tipos de datos de las tablas.
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             //El tipo guardado en SQL Server indica qué clase de vehículo debe crear Entity Framework.
-            modelBuilder.Entity<Vehiculo>().HasDiscriminator(vehiculo => vehiculo.Tipo)
-                .HasValue<Automovil>("Automóvil")
-                .HasValue<Sedan>("Sedan")
-                .HasValue<Motocicleta>("Motocicleta")
-                .HasValue<Camioneta>("Camioneta");
+            modelBuilder.Entity<Vehiculo>().HasDiscriminator(vehiculo => vehiculo.Tipo).HasValue<Automovil>("Automóvil").HasValue<Motocicleta>("Motocicleta").HasValue<Camioneta>("Camioneta");
             modelBuilder.Entity<AsignacionMecanico>().HasKey(asignacion => new { asignacion.OrdenId, asignacion.MecanicoId });
             modelBuilder.Entity<FilaReporte>().HasNoKey();
             //Estas tablas tienen triggers; se desactiva OUTPUT para poder guardar con Entity Framework.

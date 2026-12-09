@@ -3,6 +3,8 @@
     public class EstadoOrdenException : ArgumentException
     {
         //Constructor que recibe el mensaje de la excepción.
-        public EstadoOrdenException(string mensaje) : base(mensaje) { }
+        public EstadoOrdenException(string mensaje) : base(mensaje)
+        {
+        }
     }
 }

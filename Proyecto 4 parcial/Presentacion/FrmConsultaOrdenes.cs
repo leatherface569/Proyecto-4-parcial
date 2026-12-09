@@ -7,7 +7,6 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
-
         //Constructor del formulario que inicializa los controles.
         public FrmConsultaOrdenes()
         {
@@ -49,19 +48,20 @@ namespace Proyecto_4_parcial.Presentacion
             btnVerCaptura.Enabled = false;
             btnCambiarEstado.Enabled = false;
         }
+
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmConsultaOrdenes(TallerServicio servicio) : this()
         {
             negocio = servicio;
         }
+
         //Metodo para cargar la orden seleccionada para consultar sus datos.
         public void CargarOrden(int id)
         {
             OrdenServicio orden = negocio.ObtenerOrden(id);
             LimpiarSeleccion();
             dgvDatos.Rows.Clear();
-            dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico,
-                orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
+            dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico, orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
             dgvDatos_CellClick(this, new DataGridViewCellEventArgs(0, 0));
         }
 
@@ -74,8 +74,7 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDatos.Rows.Clear();
                 foreach (OrdenServicio orden in negocio.ObtenerOrdenes())
                 {
-                    dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico,
-                        orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
+                    dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico, orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
                 }
             }
             catch (Exception ex)
@@ -93,8 +92,7 @@ namespace Proyecto_4_parcial.Presentacion
                 OrdenServicio orden = negocio.ObtenerOrden(id);
                 LimpiarSeleccion();
                 dgvDatos.Rows.Clear();
-                dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico,
-                    orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
+                dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico, orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
             }
             catch (Exception ex)
             {
@@ -105,7 +103,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
             try
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
@@ -128,12 +127,16 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 FrmOrdenes formulario = new FrmOrdenes(negocio);
-                try { formulario.CargarOrden(idSeleccionado); }
+                try
+                {
+                    formulario.CargarOrden(idSeleccionado);
+                }
                 catch
                 {
                     formulario.Dispose();
                     throw;
                 }
+
                 formulario.MdiParent = MdiParent;
                 formulario.Show();
                 Close();
@@ -164,6 +167,7 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Rows.Clear();
             LimpiarSeleccion();
         }
+
         //Boton para cambiar el estado y actualizar la consulta de órdenes.
         private void btnCambiarEstado_Click(object sender, EventArgs e)
         {
@@ -181,8 +185,10 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
-        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
-
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
 
         //Boton para mostrar los servicios, refacciones, mecánicos y pagos de la orden.
         private void btnDetalle_Click(object sender, EventArgs e)
@@ -199,8 +205,10 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDetalle.Columns.Add("Subtotal", "Subtotal");
                 dgvDetalle.Columns[3].DefaultCellStyle.Format = "C2";
                 dgvDetalle.Columns[4].DefaultCellStyle.Format = "C2";
-                foreach (DetalleOrdenServicio detalle in orden.Servicios) dgvDetalle.Rows.Add("Servicio", detalle.Nombre, detalle.Cantidad, detalle.Precio, detalle.Subtotal);
-                foreach (OrdenRefaccion detalle in negocio.RefaccionesOrden(idSeleccionado)) dgvDetalle.Rows.Add("Refacción", detalle.NombreRefaccion, detalle.Cantidad, detalle.PrecioUnitario, detalle.Cantidad * detalle.PrecioUnitario);
+                foreach (DetalleOrdenServicio detalle in orden.Servicios)
+                    dgvDetalle.Rows.Add("Servicio", detalle.Nombre, detalle.Cantidad, detalle.Precio, detalle.Subtotal);
+                foreach (OrdenRefaccion detalle in negocio.RefaccionesOrden(idSeleccionado))
+                    dgvDetalle.Rows.Add("Refacción", detalle.NombreRefaccion, detalle.Cantidad, detalle.PrecioUnitario, detalle.Cantidad * detalle.PrecioUnitario);
                 foreach (AsignacionMecanico asignacion in negocio.MecanicosOrden(idSeleccionado))
                     dgvDetalle.Rows.Add("Mecánico", asignacion.NombreMecanico + " · " + asignacion.ActividadRealizada, null, null, null);
                 decimal pagado = 0;
@@ -209,11 +217,13 @@ namespace Proyecto_4_parcial.Presentacion
                     pagado += pago.Importe;
                     dgvDetalle.Rows.Add("Pago", pago.Fecha.ToShortDateString(), 1, pago.Importe, pago.Importe);
                 }
+
                 decimal saldo = orden.Total - pagado;
                 if (orden.Estado == "Cancelada")
                 {
                     saldo = 0;
                 }
+
                 lblSaldo.Text = "Total: " + orden.Total.ToString("C2") + " · Pagado: " + pagado.ToString("C2") + " · Saldo: " + saldo.ToString("C2");
             }
             catch (Exception ex)
@@ -221,6 +231,7 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para mostrar el historial del registro seleccionado.
         private void btnHistorial_Click(object sender, EventArgs e)
         {
@@ -236,8 +247,7 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDetalle.Columns.Add("Observaciones", "Observaciones");
                 dgvDetalle.Columns[0].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                 foreach (HistorialEstadoOrden cambio in historial)
-                    dgvDetalle.Rows.Add(cambio.FechaCambio, cambio.EstadoAnterior, cambio.EstadoNuevo,
-                        cambio.UsuarioCambio, cambio.Observaciones);
+                    dgvDetalle.Rows.Add(cambio.FechaCambio, cambio.EstadoAnterior, cambio.EstadoNuevo, cambio.UsuarioCambio, cambio.Observaciones);
             }
             catch (Exception ex)
             {
@@ -250,9 +260,12 @@ namespace Proyecto_4_parcial.Presentacion
         {
             errorProvider1.Clear();
             decimal importe;
-            if (idSeleccionado == 0) errorProvider1.SetError(dgvDatos, "Selecciona una orden.");
-            if (!decimal.TryParse(txtPago.Text, out importe) || importe <= 0) errorProvider1.SetError(txtPago, "Escribe un importe mayor que cero.");
-            if (errorProvider1.HasErrors) return;
+            if (idSeleccionado == 0)
+                errorProvider1.SetError(dgvDatos, "Selecciona una orden.");
+            if (!decimal.TryParse(txtPago.Text, out importe) || importe <= 0)
+                errorProvider1.SetError(txtPago, "Escribe un importe mayor que cero.");
+            if (errorProvider1.HasErrors)
+                return;
             try
             {
                 negocio.RegistrarPago(idSeleccionado, Convert.ToDecimal(txtPago.Text));
@@ -265,6 +278,5 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
-
     }
 }

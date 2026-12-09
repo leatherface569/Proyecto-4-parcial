@@ -9,13 +9,11 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
-
         //Constructor del formulario que inicializa los controles.
         public FrmVehiculos()
         {
             InitializeComponent();
             cmbTipo.Items.Add("Automóvil");
-            cmbTipo.Items.Add("Sedan");
             cmbTipo.Items.Add("Motocicleta");
             cmbTipo.Items.Add("Camioneta");
             LimpiarCampos();
@@ -39,9 +37,9 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["Kilometraje"].FillWeight = 105;
             dgvDatos.Columns["ClienteId"].HeaderText = "ID cliente";
             dgvDatos.Columns["NumeroSerie"].HeaderText = "Serie (17)";
-
             dgvDatos.Columns.Add("Activo", "Activo");
         }
+
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmVehiculos(TallerServicio servicio) : this()
         {
@@ -52,20 +50,19 @@ namespace Proyecto_4_parcial.Presentacion
         //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos()) return;
+            if (!ValidarCampos())
+                return;
             try
             {
-                if (!ValidarDuplicados(negocio.ObtenerVehiculos(), idSeleccionado)) return;
+                if (!ValidarDuplicados(negocio.ObtenerVehiculos(), idSeleccionado))
+                    return;
                 int? caracteristica = null;
                 if (!string.IsNullOrWhiteSpace(txtCaracteristica.Text))
                 {
                     caracteristica = Convert.ToInt32(txtCaracteristica.Text);
                 }
-                Vehiculo vehiculo = Vehiculo.Crear(idSeleccionado, ClienteId,
-                    Tipo, NumeroSerie.Trim(), Placa.Trim(),
-                    Marca.Trim(), Modelo.Trim(),
-                    Convert.ToInt32(Anio), Convert.ToInt32(Kilometraje),
-                    caracteristica);
+
+                Vehiculo vehiculo = Vehiculo.Crear(idSeleccionado, ClienteId, Tipo, NumeroSerie.Trim(), Placa.Trim(), Marca.Trim(), Modelo.Trim(), Convert.ToInt32(Anio), Convert.ToInt32(Kilometraje), caracteristica);
                 negocio.GuardarVehiculo(vehiculo);
                 MessageBox.Show("Vehículo guardado correctamente.");
                 idSeleccionado = 0;
@@ -86,9 +83,7 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDatos.Rows.Clear();
                 foreach (Vehiculo vehiculo in negocio.ObtenerVehiculos())
                 {
-                    dgvDatos.Rows.Add(vehiculo.Id, vehiculo.ClienteId, vehiculo.Tipo,
-                        vehiculo.NumeroSerie, vehiculo.Placa, vehiculo.Marca,
-                        vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
+                    dgvDatos.Rows.Add(vehiculo.Id, vehiculo.ClienteId, vehiculo.Tipo, vehiculo.NumeroSerie, vehiculo.Placa, vehiculo.Marca, vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
                 }
             }
             catch (Exception ex)
@@ -105,9 +100,7 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 int id = Convert.ToInt32(txtBuscar.Text);
                 Vehiculo vehiculo = negocio.ObtenerVehiculo(id);
-                dgvDatos.Rows.Add(vehiculo.Id, vehiculo.ClienteId, vehiculo.Tipo,
-                    vehiculo.NumeroSerie, vehiculo.Placa, vehiculo.Marca,
-                    vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
+                dgvDatos.Rows.Add(vehiculo.Id, vehiculo.ClienteId, vehiculo.Tipo, vehiculo.NumeroSerie, vehiculo.Placa, vehiculo.Marca, vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
             }
             catch (Exception ex)
             {
@@ -118,7 +111,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
             try
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
@@ -169,6 +163,7 @@ namespace Proyecto_4_parcial.Presentacion
             txtBuscar.Clear();
             dgvDatos.ClearSelection();
         }
+
         //Evento para mostrar el dato que corresponde al tipo de vehículo seleccionado.
         private void cmbTipo_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -208,66 +203,124 @@ namespace Proyecto_4_parcial.Presentacion
             Close();
         }
 
-
-
         private int ClienteId
         {
             get
             {
-                if (cmbCliente.SelectedItem == null) return 0;
+                if (cmbCliente.SelectedItem == null)
+                    return 0;
                 Cliente cliente = (Cliente)cmbCliente.SelectedItem;
                 return cliente.Id;
             }
+
             set
             {
                 cmbCliente.SelectedIndex = -1;
                 foreach (Cliente cliente in cmbCliente.Items)
                 {
-                    if (cliente.Id == value) cmbCliente.SelectedItem = cliente;
+                    if (cliente.Id == value)
+                        cmbCliente.SelectedItem = cliente;
                 }
             }
         }
+
         private string Tipo
         {
-            get { return cmbTipo.Text; }
-            set { cmbTipo.SelectedItem = value; }
+            get
+            {
+                return cmbTipo.Text;
+            }
+
+            set
+            {
+                cmbTipo.SelectedItem = value;
+            }
         }
+
         private string NumeroSerie
         {
-            get { return txtSerie.Text.Trim(); }
-            set { txtSerie.Text = value; }
+            get
+            {
+                return txtSerie.Text.Trim();
+            }
+
+            set
+            {
+                txtSerie.Text = value;
+            }
         }
+
         private string Placa
         {
-            get { return txtPlaca.Text; }
-            set { txtPlaca.Text = value; }
+            get
+            {
+                return txtPlaca.Text;
+            }
+
+            set
+            {
+                txtPlaca.Text = value;
+            }
         }
+
         private string Marca
         {
-            get { return txtMarca.Text; }
-            set { txtMarca.Text = value; }
+            get
+            {
+                return txtMarca.Text;
+            }
+
+            set
+            {
+                txtMarca.Text = value;
+            }
         }
+
         private string Modelo
         {
-            get { return txtModelo.Text; }
-            set { txtModelo.Text = value; }
+            get
+            {
+                return txtModelo.Text;
+            }
+
+            set
+            {
+                txtModelo.Text = value;
+            }
         }
+
         private string Anio
         {
-            get { return txtAnio.Text; }
-            set { txtAnio.Text = value; }
+            get
+            {
+                return txtAnio.Text;
+            }
+
+            set
+            {
+                txtAnio.Text = value;
+            }
         }
+
         private string Kilometraje
         {
-            get { return txtKilometraje.Text; }
-            set { txtKilometraje.Text = value; }
+            get
+            {
+                return txtKilometraje.Text;
+            }
+
+            set
+            {
+                txtKilometraje.Text = value;
+            }
         }
 
         //Metodo para agregar los propietarios al ComboBox de clientes.
         private void CargarClientes(List<Cliente> clientes)
         {
             cmbCliente.Items.Clear();
-            foreach (Cliente cliente in clientes) cmbCliente.Items.Add(cliente);
+            foreach (Cliente cliente in clientes)
+                cmbCliente.Items.Add(cliente);
         }
 
         //Metodo para validar la captura y muestra los errores junto a los campos.
@@ -280,11 +333,13 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(cmbCliente, "Selecciona un propietario.");
                 correcto = false;
             }
+
             if (cmbTipo.SelectedIndex == -1)
             {
                 errorProvider1.SetError(cmbTipo, "Selecciona un tipo de vehículo.");
                 correcto = false;
             }
+
             if (string.IsNullOrWhiteSpace(txtSerie.Text))
             {
                 errorProvider1.SetError(txtSerie, "El número de serie es obligatorio.");
@@ -295,6 +350,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtSerie, "La serie debe tener 17 caracteres. Escribiste " + txtSerie.Text.Trim().Length + ".");
                 correcto = false;
             }
+
             if (string.IsNullOrWhiteSpace(txtPlaca.Text))
             {
                 errorProvider1.SetError(txtPlaca, "La placa es obligatoria.");
@@ -318,16 +374,19 @@ namespace Proyecto_4_parcial.Presentacion
                     }
                 }
             }
+
             if (string.IsNullOrWhiteSpace(txtMarca.Text))
             {
                 errorProvider1.SetError(txtMarca, "La marca es obligatoria.");
                 correcto = false;
             }
+
             if (string.IsNullOrWhiteSpace(txtModelo.Text))
             {
                 errorProvider1.SetError(txtModelo, "El modelo es obligatorio.");
                 correcto = false;
             }
+
             int anio;
             if (txtAnio.Text.Length != 4 || !int.TryParse(txtAnio.Text, out anio))
             {
@@ -339,6 +398,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtAnio, "El año debe estar entre 1900 y " + (DateTime.Today.Year + 1) + ".");
                 correcto = false;
             }
+
             int kilometraje;
             if (!int.TryParse(txtKilometraje.Text, out kilometraje))
             {
@@ -350,6 +410,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtKilometraje, "El kilometraje no puede ser negativo.");
                 correcto = false;
             }
+
             int caracteristica;
             if (!string.IsNullOrWhiteSpace(txtCaracteristica.Text))
             {
@@ -358,12 +419,13 @@ namespace Proyecto_4_parcial.Presentacion
                     errorProvider1.SetError(txtCaracteristica, "Escribe un número entero mayor que cero.");
                     correcto = false;
                 }
-                else if ((cmbTipo.Text == "Automóvil" || cmbTipo.Text == "Sedan") && (caracteristica < 2 || caracteristica > 5))
+                else if (cmbTipo.Text == "Automóvil" && (caracteristica < 2 || caracteristica > 5))
                 {
                     errorProvider1.SetError(txtCaracteristica, "Escribe entre 2 y 5 puertas.");
                     correcto = false;
                 }
             }
+
             return correcto;
         }
 
@@ -380,6 +442,7 @@ namespace Proyecto_4_parcial.Presentacion
                         errorProvider1.SetError(txtSerie, "Este número de serie ya está registrado.");
                         correcto = false;
                     }
+
                     if (vehiculo.Placa.ToLower() == txtPlaca.Text.Trim().ToLower())
                     {
                         errorProvider1.SetError(txtPlaca, "Esta placa ya está registrada.");
@@ -387,6 +450,7 @@ namespace Proyecto_4_parcial.Presentacion
                     }
                 }
             }
+
             return correcto;
         }
 
@@ -404,6 +468,5 @@ namespace Proyecto_4_parcial.Presentacion
             txtKilometraje.Text = "0";
             errorProvider1.Clear();
         }
-
     }
 }

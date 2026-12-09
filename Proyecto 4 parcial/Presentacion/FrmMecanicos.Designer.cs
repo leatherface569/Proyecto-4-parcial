@@ -28,9 +28,11 @@
         private DataGridView dgvCarga;
         protected override void Dispose(bool disposing)
         {
-            if (disposing && components != null) components.Dispose();
+            if (disposing && components != null)
+                components.Dispose();
             base.Dispose(disposing);
         }
+
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();

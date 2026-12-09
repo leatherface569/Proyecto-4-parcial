@@ -9,7 +9,6 @@ namespace Proyecto_4_parcial.Presentacion
         private int idSeleccionado = 0;
         private decimal totalRefacciones = 0;
         private List<DetalleOrdenServicio> detalles = new List<DetalleOrdenServicio>();
-
         //Constructor del formulario que inicializa los controles.
         public FrmOrdenes()
         {
@@ -24,18 +23,21 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDetalle.Columns[4].DefaultCellStyle.Format = "C2";
             dgvDetalle.Columns[5].DefaultCellStyle.Format = "C2";
         }
+
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmOrdenes(TallerServicio servicio) : this()
         {
             negocio = servicio;
             CargarDatos();
         }
+
         //Metodo para cargar los clientes, vehículos y mecánicos en los controles de la orden.
         private void CargarDatos()
         {
             CargarDatos(negocio.ObtenerClientes(), negocio.ObtenerVehiculos(), negocio.ObtenerMecanicos());
             cmbServicio.Items.Clear();
-            foreach (Servicio servicio in negocio.ObtenerServicios()) cmbServicio.Items.Add(servicio);
+            foreach (Servicio servicio in negocio.ObtenerServicios())
+                cmbServicio.Items.Add(servicio);
         }
 
         //Boton para agregar el servicio seleccionado al detalle de la orden.
@@ -49,14 +51,17 @@ namespace Proyecto_4_parcial.Presentacion
                     errorProvider1.SetError(cmbServicio, "Selecciona un servicio.");
                     return;
                 }
+
                 int cantidad = Convert.ToInt32(txtCantidad.Text);
-                if (cantidad <= 0) throw new ArgumentException("La cantidad debe ser mayor que cero.");
+                if (cantidad <= 0)
+                    throw new ArgumentException("La cantidad debe ser mayor que cero.");
                 Servicio servicio = (Servicio)cmbServicio.SelectedItem;
                 foreach (DetalleOrdenServicio detalle in detalles)
                 {
                     if (detalle.ServicioId == servicio.Id)
                         throw new ArgumentException("El servicio ya está agregado. Quítalo para cambiar la cantidad.");
                 }
+
                 DetalleOrdenServicio nuevo = new DetalleOrdenServicio(servicio.Id, servicio.Nombre, cantidad, servicio.Precio);
                 detalles.Add(nuevo);
                 MostrarDetalle();
@@ -73,7 +78,8 @@ namespace Proyecto_4_parcial.Presentacion
         {
             try
             {
-                if (dgvDetalle.SelectedRows.Count == 0) throw new ArgumentException("Selecciona un servicio de la tabla.");
+                if (dgvDetalle.SelectedRows.Count == 0)
+                    throw new ArgumentException("Selecciona un servicio de la tabla.");
                 int id = Convert.ToInt32(dgvDetalle.SelectedRows[0].Cells[0].Value);
                 for (int i = 0; i < detalles.Count; i++)
                 {
@@ -83,6 +89,7 @@ namespace Proyecto_4_parcial.Presentacion
                         break;
                     }
                 }
+
                 MostrarDetalle();
             }
             catch (Exception ex)
@@ -101,6 +108,7 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDetalle.Rows.Add(detalle.ServicioId, detalle.Nombre, detalle.Cantidad, detalle.Precio, detalle.Subtotal, detalle.Descuento);
                 total += detalle.Subtotal;
             }
+
             lblTotal.Text = "Total: " + total.ToString("C2");
             lblRefacciones.Text = "Refacciones incluidas: " + totalRefacciones.ToString("C2");
         }
@@ -108,7 +116,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos()) return;
+            if (!ValidarCampos())
+                return;
             try
             {
                 List<DetalleOrdenServicio> servicios = new List<DetalleOrdenServicio>();
@@ -119,8 +128,8 @@ namespace Proyecto_4_parcial.Presentacion
                     copia.Observaciones = detalle.Observaciones;
                     servicios.Add(copia);
                 }
-                OrdenServicio orden = new OrdenServicio(idSeleccionado, ClienteId, VehiculoId,
-                    MecanicoId, Fecha, Descripcion.Trim(), servicios);
+
+                OrdenServicio orden = new OrdenServicio(idSeleccionado, ClienteId, VehiculoId, MecanicoId, Fecha, Descripcion.Trim(), servicios);
                 orden.FechaEstimadaEntrega = FechaEstimadaEntrega;
                 orden.KilometrajeIngreso = Convert.ToInt32(Kilometraje);
                 orden.Diagnostico = txtDiagnostico.Text.Trim();
@@ -159,6 +168,7 @@ namespace Proyecto_4_parcial.Presentacion
                 copia.Observaciones = detalle.Observaciones;
                 detalles.Add(copia);
             }
+
             MostrarDetalle();
             bool editable = !negocio.OrdenCerrada(orden.Estado);
             HabilitarCampos(editable);
@@ -183,7 +193,6 @@ namespace Proyecto_4_parcial.Presentacion
             MostrarDetalle();
         }
 
-
         //Boton para limpiar la captura y quitar la selección actual.
         private void btnBorrar_Click(object sender, EventArgs e)
         {
@@ -199,20 +208,22 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
-        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
-
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
 
         private List<Vehiculo> vehiculos = new List<Vehiculo>();
-
-
         private int ClienteId
         {
             get
             {
-                if (cmbCliente.SelectedIndex < 0) return 0;
+                if (cmbCliente.SelectedIndex < 0)
+                    return 0;
                 Cliente cliente = (Cliente)cmbCliente.SelectedItem;
                 return cliente.Id;
             }
+
             set
             {
                 cmbCliente.SelectedIndex = -1;
@@ -231,10 +242,12 @@ namespace Proyecto_4_parcial.Presentacion
         {
             get
             {
-                if (cmbVehiculo.SelectedIndex < 0) return 0;
+                if (cmbVehiculo.SelectedIndex < 0)
+                    return 0;
                 Vehiculo vehiculo = (Vehiculo)cmbVehiculo.SelectedItem;
                 return vehiculo.Id;
             }
+
             set
             {
                 cmbVehiculo.SelectedIndex = -1;
@@ -253,10 +266,12 @@ namespace Proyecto_4_parcial.Presentacion
         {
             get
             {
-                if (cmbMecanico.SelectedIndex < 0) return 0;
+                if (cmbMecanico.SelectedIndex < 0)
+                    return 0;
                 Mecanico mecanico = (Mecanico)cmbMecanico.SelectedItem;
                 return mecanico.Id;
             }
+
             set
             {
                 cmbMecanico.SelectedIndex = -1;
@@ -273,14 +288,28 @@ namespace Proyecto_4_parcial.Presentacion
 
         private DateTime Fecha
         {
-            get { return dtpFecha.Value.Date; }
-            set { dtpFecha.Value = value.Date; }
+            get
+            {
+                return dtpFecha.Value.Date;
+            }
+
+            set
+            {
+                dtpFecha.Value = value.Date;
+            }
         }
 
         private string Descripcion
         {
-            get { return txtDescripcion.Text; }
-            set { txtDescripcion.Text = value; }
+            get
+            {
+                return txtDescripcion.Text;
+            }
+
+            set
+            {
+                txtDescripcion.Text = value;
+            }
         }
 
         //Metodo para cargar los clientes, vehículos y mecánicos en los controles de la orden.
@@ -290,8 +319,10 @@ namespace Proyecto_4_parcial.Presentacion
             cmbCliente.Items.Clear();
             cmbVehiculo.Items.Clear();
             cmbMecanico.Items.Clear();
-            foreach (Cliente cliente in clientes) cmbCliente.Items.Add(cliente);
-            foreach (Mecanico mecanico in mecanicos) cmbMecanico.Items.Add(mecanico);
+            foreach (Cliente cliente in clientes)
+                cmbCliente.Items.Add(cliente);
+            foreach (Mecanico mecanico in mecanicos)
+                cmbMecanico.Items.Add(mecanico);
             Limpiar();
         }
 
@@ -312,20 +343,35 @@ namespace Proyecto_4_parcial.Presentacion
             cmbVehiculo.Items.Clear();
             foreach (Vehiculo vehiculo in vehiculos)
             {
-                if (vehiculo.ClienteId == ClienteId) cmbVehiculo.Items.Add(vehiculo);
+                if (vehiculo.ClienteId == ClienteId)
+                    cmbVehiculo.Items.Add(vehiculo);
             }
         }
 
         private DateTime FechaEstimadaEntrega
         {
-            get { return dtpFechaEstimadaEntrega.Value.Date; }
-            set { dtpFechaEstimadaEntrega.Value = value; }
+            get
+            {
+                return dtpFechaEstimadaEntrega.Value.Date;
+            }
+
+            set
+            {
+                dtpFechaEstimadaEntrega.Value = value;
+            }
         }
 
         private string Kilometraje
         {
-            get { return txtKilometraje.Text; }
-            set { txtKilometraje.Text = value; }
+            get
+            {
+                return txtKilometraje.Text;
+            }
+
+            set
+            {
+                txtKilometraje.Text = value;
+            }
         }
 
         //Metodo para validar la captura y muestra los errores junto a los campos.
@@ -338,10 +384,12 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(dtpFechaEstimadaEntrega, "La entrega no puede ser anterior al ingreso.");
                 correcto = false;
             }
+
             try
             {
                 int kilometraje = Convert.ToInt32(txtKilometraje.Text);
-                if (kilometraje < 0) throw new ArgumentException();
+                if (kilometraje < 0)
+                    throw new ArgumentException();
             }
             catch (Exception)
             {
@@ -349,32 +397,36 @@ namespace Proyecto_4_parcial.Presentacion
                 correcto = false;
             }
 
-
             if (ClienteId == 0)
             {
                 errorProvider1.SetError(cmbCliente, "Selecciona un cliente.");
                 correcto = false;
             }
+
             if (VehiculoId == 0)
             {
                 errorProvider1.SetError(cmbVehiculo, "Selecciona un vehículo del cliente.");
                 correcto = false;
             }
+
             if (MecanicoId == 0)
             {
                 errorProvider1.SetError(cmbMecanico, "Selecciona un mecánico.");
                 correcto = false;
             }
+
             if (Fecha > DateTime.Today)
             {
                 errorProvider1.SetError(dtpFecha, "La fecha no puede ser futura.");
                 correcto = false;
             }
+
             if (string.IsNullOrWhiteSpace(txtDescripcion.Text))
             {
                 errorProvider1.SetError(txtDescripcion, "Escribe el motivo de ingreso.");
                 correcto = false;
             }
+
             return correcto;
         }
 
@@ -408,6 +460,5 @@ namespace Proyecto_4_parcial.Presentacion
             btnAgregarServicio.Enabled = habilitado;
             btnQuitarServicio.Enabled = habilitado;
         }
-
     }
 }

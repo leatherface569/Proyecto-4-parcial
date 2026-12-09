@@ -44,21 +44,30 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmRefacciones(TallerServicio servicio) : this()
         {
             negocio = servicio;
-            foreach (CategoriaRefaccion categoria in negocio.ObtenerCategorias()) cmbCategoria.Items.Add(categoria);
+            foreach (CategoriaRefaccion categoria in negocio.ObtenerCategorias())
+                cmbCategoria.Items.Add(categoria);
         }
+
         //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
-            if (cmbCategoria.SelectedIndex < 0) errorProvider1.SetError(cmbCategoria, "Selecciona una categoría.");
-            if (string.IsNullOrWhiteSpace(txtNombre.Text)) errorProvider1.SetError(txtNombre, "Escribe el nombre.");
-            if (string.IsNullOrWhiteSpace(txtMarca.Text)) errorProvider1.SetError(txtMarca, "Escribe la marca.");
+            if (cmbCategoria.SelectedIndex < 0)
+                errorProvider1.SetError(cmbCategoria, "Selecciona una categoría.");
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+                errorProvider1.SetError(txtNombre, "Escribe el nombre.");
+            if (string.IsNullOrWhiteSpace(txtMarca.Text))
+                errorProvider1.SetError(txtMarca, "Escribe la marca.");
             decimal compra, venta;
             int minimo;
-            if (!decimal.TryParse(txtCompra.Text, out compra) || compra < 0) errorProvider1.SetError(txtCompra, "Escribe un precio válido.");
-            if (!decimal.TryParse(txtVenta.Text, out venta) || venta < 0) errorProvider1.SetError(txtVenta, "Escribe un precio válido.");
-            if (!int.TryParse(txtMinimo.Text, out minimo) || minimo < 0) errorProvider1.SetError(txtMinimo, "Escribe un mínimo válido.");
-            if (errorProvider1.HasErrors) return;
+            if (!decimal.TryParse(txtCompra.Text, out compra) || compra < 0)
+                errorProvider1.SetError(txtCompra, "Escribe un precio válido.");
+            if (!decimal.TryParse(txtVenta.Text, out venta) || venta < 0)
+                errorProvider1.SetError(txtVenta, "Escribe un precio válido.");
+            if (!int.TryParse(txtMinimo.Text, out minimo) || minimo < 0)
+                errorProvider1.SetError(txtMinimo, "Escribe un mínimo válido.");
+            if (errorProvider1.HasErrors)
+                return;
             try
             {
                 Refaccion refaccion = new Refaccion();
@@ -80,6 +89,7 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para consultar los registros y mostrarlos en la tabla.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
@@ -93,11 +103,10 @@ namespace Proyecto_4_parcial.Presentacion
                     {
                         estado = "Stock bajo";
                     }
+
                     if (!chkBajo.Checked || refaccion.Stock <= refaccion.StockMinimo)
                     {
-                        dgvDatos.Rows.Add(refaccion.Id, refaccion.Nombre, refaccion.Marca, refaccion.CategoriaId,
-                            refaccion.PrecioCompra, refaccion.PrecioVenta, refaccion.Stock,
-                            refaccion.StockMinimo, estado, refaccion.ValorInventario);
+                        dgvDatos.Rows.Add(refaccion.Id, refaccion.Nombre, refaccion.Marca, refaccion.CategoriaId, refaccion.PrecioCompra, refaccion.PrecioVenta, refaccion.Stock, refaccion.StockMinimo, estado, refaccion.ValorInventario);
                     }
                 }
             }
@@ -106,14 +115,17 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para registrar la entrada o salida de la refacción seleccionada.
         private void btnMovimiento_Click(object sender, EventArgs e)
         {
             try
             {
                 int cantidad = Convert.ToInt32(txtCantidad.Text);
-                if (cantidad <= 0) throw new ArgumentException("Escribe una cantidad positiva.");
-                if (cmbMovimiento.Text == "Salida") cantidad = -cantidad;
+                if (cantidad <= 0)
+                    throw new ArgumentException("Escribe una cantidad positiva.");
+                if (cmbMovimiento.Text == "Salida")
+                    cantidad = -cantidad;
                 negocio.RegistrarMovimiento(idSeleccionado, cantidad, txtMotivo.Text);
                 MessageBox.Show("Movimiento registrado.");
                 btnMostrar_Click(sender, e);
@@ -123,6 +135,7 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para asignar el registro seleccionado a la orden indicada.
         private void btnAsignar_Click(object sender, EventArgs e)
         {
@@ -137,6 +150,7 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para dar de baja el registro después de confirmar la operación.
         private void btnDarDeBaja_Click(object sender, EventArgs e)
         {
@@ -158,7 +172,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
             try
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
@@ -171,7 +186,9 @@ namespace Proyecto_4_parcial.Presentacion
                         txtCompra.Text = refaccion.PrecioCompra.ToString();
                         txtVenta.Text = refaccion.PrecioVenta.ToString();
                         txtMinimo.Text = refaccion.StockMinimo.ToString();
-                        foreach (CategoriaRefaccion categoria in cmbCategoria.Items) if (categoria.Id == refaccion.CategoriaId) cmbCategoria.SelectedItem = categoria;
+                        foreach (CategoriaRefaccion categoria in cmbCategoria.Items)
+                            if (categoria.Id == refaccion.CategoriaId)
+                                cmbCategoria.SelectedItem = categoria;
                     }
                 }
             }
@@ -180,6 +197,7 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para limpiar la captura y quitar la selección actual.
         private void btnBorrar_Click(object sender, EventArgs e)
         {
@@ -194,8 +212,11 @@ namespace Proyecto_4_parcial.Presentacion
             txtOrden.Clear();
             cmbCategoria.SelectedIndex = -1;
         }
-        //Boton para cerrar el formulario.
-        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
 
+        //Boton para cerrar el formulario.
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

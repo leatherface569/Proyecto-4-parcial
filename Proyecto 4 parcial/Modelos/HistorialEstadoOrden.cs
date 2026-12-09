@@ -9,6 +9,7 @@ namespace Proyecto_4_parcial.Modelos
         [Key]
         [Column("IdHistorial")]
         public int Id { get; set; }
+
         [Column("IdOrden")]
         public int OrdenId { get; set; }
         public string EstadoAnterior { get; set; }

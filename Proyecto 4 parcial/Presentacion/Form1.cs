@@ -6,9 +6,11 @@ namespace Proyecto_4_parcial
     public partial class Form1 : Form
     {
         private TallerServicio negocio = new TallerServicio();
-
         //Constructor del formulario que inicializa los controles.
-        public Form1() { InitializeComponent(); }
+        public Form1()
+        {
+            InitializeComponent();
+        }
 
         //Evento para abrir el módulo y activar su ventana si ya está abierta.
         private void clientesMenu_Click(object sender, EventArgs e)
@@ -23,8 +25,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmClientes formulario = new FrmClientes(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -34,6 +38,7 @@ namespace Proyecto_4_parcial
                 MessageBox.Show(ex.Message);
             }
         }
+
         //Evento para abrir el módulo y activar su ventana si ya está abierta.
         private void vehiculosMenu_Click(object sender, EventArgs e)
         {
@@ -47,8 +52,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmVehiculos formulario = new FrmVehiculos(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -72,8 +79,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmServicios formulario = new FrmServicios(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -97,8 +106,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmMecanicos formulario = new FrmMecanicos(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -122,8 +133,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmOrdenes formulario = new FrmOrdenes(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -147,8 +160,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -191,8 +206,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmRefacciones formulario = new FrmRefacciones(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -216,8 +233,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmCategorias formulario = new FrmCategorias(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -241,8 +260,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmReportes formulario = new FrmReportes(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -266,8 +287,10 @@ namespace Proyecto_4_parcial
                         abierto.Activate();
                         return;
                     }
+
                     abierto.Close();
                 }
+
                 FrmTrabajoMecanico formulario = new FrmTrabajoMecanico(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
@@ -285,6 +308,5 @@ namespace Proyecto_4_parcial
             CambiarUsuario = true;
             Close();
         }
-
     }
 }

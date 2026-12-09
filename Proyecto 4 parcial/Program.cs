@@ -14,11 +14,13 @@ namespace Proyecto_4_parcial
             do
             {
                 using FrmAcceso acceso = new FrmAcceso();
-                if (acceso.ShowDialog() != DialogResult.OK) return;
+                if (acceso.ShowDialog() != DialogResult.OK)
+                    return;
                 using Form1 principal = new Form1(new TallerServicio(acceso.Usuario));
                 Application.Run(principal);
                 cambiarUsuario = principal.CambiarUsuario;
-            } while (cambiarUsuario);
+            }
+            while (cambiarUsuario);
         }
     }
 }

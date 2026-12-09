@@ -11,6 +11,7 @@ namespace Proyecto_4_parcial.Modelos
 
         [Column("IdOrden")]
         public int OrdenId { get; set; }
+
         [Column("IdMecanico")]
         public int MecanicoId { get; set; }
         public DateTime FechaAsignacion { get; set; } = DateTime.Now;

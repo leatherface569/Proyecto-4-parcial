@@ -6,7 +6,6 @@ namespace Proyecto_4_parcial.Datos
 {
     public class TallerDatos : ITallerDatos
     {
-
         //Metodo para obtener la lista de clientes.
         public List<Cliente> MostrarClientes()
         {
@@ -22,7 +21,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Cliente registro = context.Clientes.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 return registro;
             }
         }
@@ -32,17 +32,20 @@ namespace Proyecto_4_parcial.Datos
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (registro.Id == 0) context.Clientes.Add(registro);
+                if (registro.Id == 0)
+                    context.Clientes.Add(registro);
                 else
                 {
                     Cliente guardado = context.Clientes.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
-                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    if (guardado == null)
+                        throw new ArgumentException("El registro no existe o fue dado de baja.");
                     guardado.Nombre = registro.Nombre;
                     guardado.Apellidos = registro.Apellidos;
                     guardado.Telefono = registro.Telefono;
                     guardado.Correo = registro.Correo;
                     guardado.Direccion = registro.Direccion;
                 }
+
                 context.SaveChanges();
             }
         }
@@ -53,7 +56,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Cliente registro = context.Clientes.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 registro.Activo = false;
                 context.SaveChanges();
             }
@@ -74,7 +78,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Vehiculo registro = context.Vehiculos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 return registro;
             }
         }
@@ -84,11 +89,13 @@ namespace Proyecto_4_parcial.Datos
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (registro.Id == 0) context.Vehiculos.Add(registro);
+                if (registro.Id == 0)
+                    context.Vehiculos.Add(registro);
                 else
                 {
                     Vehiculo guardado = context.Vehiculos.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
-                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    if (guardado == null)
+                        throw new ArgumentException("El registro no existe o fue dado de baja.");
                     //Al cambiar el tipo se conserva el Id del vehículo y sus relaciones con las órdenes.
                     if (guardado.Tipo != registro.Tipo)
                     {
@@ -103,10 +110,11 @@ namespace Proyecto_4_parcial.Datos
                             WHERE IdVehiculo={registro.Id} AND Activo=1");
                         return;
                     }
-                    guardado.ActualizarDatos(registro.ClienteId, registro.NumeroSerie, registro.Placa,
-                        registro.Marca, registro.Modelo, registro.Anio, registro.Kilometraje);
+
+                    guardado.ActualizarDatos(registro.ClienteId, registro.NumeroSerie, registro.Placa, registro.Marca, registro.Modelo, registro.Anio, registro.Kilometraje);
                     guardado.CambiarCaracteristica(registro.Caracteristica);
                 }
+
                 context.SaveChanges();
             }
         }
@@ -117,7 +125,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Vehiculo registro = context.Vehiculos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 registro.Activo = false;
                 context.SaveChanges();
             }
@@ -138,7 +147,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Servicio registro = context.Servicios.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 return registro;
             }
         }
@@ -148,16 +158,19 @@ namespace Proyecto_4_parcial.Datos
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (registro.Id == 0) context.Servicios.Add(registro);
+                if (registro.Id == 0)
+                    context.Servicios.Add(registro);
                 else
                 {
                     Servicio guardado = context.Servicios.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
-                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    if (guardado == null)
+                        throw new ArgumentException("El registro no existe o fue dado de baja.");
                     guardado.Nombre = registro.Nombre;
                     guardado.Descripcion = registro.Descripcion;
                     guardado.Precio = registro.Precio;
                     guardado.DuracionEstimadaMinutos = registro.DuracionEstimadaMinutos;
                 }
+
                 context.SaveChanges();
             }
         }
@@ -168,7 +181,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Servicio registro = context.Servicios.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 registro.Activo = false;
                 context.SaveChanges();
             }
@@ -189,7 +203,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Mecanico registro = context.Mecanicos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 return registro;
             }
         }
@@ -199,16 +214,19 @@ namespace Proyecto_4_parcial.Datos
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (registro.Id == 0) context.Mecanicos.Add(registro);
+                if (registro.Id == 0)
+                    context.Mecanicos.Add(registro);
                 else
                 {
                     Mecanico guardado = context.Mecanicos.FirstOrDefault(dato => dato.Id == registro.Id && dato.Activo);
-                    if (guardado == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                    if (guardado == null)
+                        throw new ArgumentException("El registro no existe o fue dado de baja.");
                     guardado.Nombre = registro.Nombre;
                     guardado.Telefono = registro.Telefono;
                     guardado.Especialidad = registro.Especialidad;
                     registro.FechaContratacion = guardado.FechaContratacion;
                 }
+
                 context.SaveChanges();
             }
         }
@@ -219,7 +237,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Mecanico registro = context.Mecanicos.FirstOrDefault(registro => registro.Id == id && registro.Activo);
-                if (registro == null) throw new ArgumentException("El registro no existe o fue dado de baja.");
+                if (registro == null)
+                    throw new ArgumentException("El registro no existe o fue dado de baja.");
                 registro.Activo = false;
                 context.SaveChanges();
             }
@@ -229,8 +248,7 @@ namespace Proyecto_4_parcial.Datos
         public List<HistorialEstadoOrden> HistorialOrden(int id)
         {
             using (AppDbContext context = new AppDbContext())
-                return context.HistorialEstados.Where(historial => historial.OrdenId == id)
-                    .OrderBy(historial => historial.FechaCambio).ThenBy(historial => historial.Id).ToList();
+                return context.HistorialEstados.Where(historial => historial.OrdenId == id).OrderBy(historial => historial.FechaCambio).ThenBy(historial => historial.Id).ToList();
         }
 
         //Metodo para obtener la lista de órdenes.
@@ -250,7 +268,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 OrdenServicio orden = context.Ordenes.FirstOrDefault(orden => orden.Id == id);
-                if (orden == null) throw new ArgumentException("La orden no existe.");
+                if (orden == null)
+                    throw new ArgumentException("La orden no existe.");
                 List<OrdenServicio> ordenes = new List<OrdenServicio>();
                 ordenes.Add(orden);
                 CargarDetalles(context, ordenes);
@@ -262,14 +281,14 @@ namespace Proyecto_4_parcial.Datos
         private void CargarDetalles(AppDbContext context, List<OrdenServicio> ordenes)
         {
             List<int> ids = new List<int>();
-            foreach (OrdenServicio orden in ordenes) ids.Add(orden.Id);
+            foreach (OrdenServicio orden in ordenes)
+                ids.Add(orden.Id);
             List<DetalleOrdenServicio> detalles = context.OrdenServicios.Where(detalle => ids.Contains(detalle.OrdenId)).ToList();
             List<Servicio> servicios = context.Servicios.ToList();
             List<Vehiculo> vehiculos = context.Vehiculos.ToList();
             List<Cliente> clientes = context.Clientes.ToList();
             List<Mecanico> mecanicos = context.Mecanicos.ToList();
-            List<TotalRefaccionesDTO> refacciones = context.TotalRefacciones.FromSqlRaw(
-                "SELECT IdOrden, SUM(Cantidad * PrecioUnitario) AS Total FROM dbo.OrdenRefacciones GROUP BY IdOrden").ToList();
+            List<TotalRefaccionesDTO> refacciones = context.TotalRefacciones.FromSqlRaw("SELECT IdOrden, SUM(Cantidad * PrecioUnitario) AS Total FROM dbo.OrdenRefacciones GROUP BY IdOrden").ToList();
             foreach (OrdenServicio orden in ordenes)
             {
                 foreach (Vehiculo vehiculo in vehiculos)
@@ -280,14 +299,19 @@ namespace Proyecto_4_parcial.Datos
                         orden.DatosVehiculo = vehiculo.Placa + " · " + vehiculo.Marca + " " + vehiculo.Modelo;
                     }
                 }
+
                 foreach (Cliente cliente in clientes)
                 {
-                    if (cliente.Id == orden.ClienteId) orden.NombreCliente = cliente.Nombre + " " + cliente.Apellidos;
+                    if (cliente.Id == orden.ClienteId)
+                        orden.NombreCliente = cliente.Nombre + " " + cliente.Apellidos;
                 }
+
                 foreach (Mecanico mecanico in mecanicos)
                 {
-                    if (mecanico.Id == orden.MecanicoId) orden.NombreMecanico = mecanico.Nombre;
+                    if (mecanico.Id == orden.MecanicoId)
+                        orden.NombreMecanico = mecanico.Nombre;
                 }
+
                 orden.LimpiarServicios();
                 foreach (DetalleOrdenServicio detalle in detalles)
                 {
@@ -295,14 +319,18 @@ namespace Proyecto_4_parcial.Datos
                     {
                         foreach (Servicio servicio in servicios)
                         {
-                            if (servicio.Id == detalle.ServicioId) detalle.Nombre = servicio.Nombre;
+                            if (servicio.Id == detalle.ServicioId)
+                                detalle.Nombre = servicio.Nombre;
                         }
+
                         orden.AgregarServicio(detalle);
                     }
                 }
+
                 foreach (TotalRefaccionesDTO refaccion in refacciones)
                 {
-                    if (refaccion.IdOrden == orden.Id) orden.TotalRefacciones = refaccion.Total;
+                    if (refaccion.IdOrden == orden.Id)
+                        orden.TotalRefacciones = refaccion.Total;
                 }
             }
         }
@@ -323,7 +351,8 @@ namespace Proyecto_4_parcial.Datos
                 else
                 {
                     OrdenServicio guardada = context.Ordenes.FirstOrDefault(dato => dato.Id == orden.Id);
-                    if (guardada == null) throw new ArgumentException("La orden no existe.");
+                    if (guardada == null)
+                        throw new ArgumentException("La orden no existe.");
                     if (guardada.Estado == "Terminada" || guardada.Estado == "Entregada" || guardada.Estado == "Cancelada")
                         throw new ArgumentException("No se puede modificar una orden cerrada.");
                     guardada.VehiculoId = orden.VehiculoId;
@@ -334,17 +363,21 @@ namespace Proyecto_4_parcial.Datos
                     guardada.Descripcion = orden.Descripcion;
                     guardada.Diagnostico = orden.Diagnostico;
                     guardada.Autorizada = orden.Autorizada;
-                    if (orden.Autorizada && guardada.FechaAutorizacion == null) guardada.FechaAutorizacion = DateTime.Now;
-                    if (!orden.Autorizada) guardada.FechaAutorizacion = null;
+                    if (orden.Autorizada && guardada.FechaAutorizacion == null)
+                        guardada.FechaAutorizacion = DateTime.Now;
+                    if (!orden.Autorizada)
+                        guardada.FechaAutorizacion = null;
                     List<DetalleOrdenServicio> anteriores = context.OrdenServicios.Where(detalle => detalle.OrdenId == orden.Id).ToList();
                     context.OrdenServicios.RemoveRange(anteriores);
                 }
+
                 context.SaveChanges();
                 foreach (DetalleOrdenServicio detalle in orden.Servicios)
                 {
                     detalle.OrdenId = orden.Id;
                     context.OrdenServicios.Add(detalle);
                 }
+
                 if (nueva)
                 {
                     HistorialEstadoOrden historial = new HistorialEstadoOrden();
@@ -353,6 +386,7 @@ namespace Proyecto_4_parcial.Datos
                     historial.UsuarioCambio = usuario;
                     context.HistorialEstados.Add(historial);
                 }
+
                 if (!context.Asignaciones.Any(a => a.OrdenId == orden.Id && a.MecanicoId == orden.MecanicoId))
                 {
                     AsignacionMecanico asignacion = new AsignacionMecanico();
@@ -361,6 +395,7 @@ namespace Proyecto_4_parcial.Datos
                     asignacion.ActividadRealizada = "Responsable de la orden";
                     context.Asignaciones.Add(asignacion);
                 }
+
                 context.SaveChanges();
                 transaccion.Commit();
             }
@@ -374,9 +409,12 @@ namespace Proyecto_4_parcial.Datos
             using (var transaccion = context.Database.BeginTransaction())
             {
                 OrdenServicio orden = context.Ordenes.FirstOrDefault(o => o.Id == id);
-                if (orden == null || orden.Estado != estadoAnterior) throw new ArgumentException("Vuelve a consultar el estado de la orden.");
-                if (estadoNuevo == "Cancelada") context.Database.ExecuteSqlRaw("EXEC dbo.sp_CancelarOrden @IdOrden={0}", id);
-                else context.Database.ExecuteSqlRaw("EXEC dbo.sp_CambiarEstadoOrden @IdOrden={0}, @EstadoNuevo={1}", id, estadoNuevo);
+                if (orden == null || orden.Estado != estadoAnterior)
+                    throw new ArgumentException("Vuelve a consultar el estado de la orden.");
+                if (estadoNuevo == "Cancelada")
+                    context.Database.ExecuteSqlRaw("EXEC dbo.sp_CancelarOrden @IdOrden={0}", id);
+                else
+                    context.Database.ExecuteSqlRaw("EXEC dbo.sp_CambiarEstadoOrden @IdOrden={0}, @EstadoNuevo={1}", id, estadoNuevo);
                 HistorialEstadoOrden historial = context.HistorialEstados.Where(h => h.OrdenId == id).OrderByDescending(h => h.Id).First();
                 historial.UsuarioCambio = usuario;
                 context.SaveChanges();
@@ -398,7 +436,8 @@ namespace Proyecto_4_parcial.Datos
         //Metodo para obtener los vehículos del cliente, incluyendo los dados de baja.
         public List<Vehiculo> HistorialVehiculosCliente(int id)
         {
-            using (AppDbContext context = new AppDbContext()) return context.Vehiculos.Where(v => v.ClienteId == id).OrderBy(v => v.Id).ToList();
+            using (AppDbContext context = new AppDbContext())
+                return context.Vehiculos.Where(v => v.ClienteId == id).OrderBy(v => v.Id).ToList();
         }
 
         //Metodo para obtener las órdenes de los vehículos del cliente con sus detalles.
@@ -431,7 +470,8 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 OrdenServicio orden = context.Ordenes.FirstOrDefault(o => o.Id == ordenId);
-                if (orden == null || orden.Estado == "Terminada" || orden.Estado == "Entregada" || orden.Estado == "Cancelada") throw new ArgumentException("Selecciona una orden abierta.");
+                if (orden == null || orden.Estado == "Terminada" || orden.Estado == "Entregada" || orden.Estado == "Cancelada")
+                    throw new ArgumentException("Selecciona una orden abierta.");
                 AsignacionMecanico asignacion = context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
                 if (asignacion == null)
                 {
@@ -440,6 +480,7 @@ namespace Proyecto_4_parcial.Datos
                     asignacion.MecanicoId = mecanicoId;
                     context.Asignaciones.Add(asignacion);
                 }
+
                 asignacion.ActividadRealizada = actividad;
                 context.SaveChanges();
             }
@@ -448,7 +489,8 @@ namespace Proyecto_4_parcial.Datos
         //Metodo para consultar la actividad y las horas del mecánico en una orden.
         public AsignacionMecanico ObtenerAsignacion(int ordenId, int mecanicoId)
         {
-            using (AppDbContext context = new AppDbContext()) return context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
+            using (AppDbContext context = new AppDbContext())
+                return context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
         }
 
         //Metodo para guardar el diagnóstico, las horas y la actividad del mecánico asignado.
@@ -459,9 +501,11 @@ namespace Proyecto_4_parcial.Datos
             using (var transaccion = context.Database.BeginTransaction())
             {
                 OrdenServicio orden = context.Ordenes.FirstOrDefault(o => o.Id == ordenId);
-                if (orden == null || orden.Estado == "Terminada" || orden.Estado == "Entregada" || orden.Estado == "Cancelada") throw new ArgumentException("La orden ya no admite cambios.");
+                if (orden == null || orden.Estado == "Terminada" || orden.Estado == "Entregada" || orden.Estado == "Cancelada")
+                    throw new ArgumentException("La orden ya no admite cambios.");
                 AsignacionMecanico asignacion = context.Asignaciones.FirstOrDefault(a => a.OrdenId == ordenId && a.MecanicoId == mecanicoId);
-                if (asignacion == null) throw new ArgumentException("La orden no está asignada a este mecánico.");
+                if (asignacion == null)
+                    throw new ArgumentException("La orden no está asignada a este mecánico.");
                 orden.Diagnostico = diagnostico;
                 asignacion.HorasTrabajadas = horas;
                 asignacion.ActividadRealizada = actividad;
@@ -473,13 +517,15 @@ namespace Proyecto_4_parcial.Datos
         //Metodo para consultar categorías.
         public List<CategoriaRefaccion> ObtenerCategorias()
         {
-            using (AppDbContext context = new AppDbContext()) return context.Categorias.OrderBy(c => c.Nombre).ToList();
+            using (AppDbContext context = new AppDbContext())
+                return context.Categorias.OrderBy(c => c.Nombre).ToList();
         }
 
         //Metodo para consultar refacciones.
         public List<Refaccion> ObtenerRefacciones()
         {
-            using (AppDbContext context = new AppDbContext()) return context.Refacciones.Where(r => r.Activo).OrderBy(r => r.Id).ToList();
+            using (AppDbContext context = new AppDbContext())
+                return context.Refacciones.Where(r => r.Activo).OrderBy(r => r.Id).ToList();
         }
 
         //Metodo para guardar categoría.
@@ -487,15 +533,19 @@ namespace Proyecto_4_parcial.Datos
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (context.Categorias.Any(c => c.Nombre == categoria.Nombre && c.Id != categoria.Id)) throw new ArgumentException("La categoría ya existe.");
-                if (categoria.Id == 0) context.Categorias.Add(categoria);
+                if (context.Categorias.Any(c => c.Nombre == categoria.Nombre && c.Id != categoria.Id))
+                    throw new ArgumentException("La categoría ya existe.");
+                if (categoria.Id == 0)
+                    context.Categorias.Add(categoria);
                 else
                 {
                     CategoriaRefaccion guardada = context.Categorias.Find(categoria.Id);
-                    if (guardada == null) throw new ArgumentException("La categoría no existe.");
+                    if (guardada == null)
+                        throw new ArgumentException("La categoría no existe.");
                     guardada.Nombre = categoria.Nombre;
                     guardada.Descripcion = categoria.Descripcion;
                 }
+
                 context.SaveChanges();
             }
         }
@@ -505,7 +555,8 @@ namespace Proyecto_4_parcial.Datos
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (!context.Categorias.Any(c => c.Id == refaccion.CategoriaId)) throw new ArgumentException("Selecciona una categoría registrada.");
+                if (!context.Categorias.Any(c => c.Id == refaccion.CategoriaId))
+                    throw new ArgumentException("Selecciona una categoría registrada.");
                 if (refaccion.Id == 0)
                 {
                     refaccion.Stock = 0;
@@ -514,7 +565,8 @@ namespace Proyecto_4_parcial.Datos
                 else
                 {
                     Refaccion guardada = context.Refacciones.FirstOrDefault(r => r.Id == refaccion.Id && r.Activo);
-                    if (guardada == null) throw new ArgumentException("La refacción no existe.");
+                    if (guardada == null)
+                        throw new ArgumentException("La refacción no existe.");
                     guardada.Nombre = refaccion.Nombre;
                     guardada.Marca = refaccion.Marca;
                     guardada.CategoriaId = refaccion.CategoriaId;
@@ -522,6 +574,7 @@ namespace Proyecto_4_parcial.Datos
                     guardada.PrecioVenta = refaccion.PrecioVenta;
                     guardada.StockMinimo = refaccion.StockMinimo;
                 }
+
                 context.SaveChanges();
             }
         }
@@ -532,8 +585,10 @@ namespace Proyecto_4_parcial.Datos
             using (AppDbContext context = new AppDbContext())
             {
                 Refaccion refaccion = context.Refacciones.FirstOrDefault(r => r.Id == id && r.Activo);
-                if (refaccion == null) throw new ArgumentException("La refacción no existe.");
-                if (refaccion.Stock != 0) throw new ArgumentException("Registra la salida de las existencias antes de darla de baja.");
+                if (refaccion == null)
+                    throw new ArgumentException("La refacción no existe.");
+                if (refaccion.Stock != 0)
+                    throw new ArgumentException("Registra la salida de las existencias antes de darla de baja.");
                 refaccion.Activo = false;
                 context.SaveChanges();
             }
@@ -542,19 +597,22 @@ namespace Proyecto_4_parcial.Datos
         //Metodo para registrar una entrada o salida de inventario mediante el procedimiento de SQL Server.
         public void RegistrarMovimiento(int id, int cantidad, string motivo)
         {
-            using (AppDbContext context = new AppDbContext()) context.Database.ExecuteSqlRaw("EXEC dbo.sp_RegistrarMovimiento @IdRefaccion={0}, @Cantidad={1}, @Motivo={2}", id, cantidad, motivo);
+            using (AppDbContext context = new AppDbContext())
+                context.Database.ExecuteSqlRaw("EXEC dbo.sp_RegistrarMovimiento @IdRefaccion={0}, @Cantidad={1}, @Motivo={2}", id, cantidad, motivo);
         }
 
         //Metodo para agregar una refacción a la orden y descuenta las existencias mediante SQL Server.
         public void AgregarRefaccionOrden(int ordenId, int refaccionId, int cantidad)
         {
-            using (AppDbContext context = new AppDbContext()) context.Database.ExecuteSqlRaw("EXEC dbo.sp_AgregarRefaccion @IdOrden={0}, @IdRefaccion={1}, @Cantidad={2}", ordenId, refaccionId, cantidad);
+            using (AppDbContext context = new AppDbContext())
+                context.Database.ExecuteSqlRaw("EXEC dbo.sp_AgregarRefaccion @IdOrden={0}, @IdRefaccion={1}, @Cantidad={2}", ordenId, refaccionId, cantidad);
         }
 
         //Metodo para registrar el pago mediante SQL Server, que valida el saldo pendiente.
         public void RegistrarPago(int ordenId, decimal importe)
         {
-            using (AppDbContext context = new AppDbContext()) context.Database.ExecuteSqlRaw("EXEC dbo.sp_RegistrarPago @IdOrden={0}, @Importe={1}", ordenId, importe);
+            using (AppDbContext context = new AppDbContext())
+                context.Database.ExecuteSqlRaw("EXEC dbo.sp_RegistrarPago @IdOrden={0}, @Importe={1}", ordenId, importe);
         }
 
         //Metodo para obtener las refacciones utilizadas en la orden con sus nombres y precios.
@@ -566,7 +624,8 @@ namespace Proyecto_4_parcial.Datos
                 List<Refaccion> refacciones = context.Refacciones.ToList();
                 foreach (OrdenRefaccion detalle in detalles)
                     foreach (Refaccion refaccion in refacciones)
-                        if (refaccion.Id == detalle.RefaccionId) detalle.NombreRefaccion = refaccion.Nombre;
+                        if (refaccion.Id == detalle.RefaccionId)
+                            detalle.NombreRefaccion = refaccion.Nombre;
                 return detalles;
             }
         }
@@ -580,7 +639,8 @@ namespace Proyecto_4_parcial.Datos
                 List<Mecanico> mecanicos = context.Mecanicos.ToList();
                 foreach (AsignacionMecanico asignacion in asignaciones)
                     foreach (Mecanico mecanico in mecanicos)
-                        if (mecanico.Id == asignacion.MecanicoId) asignacion.NombreMecanico = mecanico.Nombre;
+                        if (mecanico.Id == asignacion.MecanicoId)
+                            asignacion.NombreMecanico = mecanico.Nombre;
                 return asignaciones;
             }
         }
@@ -588,7 +648,8 @@ namespace Proyecto_4_parcial.Datos
         //Metodo para obtener los pagos registrados para la orden.
         public List<Pago> PagosOrden(int id)
         {
-            using (AppDbContext context = new AppDbContext()) return context.Pagos.Where(p => p.OrdenId == id).OrderBy(p => p.Id).ToList();
+            using (AppDbContext context = new AppDbContext())
+                return context.Pagos.Where(p => p.OrdenId == id).OrderBy(p => p.Id).ToList();
         }
 
         //Metodo para ejecutar la consulta del reporte seleccionado.
@@ -618,11 +679,13 @@ namespace Proyecto_4_parcial.Datos
                 case "Saldos pendientes":
                     sql = "SELECT IdOrden Id, Cliente Nombre, Placa Detalle, 1 Cantidad, COALESCE(TotalOrden,0) Importe, dbo.fn_SaldoOrden(IdOrden) Saldo, Estado, FechaIngreso Fecha FROM dbo.vw_ResumenOrdenes WHERE Estado<>N'Cancelada' AND dbo.fn_SaldoOrden(IdOrden)>0 ORDER BY IdOrden";
                     break;
-                default: throw new ArgumentException("Selecciona un reporte.");
+                default:
+                    throw new ArgumentException("Selecciona un reporte.");
             }
-            using (AppDbContext context = new AppDbContext()) return context.Reportes.FromSqlRaw(sql, id).ToList();
-        }
 
+            using (AppDbContext context = new AppDbContext())
+                return context.Reportes.FromSqlRaw(sql, id).ToList();
+        }
 
         //Metodo para consultar cuántas órdenes abiertas tiene cada mecánico.
         public List<FilaReporte> DisponibilidadMecanicos()
@@ -638,6 +701,5 @@ namespace Proyecto_4_parcial.Datos
                     GROUP BY m.IdMecanico,m.NombreCompleto,m.Especialidad").ToList();
             }
         }
-
     }
 }

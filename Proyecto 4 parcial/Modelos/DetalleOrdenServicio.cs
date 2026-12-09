@@ -8,13 +8,22 @@ namespace Proyecto_4_parcial.Modelos
     {
         [Column("IdServicio")]
         public int ServicioId { get; set; }
+
         [NotMapped]
         public string Nombre { get; set; }
         public int Cantidad { get; set; }
+
         [Column("PrecioAplicado")]
         public decimal Precio { get; set; }
+
         [NotMapped]
-        public decimal Subtotal { get { return Cantidad * Precio - Descuento; } }
+        public decimal Subtotal
+        {
+            get
+            {
+                return Cantidad * Precio - Descuento;
+            }
+        }
 
         [Column("IdOrden")]
         public int OrdenId { get; set; }
@@ -22,7 +31,10 @@ namespace Proyecto_4_parcial.Modelos
         public string Observaciones { get; set; }
 
         //Constructor de la clase DetalleOrdenServicio.
-        public DetalleOrdenServicio() { }
+        public DetalleOrdenServicio()
+        {
+        }
+
         //Constructor de la clase DetalleOrdenServicio.
         public DetalleOrdenServicio(int servicioId, string nombre, int cantidad, decimal precio)
         {

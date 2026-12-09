@@ -9,6 +9,7 @@ namespace Proyecto_4_parcial.Modelos
         [Key]
         [Column("IdPago")]
         public int Id { get; set; }
+
         [Column("IdOrden")]
         public int OrdenId { get; set; }
         public DateTime Fecha { get; set; } = DateTime.Now;

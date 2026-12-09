@@ -12,8 +12,10 @@ namespace Proyecto_4_parcial.Modelos
         [Key]
         [Column("IdOrdenRefaccion")]
         public int Id { get; set; }
+
         [Column("IdOrden")]
         public int OrdenId { get; set; }
+
         [Column("IdRefaccion")]
         public int RefaccionId { get; set; }
         public int Cantidad { get; set; }

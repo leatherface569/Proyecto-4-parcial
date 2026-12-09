@@ -20,14 +20,16 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         public UsuarioAplicacion Usuario;
-
         //Boton para validar los datos de acceso e iniciar la sesión.
         private void btnIngresar_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
-            if (string.IsNullOrWhiteSpace(txtUsuario.Text)) errorProvider1.SetError(txtUsuario, "Escribe el usuario.");
-            if (string.IsNullOrWhiteSpace(txtClave.Text)) errorProvider1.SetError(txtClave, "Escribe la contraseña.");
-            if (errorProvider1.HasErrors) return;
+            if (string.IsNullOrWhiteSpace(txtUsuario.Text))
+                errorProvider1.SetError(txtUsuario, "Escribe el usuario.");
+            if (string.IsNullOrWhiteSpace(txtClave.Text))
+                errorProvider1.SetError(txtClave, "Escribe la contraseña.");
+            if (errorProvider1.HasErrors)
+                return;
             try
             {
                 SeguridadServicio seguridad = new SeguridadServicio();
@@ -41,12 +43,12 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para cancelar el acceso y cerrar el formulario.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
             Close();
         }
-
     }
 }

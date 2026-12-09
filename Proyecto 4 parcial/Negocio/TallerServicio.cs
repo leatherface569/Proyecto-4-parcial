@@ -7,7 +7,6 @@ namespace Proyecto_4_parcial.Negocio
     {
         //La interfaz permite usar los métodos de datos desde la capa de negocio.
         private ITallerDatos datos = new TallerDatos();
-
         //Metodo para consultar clientes.
         public List<Cliente> ObtenerClientes()
         {
@@ -30,6 +29,7 @@ namespace Proyecto_4_parcial.Negocio
             {
                 throw new ArgumentException("No se recibieron los datos del cliente.");
             }
+
             ValidarNombre(cliente.Nombre);
             ValidarTexto(cliente.Apellidos, "los apellidos", 80);
             ValidarTexto(cliente.Direccion, "la dirección", 150);
@@ -48,6 +48,7 @@ namespace Proyecto_4_parcial.Negocio
             {
                 throw new ArgumentException("No se recibieron los datos del vehículo.");
             }
+
             ValidarPropietario(vehiculo.ClienteId);
             ValidarTipo(vehiculo.Tipo);
             ValidarNumeroSerie(vehiculo.NumeroSerie);
@@ -96,6 +97,7 @@ namespace Proyecto_4_parcial.Negocio
             {
                 throw new ArgumentException("El teléfono debe tener 10 dígitos.");
             }
+
             foreach (char numero in telefono)
             {
                 if (!char.IsDigit(numero))
@@ -112,6 +114,7 @@ namespace Proyecto_4_parcial.Negocio
             {
                 throw new ArgumentException("El correo es obligatorio.");
             }
+
             if (!correo.Contains("@") || !correo.Contains("."))
             {
                 throw new ArgumentException("El correo no es válido.");
@@ -140,6 +143,7 @@ namespace Proyecto_4_parcial.Negocio
                     return;
                 }
             }
+
             throw new ArgumentException("Selecciona un propietario registrado.");
         }
 
@@ -149,7 +153,6 @@ namespace Proyecto_4_parcial.Negocio
             switch (tipo)
             {
                 case "Automóvil":
-                case "Sedan":
                 case "Motocicleta":
                 case "Camioneta":
                     return;
@@ -174,6 +177,7 @@ namespace Proyecto_4_parcial.Negocio
             {
                 throw new ArgumentException("La placa debe tener entre 5 y 10 caracteres.");
             }
+
             string permitidos = "abcdefghijklmnopqrstuvwxyz0123456789-";
             foreach (char caracter in placa.ToLower())
             {
@@ -269,8 +273,10 @@ namespace Proyecto_4_parcial.Negocio
                 if (orden.VehiculoId == id && !OrdenCerrada(orden.Estado))
                     throw new ArgumentException("El vehículo tiene órdenes sin terminar.");
             }
+
             datos.EliminarVehiculo(id);
         }
+
         //Metodo para comprobar que se haya seleccionado un registro de la tabla.
         private void ValidarSeleccion(int id, string registro)
         {
@@ -296,21 +302,25 @@ namespace Proyecto_4_parcial.Negocio
             return datos.ObtenerVehiculo(id);
         }
 
-
         //Metodo para consultar servicios.
         public List<Servicio> ObtenerServicios()
         {
-            ValidarPermiso("Recepcion,Mecanico"); return datos.MostrarServicios();
+            ValidarPermiso("Recepcion,Mecanico");
+            return datos.MostrarServicios();
         }
+
         //Metodo para consultar mecánicos.
         public List<Mecanico> ObtenerMecanicos()
         {
-            ValidarPermiso("Recepcion"); return datos.MostrarMecanicos();
+            ValidarPermiso("Recepcion");
+            return datos.MostrarMecanicos();
         }
+
         //Metodo para consultar órdenes.
         public List<OrdenServicio> ObtenerOrdenes()
         {
-            ValidarPermiso("Recepcion"); return datos.MostrarOrdenes();
+            ValidarPermiso("Recepcion");
+            return datos.MostrarOrdenes();
         }
 
         //Metodo para consultar servicio.
@@ -341,7 +351,8 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarServicio(Servicio servicio)
         {
             ValidarPermiso("");
-            if (servicio == null) throw new ArgumentException("No se recibieron los datos del servicio.");
+            if (servicio == null)
+                throw new ArgumentException("No se recibieron los datos del servicio.");
             ValidarTexto(servicio.Nombre, "el nombre del servicio", 80);
             ValidarTexto(servicio.Descripcion, "la descripción del servicio", 200);
             ValidarPositivo(servicio.Precio, "precio");
@@ -364,7 +375,8 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarMecanico(Mecanico mecanico)
         {
             ValidarPermiso("");
-            if (mecanico == null) throw new ArgumentException("No se recibieron los datos del mecánico.");
+            if (mecanico == null)
+                throw new ArgumentException("No se recibieron los datos del mecánico.");
             ValidarTexto(mecanico.Nombre, "el nombre del mecánico", 100);
             ValidarTelefono(mecanico.Telefono);
             ValidarTexto(mecanico.Especialidad, "la especialidad", 60);
@@ -400,6 +412,7 @@ namespace Proyecto_4_parcial.Negocio
                     }
                 }
             }
+
             datos.EliminarServicio(id);
         }
 
@@ -413,6 +426,7 @@ namespace Proyecto_4_parcial.Negocio
                 if (orden.MecanicoId == id && !OrdenCerrada(orden.Estado))
                     throw new ArgumentException("El mecánico tiene órdenes sin terminar.");
             }
+
             datos.EliminarMecanico(id);
         }
 
@@ -420,7 +434,8 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarOrden(OrdenServicio orden)
         {
             ValidarPermiso("Recepcion");
-            if (orden == null) throw new ArgumentException("No se recibieron los datos de la orden.");
+            if (orden == null)
+                throw new ArgumentException("No se recibieron los datos de la orden.");
             PrepararEstadoOrden(orden);
             ValidarDatosOrden(orden);
             ValidarServiciosOrden(orden);
@@ -435,6 +450,7 @@ namespace Proyecto_4_parcial.Negocio
                 orden.Estado = "Recibida";
                 return;
             }
+
             OrdenServicio registrada = ObtenerOrden(orden.Id);
             if (OrdenCerrada(registrada.Estado))
                 throw new EstadoOrdenException("Una orden terminada no se puede modificar.");
@@ -484,7 +500,8 @@ namespace Proyecto_4_parcial.Negocio
         //Metodo para comprobar cantidad, precio y descuento de cada servicio.
         private void ValidarDetalleOrden(DetalleOrdenServicio detalle)
         {
-            if (detalle == null) throw new ArgumentException("El detalle del servicio está vacío.");
+            if (detalle == null)
+                throw new ArgumentException("El detalle del servicio está vacío.");
             ObtenerServicio(detalle.ServicioId);
             ValidarPositivo(detalle.Cantidad, "cantidad");
             ValidarPositivo(detalle.Precio, "precio");
@@ -538,22 +555,35 @@ namespace Proyecto_4_parcial.Negocio
                     permitido = false;
                     break;
             }
+
             if (estado == "En reparacion" && (!orden.Autorizada || string.IsNullOrWhiteSpace(orden.Diagnostico)))
                 throw new EstadoOrdenException("Registra el diagnóstico y la autorización del cliente antes de iniciar la reparación.");
-            if (!permitido) throw new EstadoOrdenException("Selecciona el siguiente estado de la orden o cancela una orden abierta.");
+            if (!permitido)
+                throw new EstadoOrdenException("Selecciona el siguiente estado de la orden o cancela una orden abierta.");
             datos.CambiarEstadoOrden(id, orden.Estado, estado, usuario.NombreUsuario);
         }
+
         private UsuarioAplicacion usuario;
         //Constructor de la clase TallerServicio.
-        public TallerServicio() { }
+        public TallerServicio()
+        {
+        }
+
         //Constructor de la clase TallerServicio.
         public TallerServicio(UsuarioAplicacion sesion)
         {
-            if (sesion == null) throw new UnauthorizedAccessException("Inicia sesión.");
+            if (sesion == null)
+                throw new UnauthorizedAccessException("Inicia sesión.");
             usuario = new SeguridadServicio().RevisarSesion(sesion);
         }
 
-        public UsuarioAplicacion UsuarioActual { get { return usuario; } }
+        public UsuarioAplicacion UsuarioActual
+        {
+            get
+            {
+                return usuario;
+            }
+        }
 
         //Metodo para revisar la sesión y comprueba si el perfil tiene permiso para la operación.
         public void ValidarPermiso(string perfiles)
@@ -568,10 +598,13 @@ namespace Proyecto_4_parcial.Negocio
                 case "Almacen":
                     foreach (string perfil in perfiles.Split(','))
                     {
-                        if (perfil == usuario.Perfil) return;
+                        if (perfil == usuario.Perfil)
+                            return;
                     }
+
                     break;
             }
+
             throw new UnauthorizedAccessException("Tu perfil no tiene permiso para esta opción.");
         }
 
@@ -579,7 +612,8 @@ namespace Proyecto_4_parcial.Negocio
         public List<Cliente> BuscarClientes(string texto)
         {
             ValidarPermiso("Recepcion");
-            if (string.IsNullOrWhiteSpace(texto)) throw new ArgumentException("Escribe nombre, teléfono, correo o ID.");
+            if (string.IsNullOrWhiteSpace(texto))
+                throw new ArgumentException("Escribe nombre, teléfono, correo o ID.");
             return datos.BuscarClientes(texto.Trim());
         }
 
@@ -601,7 +635,8 @@ namespace Proyecto_4_parcial.Negocio
         public List<OrdenServicio> CargaMecanico(int id)
         {
             ValidarPermiso("Recepcion,Mecanico");
-            if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != id) throw new UnauthorizedAccessException("Solo puedes consultar tus órdenes.");
+            if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != id)
+                throw new UnauthorizedAccessException("Solo puedes consultar tus órdenes.");
             return datos.CargaMecanico(id);
         }
 
@@ -609,7 +644,8 @@ namespace Proyecto_4_parcial.Negocio
         public AsignacionMecanico ObtenerAsignacion(int ordenId, int mecanicoId)
         {
             ValidarPermiso("Recepcion,Mecanico");
-            if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != mecanicoId) throw new UnauthorizedAccessException("Solo puedes consultar tu trabajo.");
+            if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != mecanicoId)
+                throw new UnauthorizedAccessException("Solo puedes consultar tu trabajo.");
             return datos.ObtenerAsignacion(ordenId, mecanicoId);
         }
 
@@ -626,10 +662,12 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarTrabajo(int ordenId, int mecanicoId, string diagnostico, decimal horas, string actividad)
         {
             ValidarPermiso("Mecanico");
-            if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != mecanicoId) throw new UnauthorizedAccessException("Solo puedes registrar tu trabajo.");
+            if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != mecanicoId)
+                throw new UnauthorizedAccessException("Solo puedes registrar tu trabajo.");
             ValidarTexto(diagnostico, "el diagnóstico", 200);
             ValidarTexto(actividad, "la actividad", 200);
-            if (horas < 0 || horas > 9999) throw new ArgumentException("Escribe las horas acumuladas entre 0 y 9999.");
+            if (horas < 0 || horas > 9999)
+                throw new ArgumentException("Escribe las horas acumuladas entre 0 y 9999.");
             datos.GuardarTrabajo(ordenId, mecanicoId, diagnostico.Trim(), horas, actividad.Trim());
         }
 
@@ -651,7 +689,8 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarCategoria(CategoriaRefaccion categoria)
         {
             ValidarPermiso("Almacen");
-            if (categoria == null) throw new ArgumentException("No se recibieron los datos de la categoría.");
+            if (categoria == null)
+                throw new ArgumentException("No se recibieron los datos de la categoría.");
             ValidarTexto(categoria.Nombre, "el nombre de la categoría", 60);
             ValidarTexto(categoria.Descripcion, "la descripción de la categoría", 200);
             datos.GuardarCategoria(categoria);
@@ -661,10 +700,12 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarRefaccion(Refaccion refaccion)
         {
             ValidarPermiso("Almacen");
-            if (refaccion == null) throw new ArgumentException("No se recibieron los datos de la refacción.");
+            if (refaccion == null)
+                throw new ArgumentException("No se recibieron los datos de la refacción.");
             ValidarTexto(refaccion.Nombre, "el nombre de la refacción", 100);
             ValidarTexto(refaccion.Marca, "la marca de la refacción", 40);
-            if (refaccion.PrecioCompra < 0 || refaccion.PrecioVenta < 0 || refaccion.StockMinimo < 0) throw new ArgumentException("Los precios y el stock mínimo no pueden ser negativos.");
+            if (refaccion.PrecioCompra < 0 || refaccion.PrecioVenta < 0 || refaccion.StockMinimo < 0)
+                throw new ArgumentException("Los precios y el stock mínimo no pueden ser negativos.");
             datos.GuardarRefaccion(refaccion);
         }
 
@@ -679,7 +720,8 @@ namespace Proyecto_4_parcial.Negocio
         public void RegistrarMovimiento(int id, int cantidad, string motivo)
         {
             ValidarPermiso("Almacen");
-            if (cantidad == 0 || string.IsNullOrWhiteSpace(motivo) || motivo.Length > 200) throw new ArgumentException("Escribe cantidad y motivo del movimiento.");
+            if (cantidad == 0 || string.IsNullOrWhiteSpace(motivo) || motivo.Length > 200)
+                throw new ArgumentException("Escribe cantidad y motivo del movimiento.");
             datos.RegistrarMovimiento(id, cantidad, motivo.Trim());
         }
 
@@ -725,11 +767,12 @@ namespace Proyecto_4_parcial.Negocio
         public List<FilaReporte> ConsultarReporte(string tipo, int id)
         {
             ValidarPermiso("Recepcion,Almacen");
-            if (usuario.Perfil == "Almacen" && tipo != "Stock bajo") throw new UnauthorizedAccessException("Almacén solo puede consultar el reporte de stock bajo.");
-            if (tipo == "Historial por vehículo" && id <= 0) throw new ArgumentException("Escribe el ID del vehículo.");
+            if (usuario.Perfil == "Almacen" && tipo != "Stock bajo")
+                throw new UnauthorizedAccessException("Almacén solo puede consultar el reporte de stock bajo.");
+            if (tipo == "Historial por vehículo" && id <= 0)
+                throw new ArgumentException("Escribe el ID del vehículo.");
             return datos.ConsultarReporte(tipo, id);
         }
-
 
         //Metodo para consultar cuántas órdenes abiertas tiene cada mecánico.
         public List<FilaReporte> DisponibilidadMecanicos()
@@ -742,9 +785,9 @@ namespace Proyecto_4_parcial.Negocio
         public Mecanico ObtenerMiMecanico()
         {
             ValidarPermiso("Mecanico");
-            if (usuario.MecanicoId == null) throw new ArgumentException("Tu usuario no está relacionado con un mecánico.");
+            if (usuario.MecanicoId == null)
+                throw new ArgumentException("Tu usuario no está relacionado con un mecánico.");
             return datos.ObtenerMecanico(usuario.MecanicoId.Value);
         }
-
     }
 }

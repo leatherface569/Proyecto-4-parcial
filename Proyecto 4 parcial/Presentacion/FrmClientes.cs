@@ -9,7 +9,6 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
-
         //Constructor del formulario que inicializa los controles.
         public FrmClientes()
         {
@@ -27,8 +26,8 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["Correo"].FillWeight = 230;
             dgvDatos.Columns["Direccion"].FillWeight = 240;
             dgvDatos.Columns["Apellidos"].DisplayIndex = 2;
-
         }
+
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmClientes(TallerServicio servicio) : this()
         {
@@ -38,11 +37,11 @@ namespace Proyecto_4_parcial.Presentacion
         //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos()) return;
+            if (!ValidarCampos())
+                return;
             try
             {
-                Cliente cliente = new Cliente(idSeleccionado, Nombre.Trim(),
-                    Telefono.Trim(), Correo.Trim());
+                Cliente cliente = new Cliente(idSeleccionado, Nombre.Trim(), Telefono.Trim(), Correo.Trim());
                 cliente.Apellidos = Apellidos.Trim();
                 cliente.Direccion = Direccion.Trim();
                 negocio.GuardarCliente(cliente);
@@ -92,7 +91,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
             try
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
@@ -139,41 +139,77 @@ namespace Proyecto_4_parcial.Presentacion
             txtBuscar.Clear();
             dgvDatos.ClearSelection();
         }
+
         //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-
-
         private string Nombre
         {
-            get { return txtNombre.Text; }
-            set { txtNombre.Text = value; }
+            get
+            {
+                return txtNombre.Text;
+            }
+
+            set
+            {
+                txtNombre.Text = value;
+            }
         }
+
         private string Telefono
         {
-            get { return txtTelefono.Text; }
-            set { txtTelefono.Text = value; }
+            get
+            {
+                return txtTelefono.Text;
+            }
+
+            set
+            {
+                txtTelefono.Text = value;
+            }
         }
+
         private string Correo
         {
-            get { return txtCorreo.Text; }
-            set { txtCorreo.Text = value; }
+            get
+            {
+                return txtCorreo.Text;
+            }
+
+            set
+            {
+                txtCorreo.Text = value;
+            }
         }
 
         // Valida la captura antes de crear el objeto Cliente.
         private string Apellidos
         {
-            get { return txtApellidos.Text; }
-            set { txtApellidos.Text = value; }
+            get
+            {
+                return txtApellidos.Text;
+            }
+
+            set
+            {
+                txtApellidos.Text = value;
+            }
         }
 
         private string Direccion
         {
-            get { return txtDireccion.Text; }
-            set { txtDireccion.Text = value; }
+            get
+            {
+                return txtDireccion.Text;
+            }
+
+            set
+            {
+                txtDireccion.Text = value;
+            }
         }
 
         //Metodo para validar la captura y muestra los errores junto a los campos.
@@ -203,6 +239,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtCorreo, "El correo no es válido.");
                 correcto = false;
             }
+
             return correcto;
         }
 
@@ -226,6 +263,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtNombre, "El nombre es obligatorio.");
                 correcto = false;
             }
+
             if (txtTelefono.Text.Length != 10)
             {
                 errorProvider1.SetError(txtTelefono, "El teléfono debe tener 10 dígitos.");
@@ -243,8 +281,10 @@ namespace Proyecto_4_parcial.Presentacion
                     }
                 }
             }
+
             return correcto;
         }
+
         //Metodo para limpiar los campos de nombre y teléfono.
         private void LimpiarPersona()
         {
@@ -252,7 +292,6 @@ namespace Proyecto_4_parcial.Presentacion
             txtTelefono.Clear();
             errorProvider1.Clear();
         }
-
 
         //Boton para consultar los vehículos y las órdenes del cliente seleccionado.
         private void btnHistorial_Click(object sender, EventArgs e)
@@ -269,6 +308,5 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
-
     }
 }

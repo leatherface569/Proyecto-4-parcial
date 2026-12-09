@@ -9,7 +9,6 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
-
         //Constructor del formulario que inicializa los controles.
         public FrmServicios()
         {
@@ -26,9 +25,9 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["Duracion"].FillWeight = 150;
             dgvDatos.Columns["Precio"].DefaultCellStyle.Format = "C2";
             dgvDatos.Columns["Descripcion"].HeaderText = "Descripción";
-
             dgvDatos.Columns.Add("Activo", "Activo");
         }
+
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmServicios(TallerServicio servicio) : this()
         {
@@ -40,7 +39,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Boton para validar y guardar los datos capturados.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos()) return;
+            if (!ValidarCampos())
+                return;
             try
             {
                 Servicio registro = new Servicio(idSeleccionado, Nombre.Trim(), Descripcion.Trim(), Convert.ToDecimal(Precio));
@@ -93,7 +93,8 @@ namespace Proyecto_4_parcial.Presentacion
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
             try
             {
                 idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
@@ -139,34 +140,63 @@ namespace Proyecto_4_parcial.Presentacion
             txtBuscar.Clear();
             dgvDatos.ClearSelection();
         }
+
         //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-
-
         private string Nombre
         {
-            get { return txtNombre.Text; }
-            set { txtNombre.Text = value; }
+            get
+            {
+                return txtNombre.Text;
+            }
+
+            set
+            {
+                txtNombre.Text = value;
+            }
         }
+
         private string Descripcion
         {
-            get { return txtDescripcion.Text; }
-            set { txtDescripcion.Text = value; }
+            get
+            {
+                return txtDescripcion.Text;
+            }
+
+            set
+            {
+                txtDescripcion.Text = value;
+            }
         }
+
         private string Precio
         {
-            get { return txtPrecio.Text; }
-            set { txtPrecio.Text = value; }
+            get
+            {
+                return txtPrecio.Text;
+            }
+
+            set
+            {
+                txtPrecio.Text = value;
+            }
         }
 
         private string Duracion
         {
-            get { return txtDuracion.Text; }
-            set { txtDuracion.Text = value; }
+            get
+            {
+                return txtDuracion.Text;
+            }
+
+            set
+            {
+                txtDuracion.Text = value;
+            }
         }
 
         //Metodo para validar la captura y muestra los errores junto a los campos.
@@ -177,7 +207,8 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 int minutos = Convert.ToInt32(txtDuracion.Text);
-                if (minutos <= 0) throw new ArgumentException();
+                if (minutos <= 0)
+                    throw new ArgumentException();
             }
             catch (Exception)
             {
@@ -190,21 +221,25 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtNombre, "Este dato es obligatorio.");
                 correcto = false;
             }
+
             if (string.IsNullOrWhiteSpace(txtDescripcion.Text))
             {
                 errorProvider1.SetError(txtDescripcion, "Este dato es obligatorio.");
                 correcto = false;
             }
+
             try
             {
                 decimal precio = Convert.ToDecimal(txtPrecio.Text);
-                if (precio <= 0) throw new ArgumentException("El precio debe ser mayor que cero.");
+                if (precio <= 0)
+                    throw new ArgumentException("El precio debe ser mayor que cero.");
             }
             catch (Exception)
             {
                 errorProvider1.SetError(txtPrecio, "Escribe un precio mayor que cero.");
                 correcto = false;
             }
+
             return correcto;
         }
 
@@ -217,6 +252,5 @@ namespace Proyecto_4_parcial.Presentacion
             txtDuracion.Clear();
             errorProvider1.Clear();
         }
-
     }
 }

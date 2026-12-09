@@ -13,13 +13,15 @@ namespace Proyecto_4_parcial.Modelos
         public string Telefono { get; set; } = "";
         public string Correo { get; set; } = "";
         public bool Activo { get; set; } = true;
-
         public string Apellidos { get; set; } = "";
         public string Direccion { get; set; } = "";
         public DateTime FechaRegistro { get; set; } = DateTime.Now;
 
         //Constructor de la clase Cliente.
-        public Cliente() { }
+        public Cliente()
+        {
+        }
+
         //Constructor de la clase Cliente.
         public Cliente(int id, string nombre, string telefono, string correo)
         {
@@ -28,7 +30,11 @@ namespace Proyecto_4_parcial.Modelos
             Telefono = telefono;
             Correo = correo;
         }
+
         //Devuelve el nombre para mostrar el objeto en los controles del formulario.
-        public override string ToString() { return Nombre + " " + Apellidos; }
+        public override string ToString()
+        {
+            return Nombre + " " + Apellidos;
+        }
     }
 }

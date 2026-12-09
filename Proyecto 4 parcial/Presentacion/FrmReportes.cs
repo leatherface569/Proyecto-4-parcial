@@ -30,7 +30,8 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmReportes(TallerServicio servicio) : this()
         {
             negocio = servicio;
-            if (negocio.UsuarioActual.Perfil == "Almacen") cmbReporte.Items.Add("Stock bajo");
+            if (negocio.UsuarioActual.Perfil == "Almacen")
+                cmbReporte.Items.Add("Stock bajo");
             else
             {
                 cmbReporte.Items.Add("Historial por vehículo");
@@ -41,21 +42,26 @@ namespace Proyecto_4_parcial.Presentacion
                 cmbReporte.Items.Add("Clientes con mayor facturación");
                 cmbReporte.Items.Add("Saldos pendientes");
             }
+
             cmbReporte.SelectedIndex = 0;
         }
+
         //Boton para consultar el reporte seleccionado y mostrar sus resultados.
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
             int vehiculoId;
-            if (cmbReporte.SelectedIndex < 0) errorProvider1.SetError(cmbReporte, "Selecciona un reporte.");
+            if (cmbReporte.SelectedIndex < 0)
+                errorProvider1.SetError(cmbReporte, "Selecciona un reporte.");
             if (cmbReporte.Text == "Historial por vehículo" && (!int.TryParse(txtId.Text, out vehiculoId) || vehiculoId <= 0))
                 errorProvider1.SetError(txtId, "Escribe el ID del vehículo.");
-            if (errorProvider1.HasErrors) return;
+            if (errorProvider1.HasErrors)
+                return;
             try
             {
                 int id = 0;
-                if (cmbReporte.Text == "Historial por vehículo") id = Convert.ToInt32(txtId.Text);
+                if (cmbReporte.Text == "Historial por vehículo")
+                    id = Convert.ToInt32(txtId.Text);
                 dgvDatos.Rows.Clear();
                 reporteConsultado = "";
                 foreach (FilaReporte fila in negocio.ConsultarReporte(cmbReporte.Text, id))
@@ -70,6 +76,7 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDatos.Columns[4].DefaultCellStyle.Format = "N2";
                     dgvDatos.Columns[5].HeaderText = "Importe asociado";
                 }
+
                 dgvDatos.Columns[5].Visible = cmbReporte.Text == "Saldos pendientes" || cmbReporte.Text == "Productividad de mecánicos";
                 dgvDatos.Columns[4].Visible = cmbReporte.Text != "Stock bajo";
             }
@@ -78,6 +85,7 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show(ex.GetBaseException().Message);
             }
         }
+
         //Boton para abrir el detalle de la orden seleccionada.
         private void btnVerOrden_Click(object sender, EventArgs e)
         {
@@ -85,7 +93,8 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 if (reporteConsultado != "Historial por vehículo" && reporteConsultado != "Órdenes activas" && reporteConsultado != "Saldos pendientes")
                     throw new ArgumentException("Selecciona un reporte de órdenes para ver el detalle.");
-                if (dgvDatos.CurrentRow == null) throw new ArgumentException("Selecciona una orden.");
+                if (dgvDatos.CurrentRow == null)
+                    throw new ArgumentException("Selecciona una orden.");
                 int id = Convert.ToInt32(dgvDatos.CurrentRow.Cells[0].Value);
                 using (FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio))
                 {
@@ -101,7 +110,9 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
-        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
-
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

@@ -34,12 +34,14 @@ namespace Proyecto_4_parcial.Presentacion
             foreach (OrdenServicio orden in negocio.HistorialOrdenesCliente(clienteId))
                 dgvOrdenes.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Fecha, orden.Estado, orden.Total);
         }
+
         //Boton para abrir el detalle de la orden seleccionada.
         private void btnVerOrden_Click(object sender, EventArgs e)
         {
             try
             {
-                if (dgvOrdenes.CurrentRow == null) throw new ArgumentException("Selecciona una orden.");
+                if (dgvOrdenes.CurrentRow == null)
+                    throw new ArgumentException("Selecciona una orden.");
                 int id = Convert.ToInt32(dgvOrdenes.CurrentRow.Cells[0].Value);
                 using (FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio))
                 {
@@ -55,7 +57,9 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
-        private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
-
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

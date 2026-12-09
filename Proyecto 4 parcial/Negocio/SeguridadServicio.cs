@@ -9,19 +9,16 @@ namespace Proyecto_4_parcial.Negocio
         //Guarda el usuario que inició sesión y su identificador original.
         private static UsuarioAplicacion usuarioConectado;
         private static int idUsuario;
-
         //Metodo para consultar un usuario existente y comprobar su contraseña.
         public UsuarioAplicacion Autenticar(string nombre, string clave)
         {
             if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(clave))
                 throw new ArgumentException("Escribe el usuario y la contraseña.");
-
             using (AppDbContext context = new AppDbContext())
             {
                 UsuarioAplicacion usuario = context.Usuarios.FirstOrDefault(u => u.NombreUsuario == nombre.Trim() && u.Activo);
                 if (usuario == null)
                     throw new ArgumentException("Usuario o contraseña incorrectos.");
-
                 ValidarClave(usuario, clave);
                 usuarioConectado = usuario;
                 idUsuario = usuario.Id;
@@ -43,7 +40,6 @@ namespace Proyecto_4_parcial.Negocio
         {
             if (sesion == null || sesion != usuarioConectado || sesion.Id != idUsuario)
                 throw new UnauthorizedAccessException("Inicia sesión para usar el taller.");
-
             using (AppDbContext context = new AppDbContext())
             {
                 UsuarioAplicacion registro = context.Usuarios.FirstOrDefault(u => u.Id == idUsuario && u.Activo);
@@ -52,6 +48,7 @@ namespace Proyecto_4_parcial.Negocio
                     CerrarSesion(sesion);
                     throw new UnauthorizedAccessException("Tu usuario ya no está activo. Inicia sesión otra vez.");
                 }
+
                 sesion.NombreUsuario = registro.NombreUsuario;
                 sesion.Perfil = registro.Perfil;
                 sesion.MecanicoId = registro.MecanicoId;

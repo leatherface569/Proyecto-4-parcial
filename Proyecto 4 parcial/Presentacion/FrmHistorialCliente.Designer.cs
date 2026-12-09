@@ -12,9 +12,11 @@
         private Button btnCerrar;
         protected override void Dispose(bool disposing)
         {
-            if (disposing && components != null) components.Dispose();
+            if (disposing && components != null)
+                components.Dispose();
             base.Dispose(disposing);
         }
+
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
@@ -81,7 +83,6 @@
             ClientSize = new Size(1100, 700);
             Name = "FrmHistorialCliente";
             Text = "Historial del cliente";
-
             ResumeLayout(false);
             PerformLayout();
         }
