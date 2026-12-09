@@ -31,12 +31,11 @@ namespace Proyecto_4_parcial.Negocio
                 throw new ArgumentException("No se recibieron los datos del cliente.");
             }
             ValidarNombre(cliente.Nombre);
-            if (string.IsNullOrWhiteSpace(cliente.Apellidos)) throw new ArgumentException("Escribe los apellidos.");
-            if (string.IsNullOrWhiteSpace(cliente.Direccion)) throw new ArgumentException("Escribe la dirección.");
+            ValidarTexto(cliente.Apellidos, "los apellidos", 80);
+            ValidarTexto(cliente.Direccion, "la dirección", 150);
             ValidarTelefono(cliente.Telefono);
             ValidarCorreo(cliente.Correo);
-            if (cliente.Nombre.Length > 50 || cliente.Apellidos.Length > 80 || cliente.Direccion.Length > 150 || cliente.Correo.Length > 100)
-                throw new ArgumentException("Revisa la longitud de los datos del cliente.");
+            ValidarLongitud(cliente.Correo, "correo", 100);
             ValidarTelefonoDuplicado(cliente);
             datos.GuardarCliente(cliente);
         }
@@ -55,8 +54,6 @@ namespace Proyecto_4_parcial.Negocio
             ValidarPlaca(vehiculo.Placa);
             ValidarMarca(vehiculo.Marca);
             ValidarModelo(vehiculo.Modelo);
-            if (vehiculo.Marca.Length > 40 || vehiculo.Modelo.Length > 40)
-                throw new ArgumentException("La marca y el modelo admiten hasta 40 caracteres.");
             ValidarAnio(vehiculo.Anio);
             ValidarKilometraje(vehiculo.Kilometraje);
             ValidarPlacaDuplicada(vehiculo);
@@ -64,13 +61,32 @@ namespace Proyecto_4_parcial.Negocio
             datos.GuardarVehiculo(vehiculo);
         }
 
+        //Metodo para comprobar un texto obligatorio y su longitud máxima.
+        private void ValidarTexto(string texto, string campo, int maximo)
+        {
+            if (string.IsNullOrWhiteSpace(texto))
+                throw new ArgumentException("Escribe " + campo + ".");
+            ValidarLongitud(texto, campo, maximo);
+        }
+
+        //Metodo para revisar la longitud de un texto que puede ser opcional.
+        private void ValidarLongitud(string texto, string campo, int maximo)
+        {
+            if (texto != null && texto.Length > maximo)
+                throw new ArgumentException("El campo " + campo + " admite hasta " + maximo + " caracteres.");
+        }
+
+        //Metodo para comprobar que una cantidad o importe sea mayor que cero.
+        private void ValidarPositivo(decimal numero, string campo)
+        {
+            if (numero <= 0)
+                throw new ArgumentException("El campo " + campo + " debe ser mayor que cero.");
+        }
+
         //Metodo para comprobar que se capture el nombre del cliente.
         private void ValidarNombre(string nombre)
         {
-            if (string.IsNullOrWhiteSpace(nombre))
-            {
-                throw new ArgumentException("Escribe el nombre del cliente.");
-            }
+            ValidarTexto(nombre, "el nombre del cliente", 50);
         }
 
         //Metodo para comprobar que el teléfono tenga diez dígitos.
@@ -130,9 +146,15 @@ namespace Proyecto_4_parcial.Negocio
         //Metodo para comprobar que se haya seleccionado un tipo de vehículo permitido.
         private void ValidarTipo(string tipo)
         {
-            if (tipo != "Automóvil" && tipo != "Sedan" && tipo != "Motocicleta" && tipo != "Camioneta")
+            switch (tipo)
             {
-                throw new ArgumentException("Selecciona el tipo de vehículo.");
+                case "Automóvil":
+                case "Sedan":
+                case "Motocicleta":
+                case "Camioneta":
+                    return;
+                default:
+                    throw new ArgumentException("Selecciona el tipo de vehículo.");
             }
         }
 
@@ -165,19 +187,13 @@ namespace Proyecto_4_parcial.Negocio
         //Metodo para comprobar que se capture la marca del vehículo.
         private void ValidarMarca(string marca)
         {
-            if (string.IsNullOrWhiteSpace(marca))
-            {
-                throw new ArgumentException("Escribe la marca.");
-            }
+            ValidarTexto(marca, "la marca", 40);
         }
 
         //Metodo para comprobar que se capture el modelo del vehículo.
         private void ValidarModelo(string modelo)
         {
-            if (string.IsNullOrWhiteSpace(modelo))
-            {
-                throw new ArgumentException("Escribe el modelo.");
-            }
+            ValidarTexto(modelo, "el modelo", 40);
         }
 
         //Metodo para comprobar que el año esté dentro del rango permitido.
@@ -282,14 +298,20 @@ namespace Proyecto_4_parcial.Negocio
 
 
         //Metodo para consultar servicios.
-        public List<Servicio> ObtenerServicios() {
-            ValidarPermiso("Recepcion,Mecanico"); return datos.MostrarServicios(); }
+        public List<Servicio> ObtenerServicios()
+        {
+            ValidarPermiso("Recepcion,Mecanico"); return datos.MostrarServicios();
+        }
         //Metodo para consultar mecánicos.
-        public List<Mecanico> ObtenerMecanicos() {
-            ValidarPermiso("Recepcion"); return datos.MostrarMecanicos(); }
+        public List<Mecanico> ObtenerMecanicos()
+        {
+            ValidarPermiso("Recepcion"); return datos.MostrarMecanicos();
+        }
         //Metodo para consultar órdenes.
-        public List<OrdenServicio> ObtenerOrdenes() {
-            ValidarPermiso("Recepcion"); return datos.MostrarOrdenes(); }
+        public List<OrdenServicio> ObtenerOrdenes()
+        {
+            ValidarPermiso("Recepcion"); return datos.MostrarOrdenes();
+        }
 
         //Metodo para consultar servicio.
         public Servicio ObtenerServicio(int id)
@@ -320,17 +342,22 @@ namespace Proyecto_4_parcial.Negocio
         {
             ValidarPermiso("");
             if (servicio == null) throw new ArgumentException("No se recibieron los datos del servicio.");
-            if (string.IsNullOrWhiteSpace(servicio.Nombre)) throw new ArgumentException("Escribe el nombre del servicio.");
-            if (string.IsNullOrWhiteSpace(servicio.Descripcion)) throw new ArgumentException("Escribe la descripción del servicio.");
-            if (servicio.Precio <= 0) throw new ArgumentException("El precio debe ser mayor que cero.");
+            ValidarTexto(servicio.Nombre, "el nombre del servicio", 80);
+            ValidarTexto(servicio.Descripcion, "la descripción del servicio", 200);
+            ValidarPositivo(servicio.Precio, "precio");
+            ValidarPositivo(servicio.DuracionEstimadaMinutos, "duración");
+            ValidarServicioDuplicado(servicio);
+            datos.GuardarServicio(servicio);
+        }
+
+        //Metodo para comprobar que no se repita el nombre de un servicio activo.
+        private void ValidarServicioDuplicado(Servicio servicio)
+        {
             foreach (Servicio registrado in datos.MostrarServicios())
             {
                 if (registrado.Id != servicio.Id && registrado.Nombre.ToLower() == servicio.Nombre.Trim().ToLower())
                     throw new RegistroDuplicadoException("El servicio ya está registrado.");
             }
-            if (servicio.DuracionEstimadaMinutos <= 0) throw new ArgumentException("La duración debe ser mayor que cero.");
-            if (servicio.Nombre.Length > 80 || servicio.Descripcion.Length > 200) throw new ArgumentException("Revisa la longitud de los datos del servicio.");
-            datos.GuardarServicio(servicio);
         }
 
         //Metodo para validar y guardar los datos del registro de mecánico.
@@ -338,17 +365,23 @@ namespace Proyecto_4_parcial.Negocio
         {
             ValidarPermiso("");
             if (mecanico == null) throw new ArgumentException("No se recibieron los datos del mecánico.");
-            if (string.IsNullOrWhiteSpace(mecanico.Nombre)) throw new ArgumentException("Escribe el nombre del mecánico.");
+            ValidarTexto(mecanico.Nombre, "el nombre del mecánico", 100);
             ValidarTelefono(mecanico.Telefono);
-            if (string.IsNullOrWhiteSpace(mecanico.Especialidad)) throw new ArgumentException("Escribe la especialidad.");
+            ValidarTexto(mecanico.Especialidad, "la especialidad", 60);
+            ValidarTelefonoMecanico(mecanico);
+            if (mecanico.FechaContratacion.Date > DateTime.Today)
+                throw new ArgumentException("La contratación no puede ser futura.");
+            datos.GuardarMecanico(mecanico);
+        }
+
+        //Metodo para comprobar que el teléfono no pertenezca a otro mecánico activo.
+        private void ValidarTelefonoMecanico(Mecanico mecanico)
+        {
             foreach (Mecanico registrado in datos.MostrarMecanicos())
             {
                 if (registrado.Id != mecanico.Id && registrado.Telefono == mecanico.Telefono)
                     throw new RegistroDuplicadoException("El teléfono ya está registrado.");
             }
-            if (mecanico.FechaContratacion.Date > DateTime.Today) throw new ArgumentException("La contratación no puede ser futura.");
-            if (mecanico.Nombre.Length > 100 || mecanico.Especialidad.Length > 60) throw new ArgumentException("Revisa la longitud de los datos del mecánico.");
-            datos.GuardarMecanico(mecanico);
         }
 
         //Metodo para revisar las reglas antes de dar de baja el registro de servicio.
@@ -388,39 +421,75 @@ namespace Proyecto_4_parcial.Negocio
         {
             ValidarPermiso("Recepcion");
             if (orden == null) throw new ArgumentException("No se recibieron los datos de la orden.");
-            if (orden.Id != 0)
+            PrepararEstadoOrden(orden);
+            ValidarDatosOrden(orden);
+            ValidarServiciosOrden(orden);
+            datos.GuardarOrden(orden, usuario.NombreUsuario);
+        }
+
+        //Metodo para conservar el estado y las condiciones de una orden existente.
+        private void PrepararEstadoOrden(OrdenServicio orden)
+        {
+            if (orden.Id == 0)
             {
-                OrdenServicio registrada = ObtenerOrden(orden.Id);
-                if (OrdenCerrada(registrada.Estado)) throw new EstadoOrdenException("Una orden terminada no se puede modificar.");
-                if (registrada.Estado == "En reparacion" && (!orden.Autorizada || string.IsNullOrWhiteSpace(orden.Diagnostico)))
-                    throw new EstadoOrdenException("Una orden en reparación debe conservar su diagnóstico y autorización.");
-                orden.Estado = registrada.Estado;
+                orden.Estado = "Recibida";
+                return;
             }
-            else orden.Estado = "Recibida";
+            OrdenServicio registrada = ObtenerOrden(orden.Id);
+            if (OrdenCerrada(registrada.Estado))
+                throw new EstadoOrdenException("Una orden terminada no se puede modificar.");
+            if (registrada.Estado == "En reparacion" && (!orden.Autorizada || string.IsNullOrWhiteSpace(orden.Diagnostico)))
+                throw new EstadoOrdenException("Una orden en reparación debe conservar su diagnóstico y autorización.");
+            orden.Estado = registrada.Estado;
+        }
+
+        //Metodo para revisar propietario, vehículo, fechas y textos de la orden.
+        private void ValidarDatosOrden(OrdenServicio orden)
+        {
             ObtenerCliente(orden.ClienteId);
             Vehiculo vehiculo = ObtenerVehiculo(orden.VehiculoId);
-            if (vehiculo.ClienteId != orden.ClienteId) throw new ArgumentException("El vehículo no pertenece al cliente.");
+            if (vehiculo.ClienteId != orden.ClienteId)
+                throw new ArgumentException("El vehículo no pertenece al cliente.");
             ObtenerMecanico(orden.MecanicoId);
-            if (orden.KilometrajeIngreso < 0) throw new ArgumentException("El kilometraje no puede ser negativo.");
-            if (orden.FechaEstimadaEntrega < orden.Fecha) throw new ArgumentException("La entrega no puede ser anterior al ingreso.");
-            if (orden.Descripcion != null && orden.Descripcion.Length > 200) throw new ArgumentException("El motivo de ingreso admite hasta 200 caracteres.");
-            if (orden.Fecha.Date > DateTime.Today) throw new ArgumentException("La fecha no puede ser futura.");
-            if (string.IsNullOrWhiteSpace(orden.Descripcion)) throw new ArgumentException("Escribe el motivo de ingreso.");
-            if (orden.Servicios == null || orden.Servicios.Count == 0) throw new ArgumentException("Agrega al menos un servicio.");
+            ValidarKilometraje(orden.KilometrajeIngreso);
+            ValidarFechasOrden(orden);
+            ValidarTexto(orden.Descripcion, "el motivo de ingreso", 200);
+            ValidarLongitud(orden.Diagnostico, "diagnóstico", 200);
+        }
+
+        //Metodo para impedir fechas incompatibles en la orden.
+        private void ValidarFechasOrden(OrdenServicio orden)
+        {
+            if (orden.FechaEstimadaEntrega < orden.Fecha)
+                throw new ArgumentException("La entrega no puede ser anterior al ingreso.");
+            if (orden.Fecha.Date > DateTime.Today)
+                throw new ArgumentException("La fecha no puede ser futura.");
+        }
+
+        //Metodo para revisar los servicios de la orden y evitar que se repitan.
+        private void ValidarServiciosOrden(OrdenServicio orden)
+        {
+            if (orden.Servicios.Count == 0)
+                throw new ArgumentException("Agrega al menos un servicio.");
             List<int> servicios = new List<int>();
             foreach (DetalleOrdenServicio detalle in orden.Servicios)
             {
-                if (detalle == null) throw new ArgumentException("El detalle del servicio está vacío.");
-                ObtenerServicio(detalle.ServicioId);
-                if (detalle.Cantidad <= 0) throw new ArgumentException("La cantidad debe ser mayor que cero.");
-                if (detalle.Precio <= 0) throw new ArgumentException("El precio debe ser mayor que cero.");
-                if (servicios.Contains(detalle.ServicioId)) throw new RegistroDuplicadoException("No repitas el mismo servicio; cambia su cantidad.");
-                if (detalle.Descuento < 0 || detalle.Descuento > detalle.Cantidad * detalle.Precio)
-                    throw new ArgumentException("El descuento no es válido.");
+                ValidarDetalleOrden(detalle);
+                if (servicios.Contains(detalle.ServicioId))
+                    throw new RegistroDuplicadoException("No repitas el mismo servicio; cambia su cantidad.");
                 servicios.Add(detalle.ServicioId);
             }
-            if (orden.Diagnostico != null && orden.Diagnostico.Length > 200) throw new ArgumentException("El diagnóstico admite hasta 200 caracteres.");
-            datos.GuardarOrden(orden, usuario.NombreUsuario);
+        }
+
+        //Metodo para comprobar cantidad, precio y descuento de cada servicio.
+        private void ValidarDetalleOrden(DetalleOrdenServicio detalle)
+        {
+            if (detalle == null) throw new ArgumentException("El detalle del servicio está vacío.");
+            ObtenerServicio(detalle.ServicioId);
+            ValidarPositivo(detalle.Cantidad, "cantidad");
+            ValidarPositivo(detalle.Precio, "precio");
+            if (detalle.Descuento < 0 || detalle.Descuento > detalle.Cantidad * detalle.Precio)
+                throw new ArgumentException("El descuento no es válido.");
         }
 
         //Metodo para obtener los cambios de estado registrados para la orden.
@@ -434,7 +503,15 @@ namespace Proyecto_4_parcial.Negocio
         //Metodo para indicar si la orden está terminada, entregada o cancelada.
         public bool OrdenCerrada(string estado)
         {
-            return estado == "Terminada" || estado == "Entregada" || estado == "Cancelada";
+            switch (estado)
+            {
+                case "Terminada":
+                case "Entregada":
+                case "Cancelada":
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         //Metodo para cambiar el estado de la orden respetando las transiciones permitidas.
@@ -442,12 +519,25 @@ namespace Proyecto_4_parcial.Negocio
         {
             ValidarPermiso("Recepcion");
             OrdenServicio orden = ObtenerOrden(id);
-            bool permitido = false;
-            if (orden.Estado == "Recibida" && estado == "En revision") permitido = true;
-            if (orden.Estado == "En revision" && estado == "En reparacion") permitido = true;
-            if (orden.Estado == "En reparacion" && estado == "Terminada") permitido = true;
-            if (orden.Estado == "Terminada" && estado == "Entregada") permitido = true;
-            if (!OrdenCerrada(orden.Estado) && estado == "Cancelada") permitido = true;
+            bool permitido;
+            switch (orden.Estado)
+            {
+                case "Recibida":
+                    permitido = estado == "En revision" || estado == "Cancelada";
+                    break;
+                case "En revision":
+                    permitido = estado == "En reparacion" || estado == "Cancelada";
+                    break;
+                case "En reparacion":
+                    permitido = estado == "Terminada" || estado == "Cancelada";
+                    break;
+                case "Terminada":
+                    permitido = estado == "Entregada";
+                    break;
+                default:
+                    permitido = false;
+                    break;
+            }
             if (estado == "En reparacion" && (!orden.Autorizada || string.IsNullOrWhiteSpace(orden.Diagnostico)))
                 throw new EstadoOrdenException("Registra el diagnóstico y la autorización del cliente antes de iniciar la reparación.");
             if (!permitido) throw new EstadoOrdenException("Selecciona el siguiente estado de la orden o cancela una orden abierta.");
@@ -468,10 +558,21 @@ namespace Proyecto_4_parcial.Negocio
         //Metodo para revisar la sesión y comprueba si el perfil tiene permiso para la operación.
         public void ValidarPermiso(string perfiles)
         {
-            if (usuario == null) throw new UnauthorizedAccessException("Inicia sesión para usar el taller.");
             usuario = new SeguridadServicio().RevisarSesion(usuario);
-            if (usuario.Perfil == "Administrador") return;
-            if (!("," + perfiles + ",").Contains("," + usuario.Perfil + ",")) throw new UnauthorizedAccessException("Tu perfil no tiene permiso para esta opción.");
+            switch (usuario.Perfil)
+            {
+                case "Administrador":
+                    return;
+                case "Recepcion":
+                case "Mecanico":
+                case "Almacen":
+                    foreach (string perfil in perfiles.Split(','))
+                    {
+                        if (perfil == usuario.Perfil) return;
+                    }
+                    break;
+            }
+            throw new UnauthorizedAccessException("Tu perfil no tiene permiso para esta opción.");
         }
 
         //Metodo para buscar clientes.
@@ -517,7 +618,7 @@ namespace Proyecto_4_parcial.Negocio
         {
             ValidarPermiso("Recepcion");
             ObtenerMecanico(mecanicoId);
-            if (string.IsNullOrWhiteSpace(actividad) || actividad.Length > 200) throw new ArgumentException("Escribe la actividad, hasta 200 caracteres.");
+            ValidarTexto(actividad, "la actividad", 200);
             datos.AsignarMecanico(ordenId, mecanicoId, actividad.Trim());
         }
 
@@ -526,7 +627,8 @@ namespace Proyecto_4_parcial.Negocio
         {
             ValidarPermiso("Mecanico");
             if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != mecanicoId) throw new UnauthorizedAccessException("Solo puedes registrar tu trabajo.");
-            if (string.IsNullOrWhiteSpace(diagnostico) || diagnostico.Length > 200 || string.IsNullOrWhiteSpace(actividad) || actividad.Length > 200) throw new ArgumentException("Escribe diagnóstico y actividad de hasta 200 caracteres.");
+            ValidarTexto(diagnostico, "el diagnóstico", 200);
+            ValidarTexto(actividad, "la actividad", 200);
             if (horas < 0 || horas > 9999) throw new ArgumentException("Escribe las horas acumuladas entre 0 y 9999.");
             datos.GuardarTrabajo(ordenId, mecanicoId, diagnostico.Trim(), horas, actividad.Trim());
         }
@@ -549,7 +651,9 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarCategoria(CategoriaRefaccion categoria)
         {
             ValidarPermiso("Almacen");
-            if (categoria == null || string.IsNullOrWhiteSpace(categoria.Nombre) || categoria.Nombre.Length > 60 || string.IsNullOrWhiteSpace(categoria.Descripcion) || categoria.Descripcion.Length > 200) throw new ArgumentException("Escribe nombre y descripción válidos para la categoría.");
+            if (categoria == null) throw new ArgumentException("No se recibieron los datos de la categoría.");
+            ValidarTexto(categoria.Nombre, "el nombre de la categoría", 60);
+            ValidarTexto(categoria.Descripcion, "la descripción de la categoría", 200);
             datos.GuardarCategoria(categoria);
         }
 
@@ -557,7 +661,9 @@ namespace Proyecto_4_parcial.Negocio
         public void GuardarRefaccion(Refaccion refaccion)
         {
             ValidarPermiso("Almacen");
-            if (refaccion == null || string.IsNullOrWhiteSpace(refaccion.Nombre) || refaccion.Nombre.Length > 100 || string.IsNullOrWhiteSpace(refaccion.Marca) || refaccion.Marca.Length > 40) throw new ArgumentException("Escribe nombre y marca de la refacción.");
+            if (refaccion == null) throw new ArgumentException("No se recibieron los datos de la refacción.");
+            ValidarTexto(refaccion.Nombre, "el nombre de la refacción", 100);
+            ValidarTexto(refaccion.Marca, "la marca de la refacción", 40);
             if (refaccion.PrecioCompra < 0 || refaccion.PrecioVenta < 0 || refaccion.StockMinimo < 0) throw new ArgumentException("Los precios y el stock mínimo no pueden ser negativos.");
             datos.GuardarRefaccion(refaccion);
         }
@@ -581,7 +687,7 @@ namespace Proyecto_4_parcial.Negocio
         public void AgregarRefaccionOrden(int ordenId, int refaccionId, int cantidad)
         {
             ValidarPermiso("Almacen");
-            if (cantidad <= 0) throw new ArgumentException("La cantidad debe ser mayor que cero.");
+            ValidarPositivo(cantidad, "cantidad");
             datos.AgregarRefaccionOrden(ordenId, refaccionId, cantidad);
         }
 
@@ -589,7 +695,7 @@ namespace Proyecto_4_parcial.Negocio
         public void RegistrarPago(int ordenId, decimal importe)
         {
             ValidarPermiso("Recepcion");
-            if (importe <= 0) throw new ArgumentException("El importe debe ser mayor que cero.");
+            ValidarPositivo(importe, "importe");
             datos.RegistrarPago(ordenId, importe);
         }
 

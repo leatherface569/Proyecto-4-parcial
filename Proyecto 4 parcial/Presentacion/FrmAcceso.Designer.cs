@@ -9,8 +9,6 @@
         private TextBox txtUsuario;
         private Label lblClave;
         private TextBox txtClave;
-        private Label lblRepetir;
-        private TextBox txtRepetir;
         private Button btnIngresar;
         private Button btnCancelar;
         protected override void Dispose(bool disposing)
@@ -22,67 +20,92 @@
         {
             components = new System.ComponentModel.Container();
             errorProvider1 = new ErrorProvider(components);
-            errorProvider1.ContainerControl = this;
             lblInformacion = new Label();
             lblUsuario = new Label();
             txtUsuario = new TextBox();
             lblClave = new Label();
             txtClave = new TextBox();
-            lblRepetir = new Label();
-            txtRepetir = new TextBox();
             btnIngresar = new Button();
             btnCancelar = new Button();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
-            lblInformacion.Name = "lblInformacion";
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
+            // lblInformacion
+            // 
             lblInformacion.Location = new Point(25, 20);
-            lblInformacion.Size = new Size(370, 70);
+            lblInformacion.Name = "lblInformacion";
+            lblInformacion.Size = new Size(370, 28);
+            lblInformacion.TabIndex = 0;
             lblInformacion.Text = "Inicia sesión para entrar al taller.";
-            Controls.Add(lblInformacion);
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.Location = new Point(25, 71);
             lblUsuario.Name = "lblUsuario";
-            lblUsuario.Location = new Point(25, 100);
             lblUsuario.Size = new Size(180, 30);
+            lblUsuario.TabIndex = 1;
             lblUsuario.Text = "Usuario:";
-            Controls.Add(lblUsuario);
+            // 
+            // txtUsuario
+            // 
+            txtUsuario.Location = new Point(25, 99);
             txtUsuario.Name = "txtUsuario";
-            txtUsuario.Location = new Point(25, 128);
             txtUsuario.Size = new Size(350, 30);
-            Controls.Add(txtUsuario);
+            txtUsuario.TabIndex = 2;
+            // 
+            // lblClave
+            // 
+            lblClave.Location = new Point(25, 141);
             lblClave.Name = "lblClave";
-            lblClave.Location = new Point(25, 170);
             lblClave.Size = new Size(180, 30);
+            lblClave.TabIndex = 3;
             lblClave.Text = "Contraseña (8-128):";
-            Controls.Add(lblClave);
+            // 
+            // txtClave
+            // 
+            txtClave.Location = new Point(25, 171);
             txtClave.Name = "txtClave";
-            txtClave.Location = new Point(25, 200);
             txtClave.Size = new Size(350, 30);
-            Controls.Add(txtClave);
-            lblRepetir.Name = "lblRepetir";
-            lblRepetir.Location = new Point(25, 240);
-            lblRepetir.Size = new Size(180, 30);
-            lblRepetir.Text = "Repetir contraseña:";
-            Controls.Add(lblRepetir);
-            txtRepetir.Name = "txtRepetir";
-            txtRepetir.Location = new Point(25, 270);
-            txtRepetir.Size = new Size(350, 30);
-            Controls.Add(txtRepetir);
+            txtClave.TabIndex = 4;
+            // 
+            // btnIngresar
+            // 
+            btnIngresar.Location = new Point(25, 221);
             btnIngresar.Name = "btnIngresar";
-            btnIngresar.Location = new Point(25, 325);
             btnIngresar.Size = new Size(170, 35);
+            btnIngresar.TabIndex = 5;
             btnIngresar.Text = "Iniciar sesión";
             btnIngresar.Click += btnIngresar_Click;
-            Controls.Add(btnIngresar);
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Location = new Point(210, 221);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Location = new Point(210, 325);
             btnCancelar.Size = new Size(165, 35);
+            btnCancelar.TabIndex = 6;
             btnCancelar.Text = "Cancelar";
             btnCancelar.Click += btnCancelar_Click;
-            Controls.Add(btnCancelar);
+            // 
+            // FrmAcceso
+            // 
+            AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(410, 315);
+            Controls.Add(lblInformacion);
+            Controls.Add(lblUsuario);
+            Controls.Add(txtUsuario);
+            Controls.Add(lblClave);
+            Controls.Add(txtClave);
+            Controls.Add(btnIngresar);
+            Controls.Add(btnCancelar);
             Font = new Font("Segoe UI", 10F);
-            ClientSize = new Size(410, 390);
             Name = "FrmAcceso";
             Text = "Acceso al taller";
-            Shown += FrmAcceso_Shown;
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

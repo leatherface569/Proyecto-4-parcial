@@ -6,8 +6,6 @@ namespace Proyecto_4_parcial.Modelos
     [Table("UsuariosAplicacion")]
     public class UsuarioAplicacion
     {
-        [NotMapped]
-        public Guid TokenSesion { get; set; }
         [Key]
         public int Id { get; set; }
         public string NombreUsuario { get; set; } = "";

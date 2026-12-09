@@ -5,16 +5,13 @@ namespace Proyecto_4_parcial.Presentacion
 {
     public partial class FrmAcceso : Form
     {
-        private TallerServicio negocio = new TallerServicio();
         //Constructor del formulario que inicializa los controles.
         public FrmAcceso()
         {
             InitializeComponent();
             txtClave.UseSystemPasswordChar = true;
-            txtRepetir.UseSystemPasswordChar = true;
             txtUsuario.MaxLength = 50;
             txtClave.MaxLength = 128;
-            txtRepetir.MaxLength = 128;
             AcceptButton = btnIngresar;
             CancelButton = btnCancelar;
             StartPosition = FormStartPosition.CenterScreen;
@@ -23,22 +20,6 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         public UsuarioAplicacion Usuario;
-
-        //Evento para preparar las cuentas de demostración al mostrar el acceso.
-        private void FrmAcceso_Shown(object sender, EventArgs e)
-        {
-            try
-            {
-                new SeguridadServicio().CrearUsuariosIniciales();
-                lblRepetir.Visible = false;
-                txtRepetir.Visible = false;
-            }
-            catch (Exception ex)
-            {
-                btnIngresar.Enabled = false;
-                MessageBox.Show(ex.GetBaseException().Message);
-            }
-        }
 
         //Boton para validar los datos de acceso e iniciar la sesión.
         private void btnIngresar_Click(object sender, EventArgs e)
@@ -52,7 +33,6 @@ namespace Proyecto_4_parcial.Presentacion
                 SeguridadServicio seguridad = new SeguridadServicio();
                 Usuario = seguridad.Autenticar(txtUsuario.Text, txtClave.Text);
                 txtClave.Clear();
-                txtRepetir.Clear();
                 DialogResult = DialogResult.OK;
                 Close();
             }
