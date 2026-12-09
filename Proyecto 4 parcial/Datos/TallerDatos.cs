@@ -517,13 +517,13 @@ namespace Proyecto_4_parcial.Datos
 
         //Metodo para consultar las órdenes abiertas en las que participa el mecánico.
         //Incluye las órdenes del responsable o de sus asignaciones y excluye las terminadas, entregadas y
-        //canceladas.
-        public List<OrdenServicio> CargaMecanico(int id)
+        //canceladas, salvo que se solicite incluir también el historial de órdenes cerradas.
+        public List<OrdenServicio> CargaMecanico(int id, bool incluirCerradas = false)
         {
             using (AppDbContext context = new AppDbContext())
             {
                 List<int> asignadas = context.Asignaciones.Where(a => a.MecanicoId == id).Select(a => a.OrdenId).ToList();
-                List<OrdenServicio> ordenes = context.Ordenes.Where(o => (o.MecanicoId == id || asignadas.Contains(o.Id)) && o.Estado != "Terminada" && o.Estado != "Entregada" && o.Estado != "Cancelada").OrderBy(o => o.Id).ToList();
+                List<OrdenServicio> ordenes = context.Ordenes.Where(o => (o.MecanicoId == id || asignadas.Contains(o.Id)) && (incluirCerradas || (o.Estado != "Terminada" && o.Estado != "Entregada" && o.Estado != "Cancelada"))).OrderBy(o => o.Id).ToList();
                 CargarDetalles(context, ordenes);
                 return ordenes;
             }

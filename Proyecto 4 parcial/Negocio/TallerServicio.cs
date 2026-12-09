@@ -698,12 +698,12 @@ namespace Proyecto_4_parcial.Negocio
         //Metodo para consultar las órdenes abiertas en las que participa el mecánico.
         //Permite consultar el trabajo según el perfil; un mecánico solo puede consultar sus propias
         //asignaciones.
-        public List<OrdenServicio> CargaMecanico(int id)
+        public List<OrdenServicio> CargaMecanico(int id, bool incluirCerradas = false)
         {
             ValidarPermiso("Recepcion,Mecanico");
             if (usuario.Perfil == "Mecanico" && usuario.MecanicoId != id)
                 throw new UnauthorizedAccessException("Solo puedes consultar tus órdenes.");
-            return datos.CargaMecanico(id);
+            return datos.CargaMecanico(id, incluirCerradas);
         }
 
         //Metodo para consultar la actividad y las horas del mecánico en una orden.

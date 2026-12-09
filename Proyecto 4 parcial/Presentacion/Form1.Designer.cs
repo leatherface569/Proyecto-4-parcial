@@ -48,44 +48,44 @@
             // 
             clientesMenu.Name = "clientesMenu";
             clientesMenu.Size = new Size(75, 24);
-            clientesMenu.Text = "Clientes";
+            clientesMenu.Text = "1. Clientes";
             clientesMenu.Click += clientesMenu_Click;
             // 
             // vehiculosMenu
             // 
             vehiculosMenu.Name = "vehiculosMenu";
             vehiculosMenu.Size = new Size(85, 24);
-            vehiculosMenu.Text = "Vehículos";
+            vehiculosMenu.Text = "2. Vehículos";
             vehiculosMenu.Click += vehiculosMenu_Click;
             // 
             serviciosMenu.Name = "serviciosMenu";
-            serviciosMenu.Text = "Servicios";
+            serviciosMenu.Text = "3. Servicios";
             serviciosMenu.Click += serviciosMenu_Click;
             mecanicosMenu.Name = "mecanicosMenu";
-            mecanicosMenu.Text = "Mecánicos";
+            mecanicosMenu.Text = "4. Mecánicos";
             mecanicosMenu.Click += mecanicosMenu_Click;
             ordenesMenu.Name = "ordenesMenu";
-            ordenesMenu.Text = "Órdenes de servicio";
+            ordenesMenu.Text = "5. Órdenes de servicio";
             ordenesMenu.DropDownItems.AddRange(new ToolStripItem[] { capturarOrdenMenu, consultarOrdenesMenu });
             capturarOrdenMenu.Name = "capturarOrdenMenu";
-            capturarOrdenMenu.Text = "Capturar orden";
+            capturarOrdenMenu.Text = "5.1 Capturar orden";
             capturarOrdenMenu.Click += capturarOrdenMenu_Click;
             consultarOrdenesMenu.Name = "consultarOrdenesMenu";
-            consultarOrdenesMenu.Text = "Consultar órdenes y seguimiento";
+            consultarOrdenesMenu.Text = "5.2 Consultar y dar seguimiento";
             consultarOrdenesMenu.Click += consultarOrdenesMenu_Click;
             inventarioMenu.Name = "inventarioMenu";
-            inventarioMenu.Text = "Inventario";
+            inventarioMenu.Text = "6. Inventario";
             refaccionesMenu.Name = "refaccionesMenu";
-            refaccionesMenu.Text = "Refacciones e inventario";
+            refaccionesMenu.Text = "6.1 Refacciones";
             refaccionesMenu.Click += refaccionesMenu_Click;
             categoriasMenu.Name = "categoriasMenu";
-            categoriasMenu.Text = "Categorías";
+            categoriasMenu.Text = "6.2 Categorías";
             categoriasMenu.Click += categoriasMenu_Click;
             reportesMenu.Name = "reportesMenu";
-            reportesMenu.Text = "Consultas y reportes";
+            reportesMenu.Text = "7. Consultas y reportes";
             reportesMenu.Click += reportesMenu_Click;
             trabajoMenu.Name = "trabajoMenu";
-            trabajoMenu.Text = "Mi trabajo";
+            trabajoMenu.Text = "8. Mi trabajo";
             trabajoMenu.Click += trabajoMenu_Click;
             sesionMenu.Name = "sesionMenu";
             sesionMenu.Text = "Cerrar sesión";

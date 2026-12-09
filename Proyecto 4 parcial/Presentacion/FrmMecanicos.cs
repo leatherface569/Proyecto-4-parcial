@@ -9,6 +9,7 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
+        private bool soloDelMecanico = true;
         //Constructor del formulario que inicializa los controles.
         //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
         //la ventana.
@@ -21,13 +22,15 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns.Add("Especialidad", "Especialidad");
             dgvDatos.Columns.Add("Carga", "Órdenes abiertas");
             dgvDatos.Columns.Add("Disponibilidad", "Disponibilidad");
-            dgvDatos.Columns["Carga"].HeaderText = "Órdenes";
+            dgvDatos.Columns["Carga"].HeaderText = "Pendientes";
             dgvDatos.Columns["Carga"].MinimumWidth = 90;
             dgvDatos.Columns["Disponibilidad"].MinimumWidth = 145;
             dgvCarga.Columns.Add("Id", "Orden");
             dgvCarga.Columns.Add("Vehiculo", "Vehículo");
             dgvCarga.Columns.Add("Falla", "Falla");
             dgvCarga.Columns.Add("Estado", "Estado");
+            dgvCarga.Columns.Add("Actividad", "Actividad asignada");
+            txtActividad.MaxLength = 200;
             dgvDatos.Columns["Id"].FillWeight = 45;
             dgvDatos.Columns["Nombre"].FillWeight = 260;
             dgvDatos.Columns["Telefono"].FillWeight = 150;
@@ -83,11 +86,17 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 dgvDatos.Rows.Clear();
+                idSeleccionado = 0;
+                txtOrden.Clear();
+                txtActividad.Clear();
+                dgvCarga.Rows.Clear();
+                lblAsignacion.Text = "Selecciona un mecánico de la tabla.";
                 List<FilaReporte> cargas = negocio.DisponibilidadMecanicos();
                 foreach (Mecanico registro in negocio.ObtenerMecanicos())
                 {
                     AgregarFila(registro, cargas);
                 }
+                dgvDatos.ClearSelection();
             }
             catch (FormatException)
             {
@@ -143,6 +152,9 @@ namespace Proyecto_4_parcial.Presentacion
                 Nombre = registro.Nombre;
                 Telefono = registro.Telefono;
                 Especialidad = registro.Especialidad;
+                txtOrden.Clear();
+                txtActividad.Clear();
+                CargarTrabajo();
             }
             catch (FormatException)
             {
@@ -334,10 +346,7 @@ namespace Proyecto_4_parcial.Presentacion
         {
             try
             {
-                negocio.ObtenerMecanico(idSeleccionado);
-                dgvCarga.Rows.Clear();
-                foreach (OrdenServicio orden in negocio.CargaMecanico(idSeleccionado))
-                    dgvCarga.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado);
+                CargarTrabajo();
             }
             catch (FormatException)
             {
@@ -360,9 +369,24 @@ namespace Proyecto_4_parcial.Presentacion
         {
             try
             {
-                negocio.AsignarMecanico(Convert.ToInt32(txtOrden.Text), idSeleccionado, txtActividad.Text);
-                MessageBox.Show("Mecánico asignado.");
-                btnCarga_Click(sender, e);
+                errorProvider1.Clear();
+                if (idSeleccionado <= 0)
+                {
+                    errorProvider1.SetError(dgvDatos, "Selecciona un mecánico de la tabla superior.");
+                    throw new ArgumentException("Primero selecciona un mecánico de la tabla superior.");
+                }
+                int ordenId = Convert.ToInt32(txtOrden.Text);
+                OrdenServicio orden = negocio.ObtenerOrden(ordenId);
+                if (negocio.OrdenCerrada(orden.Estado))
+                {
+                    errorProvider1.SetError(txtOrden, "Esta orden ya está cerrada.");
+                    throw new ArgumentException("La orden " + orden.Id + " está " + orden.Estado +
+                        ". Pulsa Ver órdenes y selecciona una orden pendiente.");
+                }
+                negocio.AsignarMecanico(ordenId, idSeleccionado, txtActividad.Text);
+                CargarTrabajo();
+                ActualizarDisponibilidad();
+                MessageBox.Show("Actividad asignada a la orden " + ordenId + ". Ya aparece en la tabla inferior.");
             }
             catch (FormatException)
             {
@@ -375,6 +399,104 @@ namespace Proyecto_4_parcial.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
+            }
+        }
+        //Muestra las órdenes del mecánico y su actividad; el filtro permite incluir las cerradas.
+        private void CargarTrabajo()
+        {
+            Mecanico mecanico = negocio.ObtenerMecanico(idSeleccionado);
+            soloDelMecanico = true;
+            List<OrdenServicio> ordenes = negocio.CargaMecanico(idSeleccionado, chkMostrarTodas.Checked);
+            MostrarOrdenes(ordenes);
+            lblAsignacion.Text = mecanico.Nombre + ": " + ordenes.Count + " órdenes mostradas.";
+        }
+
+        //Llena la tabla inferior y consulta la actividad del mecánico seleccionado en cada orden.
+        private void MostrarOrdenes(List<OrdenServicio> ordenes)
+        {
+            dgvCarga.Rows.Clear();
+            foreach (OrdenServicio orden in ordenes)
+            {
+                string actividad = "Sin asignar a este mecánico";
+                if (idSeleccionado > 0)
+                {
+                    AsignacionMecanico asignacion = negocio.ObtenerAsignacion(orden.Id, idSeleccionado);
+                    if (asignacion != null)
+                    {
+                        actividad = asignacion.ActividadRealizada;
+                    }
+                }
+                dgvCarga.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado, actividad);
+            }
+            dgvCarga.ClearSelection();
+        }
+
+        //Muestra las órdenes existentes; las cerradas se consultan, pero no aceptan nuevas asignaciones.
+        private void btnMostrarOrdenes_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                soloDelMecanico = false;
+                List<OrdenServicio> abiertas = new List<OrdenServicio>();
+                foreach (OrdenServicio orden in negocio.ObtenerOrdenes())
+                {
+                    if (chkMostrarTodas.Checked || negocio.OrdenCerrada(orden.Estado) == false)
+                    {
+                        abiertas.Add(orden);
+                    }
+                }
+                MostrarOrdenes(abiertas);
+                lblAsignacion.Text = "Órdenes mostradas: " + abiertas.Count + ". Selecciona una fila.";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
+        }
+
+        //Pasa el Id de la orden elegida a la captura y recupera su actividad si ya está asignada.
+        private void dgvCarga_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+            txtOrden.Text = dgvCarga.Rows[e.RowIndex].Cells[0].Value.ToString();
+            txtActividad.Clear();
+            string actividad = Convert.ToString(dgvCarga.Rows[e.RowIndex].Cells[4].Value);
+            if (actividad != "Sin asignar a este mecánico")
+            {
+                txtActividad.Text = actividad;
+            }
+        }
+
+        //Actualiza los conteos de la tabla superior sin perder el mecánico que se está utilizando.
+        private void ActualizarDisponibilidad()
+        {
+            List<FilaReporte> cargas = negocio.DisponibilidadMecanicos();
+            foreach (DataGridViewRow fila in dgvDatos.Rows)
+            {
+                int id = Convert.ToInt32(fila.Cells[0].Value);
+                foreach (FilaReporte carga in cargas)
+                {
+                    if (carga.Id == id)
+                    {
+                        fila.Cells[4].Value = carga.Cantidad;
+                        fila.Cells[5].Value = carga.Estado;
+                    }
+                }
+            }
+        }
+        //Al cambiar el filtro, conserva la consulta del mecánico o la lista general de órdenes.
+        private void chkMostrarTodas_CheckedChanged(object sender, EventArgs e)
+        {
+            if (soloDelMecanico && idSeleccionado > 0)
+            {
+                btnCarga_Click(sender, e);
+            }
+            else
+            {
+                btnMostrarOrdenes_Click(sender, e);
             }
         }
     }

@@ -3,6 +3,9 @@
     partial class FrmAcceso
     {
         private System.ComponentModel.IContainer components = null;
+        private Label lblTituloVista;
+        private Label lblPaso1;
+
         private ErrorProvider errorProvider1;
         private Label lblInformacion;
         private Label lblUsuario;
@@ -31,6 +34,22 @@
             btnCancelar = new Button();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
+            lblTituloVista = new Label();
+            lblTituloVista.Name = "lblTituloVista";
+            lblTituloVista.Text = "Acceso al taller";
+            lblTituloVista.Location = new Point(20, 12);
+            lblTituloVista.Size = new Size(370, 32);
+            lblTituloVista.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTituloVista.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            Controls.Add(lblTituloVista);
+            lblPaso1 = new Label();
+            lblPaso1.Name = "lblPaso1";
+            lblPaso1.Text = "2. Inicia sesión para entrar al sistema";
+            lblPaso1.Location = new Point(20, 235);
+            lblPaso1.Size = new Size(370, 25);
+            lblPaso1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPaso1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            Controls.Add(lblPaso1);
             // 
             // errorProvider1
             // 
@@ -38,15 +57,15 @@
             // 
             // lblInformacion
             // 
-            lblInformacion.Location = new Point(25, 20);
+            lblInformacion.Location = new Point(25, 55);
             lblInformacion.Name = "lblInformacion";
             lblInformacion.Size = new Size(370, 28);
             lblInformacion.TabIndex = 0;
-            lblInformacion.Text = "Inicia sesión para entrar al taller.";
+            lblInformacion.Text = "1. Escribe tu usuario y tu contraseña.";
             // 
             // lblUsuario
             // 
-            lblUsuario.Location = new Point(25, 71);
+            lblUsuario.Location = new Point(25, 95);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(180, 30);
             lblUsuario.TabIndex = 1;
@@ -54,14 +73,14 @@
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(25, 99);
+            txtUsuario.Location = new Point(25, 123);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(350, 30);
-            txtUsuario.TabIndex = 2;
+            txtUsuario.TabIndex = 0;
             // 
             // lblClave
             // 
-            lblClave.Location = new Point(25, 141);
+            lblClave.Location = new Point(25, 165);
             lblClave.Name = "lblClave";
             lblClave.Size = new Size(180, 30);
             lblClave.TabIndex = 3;
@@ -69,26 +88,26 @@
             // 
             // txtClave
             // 
-            txtClave.Location = new Point(25, 171);
+            txtClave.Location = new Point(25, 193);
             txtClave.Name = "txtClave";
             txtClave.Size = new Size(350, 30);
-            txtClave.TabIndex = 4;
+            txtClave.TabIndex = 1;
             // 
             // btnIngresar
             // 
-            btnIngresar.Location = new Point(25, 221);
+            btnIngresar.Location = new Point(25, 273);
             btnIngresar.Name = "btnIngresar";
             btnIngresar.Size = new Size(170, 35);
-            btnIngresar.TabIndex = 5;
+            btnIngresar.TabIndex = 2;
             btnIngresar.Text = "Iniciar sesión";
             btnIngresar.Click += btnIngresar_Click;
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(210, 221);
+            btnCancelar.Location = new Point(210, 273);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(165, 35);
-            btnCancelar.TabIndex = 6;
+            btnCancelar.TabIndex = 3;
             btnCancelar.Text = "Cancelar";
             btnCancelar.Click += btnCancelar_Click;
             // 
@@ -96,7 +115,7 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(410, 315);
+            ClientSize = new Size(410, 340);
             Controls.Add(lblInformacion);
             Controls.Add(lblUsuario);
             Controls.Add(txtUsuario);
