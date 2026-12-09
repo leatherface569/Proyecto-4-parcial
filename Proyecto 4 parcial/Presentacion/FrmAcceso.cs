@@ -33,7 +33,11 @@ namespace Proyecto_4_parcial.Presentacion
                 lblRepetir.Visible = false;
                 txtRepetir.Visible = false;
             }
-            catch (Exception ex) { btnIngresar.Enabled = false; MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                btnIngresar.Enabled = false;
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Boton para validar los datos de acceso e iniciar la sesión.
@@ -47,14 +51,22 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 SeguridadServicio seguridad = new SeguridadServicio();
                 Usuario = seguridad.Autenticar(txtUsuario.Text, txtClave.Text);
-                txtClave.Clear(); txtRepetir.Clear();
+                txtClave.Clear();
+                txtRepetir.Clear();
                 DialogResult = DialogResult.OK;
                 Close();
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para cancelar el acceso y cerrar el formulario.
-        private void btnCancelar_Click(object sender, EventArgs e) { DialogResult = DialogResult.Cancel; Close(); }
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;
+            Close();
+        }
 
     }
 }

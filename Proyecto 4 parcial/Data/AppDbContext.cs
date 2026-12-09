@@ -20,7 +20,6 @@ namespace Proyecto_4_parcial.Data
         public DbSet<Refaccion> Refacciones { get; set; }
         public DbSet<OrdenRefaccion> OrdenRefacciones { get; set; }
         public DbSet<Pago> Pagos { get; set; }
-        public DbSet<MovimientoInventario> Movimientos { get; set; }
         public DbSet<FilaReporte> Reportes { get; set; }
 
         //Metodo para configurar la conexión con SQL Server.

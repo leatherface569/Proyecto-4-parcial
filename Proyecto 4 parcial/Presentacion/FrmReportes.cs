@@ -73,7 +73,10 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDatos.Columns[5].Visible = cmbReporte.Text == "Saldos pendientes" || cmbReporte.Text == "Productividad de mecánicos";
                 dgvDatos.Columns[4].Visible = cmbReporte.Text != "Stock bajo";
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para abrir el detalle de la orden seleccionada.
         private void btnVerOrden_Click(object sender, EventArgs e)
@@ -91,7 +94,10 @@ namespace Proyecto_4_parcial.Presentacion
                     formulario.ShowDialog(this);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para cerrar el formulario.

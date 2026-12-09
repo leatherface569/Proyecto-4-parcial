@@ -10,28 +10,32 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmRefacciones()
         {
             InitializeComponent();
-            cmbMovimiento.Items.Add("Entrada");cmbMovimiento.Items.Add("Salida");cmbMovimiento.SelectedIndex=0;
-            txtNombre.MaxLength=100;txtMarca.MaxLength=40;txtMotivo.MaxLength=200;
-            dgvDatos.Columns.Add("Id","ID");
-            dgvDatos.Columns.Add("Nombre","Refacción");
-            dgvDatos.Columns.Add("Marca","Marca");
-            dgvDatos.Columns.Add("Categoria","ID categoría");
-            dgvDatos.Columns.Add("Compra","Compra");
-            dgvDatos.Columns.Add("Venta","Venta");
-            dgvDatos.Columns.Add("Stock","Stock");
-            dgvDatos.Columns.Add("Minimo","Mínimo");
-            dgvDatos.Columns.Add("Alerta","Alerta");
+            cmbMovimiento.Items.Add("Entrada");
+            cmbMovimiento.Items.Add("Salida");
+            cmbMovimiento.SelectedIndex = 0;
+            txtNombre.MaxLength = 100;
+            txtMarca.MaxLength = 40;
+            txtMotivo.MaxLength = 200;
+            dgvDatos.Columns.Add("Id", "ID");
+            dgvDatos.Columns.Add("Nombre", "Refacción");
+            dgvDatos.Columns.Add("Marca", "Marca");
+            dgvDatos.Columns.Add("Categoria", "ID categoría");
+            dgvDatos.Columns.Add("Compra", "Compra");
+            dgvDatos.Columns.Add("Venta", "Venta");
+            dgvDatos.Columns.Add("Stock", "Stock");
+            dgvDatos.Columns.Add("Minimo", "Mínimo");
+            dgvDatos.Columns.Add("Alerta", "Alerta");
             dgvDatos.Columns.Add("Valor", "Valor a costo");
             dgvDatos.Columns["Valor"].DefaultCellStyle.Format = "C2";
-            dgvDatos.Columns["Id"].FillWeight=45;
-            dgvDatos.Columns["Nombre"].FillWeight=230;
-            dgvDatos.Columns["Marca"].FillWeight=130;
-            dgvDatos.Columns["Stock"].FillWeight=70;
-            dgvDatos.Columns["Minimo"].FillWeight=70;
-            dgvDatos.Columns["Minimo"].MinimumWidth=90;
-            dgvDatos.Columns["Categoria"].HeaderText="Categoría";
-            dgvDatos.Columns["Compra"].DefaultCellStyle.Format="C2";
-            dgvDatos.Columns["Venta"].DefaultCellStyle.Format="C2";
+            dgvDatos.Columns["Id"].FillWeight = 45;
+            dgvDatos.Columns["Nombre"].FillWeight = 230;
+            dgvDatos.Columns["Marca"].FillWeight = 130;
+            dgvDatos.Columns["Stock"].FillWeight = 70;
+            dgvDatos.Columns["Minimo"].FillWeight = 70;
+            dgvDatos.Columns["Minimo"].MinimumWidth = 90;
+            dgvDatos.Columns["Categoria"].HeaderText = "Categoría";
+            dgvDatos.Columns["Compra"].DefaultCellStyle.Format = "C2";
+            dgvDatos.Columns["Venta"].DefaultCellStyle.Format = "C2";
             dgvDatos.CellClick += dgvDatos_CellClick;
         }
 
@@ -39,7 +43,7 @@ namespace Proyecto_4_parcial.Presentacion
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmRefacciones(TallerServicio servicio) : this()
         {
-            negocio=servicio;
+            negocio = servicio;
             foreach (CategoriaRefaccion categoria in negocio.ObtenerCategorias()) cmbCategoria.Items.Add(categoria);
         }
         //Boton para validar y guardar los datos capturados.
@@ -57,14 +61,24 @@ namespace Proyecto_4_parcial.Presentacion
             if (errorProvider1.HasErrors) return;
             try
             {
-                if(cmbCategoria.SelectedIndex<0) throw new ArgumentException("Selecciona una categoría.");
-                Refaccion refaccion=new Refaccion();
-                refaccion.Id=idSeleccionado; refaccion.Nombre=txtNombre.Text.Trim(); refaccion.Marca=txtMarca.Text.Trim();
-                refaccion.CategoriaId=((CategoriaRefaccion)cmbCategoria.SelectedItem).Id;
-                refaccion.PrecioCompra=Convert.ToDecimal(txtCompra.Text); refaccion.PrecioVenta=Convert.ToDecimal(txtVenta.Text); refaccion.StockMinimo=Convert.ToInt32(txtMinimo.Text);
-                negocio.GuardarRefaccion(refaccion); MessageBox.Show("Refacción guardada."); btnBorrar_Click(sender,e); btnMostrar_Click(sender,e);
+                Refaccion refaccion = new Refaccion();
+                refaccion.Id = idSeleccionado;
+                refaccion.Nombre = txtNombre.Text.Trim();
+                refaccion.Marca = txtMarca.Text.Trim();
+                CategoriaRefaccion categoria = (CategoriaRefaccion)cmbCategoria.SelectedItem;
+                refaccion.CategoriaId = categoria.Id;
+                refaccion.PrecioCompra = compra;
+                refaccion.PrecioVenta = venta;
+                refaccion.StockMinimo = minimo;
+                negocio.GuardarRefaccion(refaccion);
+                MessageBox.Show("Refacción guardada.");
+                btnBorrar_Click(sender, e);
+                btnMostrar_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para consultar los registros y mostrarlos en la tabla.
         private void btnMostrar_Click(object sender, EventArgs e)
@@ -72,70 +86,113 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 dgvDatos.Rows.Clear();
-                foreach(Refaccion refaccion in negocio.ObtenerRefacciones())
+                foreach (Refaccion refaccion in negocio.ObtenerRefacciones())
                 {
-                    if(!chkBajo.Checked || refaccion.Stock<=refaccion.StockMinimo)
-                        dgvDatos.Rows.Add(refaccion.Id,refaccion.Nombre,refaccion.Marca,refaccion.CategoriaId,refaccion.PrecioCompra,refaccion.PrecioVenta,refaccion.Stock,refaccion.StockMinimo,refaccion.Stock<=refaccion.StockMinimo ? "Stock bajo" : "Suficiente", refaccion.ValorInventario);
+                    string estado = "Suficiente";
+                    if (refaccion.Stock <= refaccion.StockMinimo)
+                    {
+                        estado = "Stock bajo";
+                    }
+                    if (!chkBajo.Checked || refaccion.Stock <= refaccion.StockMinimo)
+                    {
+                        dgvDatos.Rows.Add(refaccion.Id, refaccion.Nombre, refaccion.Marca, refaccion.CategoriaId,
+                            refaccion.PrecioCompra, refaccion.PrecioVenta, refaccion.Stock,
+                            refaccion.StockMinimo, estado, refaccion.ValorInventario);
+                    }
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para registrar la entrada o salida de la refacción seleccionada.
         private void btnMovimiento_Click(object sender, EventArgs e)
         {
             try
             {
-                int cantidad=Convert.ToInt32(txtCantidad.Text);
-                if(cantidad<=0) throw new ArgumentException("Escribe una cantidad positiva.");
-                if(cmbMovimiento.Text=="Salida") cantidad=-cantidad;
-                negocio.RegistrarMovimiento(idSeleccionado,cantidad,txtMotivo.Text);
-                MessageBox.Show("Movimiento registrado."); btnMostrar_Click(sender,e);
+                int cantidad = Convert.ToInt32(txtCantidad.Text);
+                if (cantidad <= 0) throw new ArgumentException("Escribe una cantidad positiva.");
+                if (cmbMovimiento.Text == "Salida") cantidad = -cantidad;
+                negocio.RegistrarMovimiento(idSeleccionado, cantidad, txtMotivo.Text);
+                MessageBox.Show("Movimiento registrado.");
+                btnMostrar_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para asignar el registro seleccionado a la orden indicada.
         private void btnAsignar_Click(object sender, EventArgs e)
         {
             try
             {
-                negocio.AgregarRefaccionOrden(Convert.ToInt32(txtOrden.Text),idSeleccionado,Convert.ToInt32(txtCantidad.Text));
-                MessageBox.Show("Refacción agregada a la orden y stock actualizado."); btnMostrar_Click(sender,e);
+                negocio.AgregarRefaccionOrden(Convert.ToInt32(txtOrden.Text), idSeleccionado, Convert.ToInt32(txtCantidad.Text));
+                MessageBox.Show("Refacción agregada a la orden y stock actualizado.");
+                btnMostrar_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para dar de baja el registro después de confirmar la operación.
         private void btnDarDeBaja_Click(object sender, EventArgs e)
         {
             try
             {
-                if(MessageBox.Show("¿Dar de baja la refacción seleccionada?","Confirmar",MessageBoxButtons.YesNo)==DialogResult.Yes)
-                { negocio.EliminarRefaccion(idSeleccionado); btnBorrar_Click(sender,e); btnMostrar_Click(sender,e); }
+                if (MessageBox.Show("¿Dar de baja la refacción seleccionada?", "Confirmar", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    negocio.EliminarRefaccion(idSeleccionado);
+                    btnBorrar_Click(sender, e);
+                    btnMostrar_Click(sender, e);
+                }
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if(e.RowIndex<0)return;
+            if (e.RowIndex < 0) return;
             try
             {
-                idSeleccionado=Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
-                foreach(Refaccion refaccion in negocio.ObtenerRefacciones())
+                idSeleccionado = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
+                foreach (Refaccion refaccion in negocio.ObtenerRefacciones())
                 {
-                    if(refaccion.Id==idSeleccionado)
+                    if (refaccion.Id == idSeleccionado)
                     {
-                        txtNombre.Text=refaccion.Nombre; txtMarca.Text=refaccion.Marca; txtCompra.Text=refaccion.PrecioCompra.ToString(); txtVenta.Text=refaccion.PrecioVenta.ToString(); txtMinimo.Text=refaccion.StockMinimo.ToString();
-                        foreach(CategoriaRefaccion categoria in cmbCategoria.Items) if(categoria.Id==refaccion.CategoriaId)cmbCategoria.SelectedItem=categoria;
+                        txtNombre.Text = refaccion.Nombre;
+                        txtMarca.Text = refaccion.Marca;
+                        txtCompra.Text = refaccion.PrecioCompra.ToString();
+                        txtVenta.Text = refaccion.PrecioVenta.ToString();
+                        txtMinimo.Text = refaccion.StockMinimo.ToString();
+                        foreach (CategoriaRefaccion categoria in cmbCategoria.Items) if (categoria.Id == refaccion.CategoriaId) cmbCategoria.SelectedItem = categoria;
                     }
                 }
             }
-            catch(Exception ex){MessageBox.Show(ex.GetBaseException().Message);}
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para limpiar la captura y quitar la selección actual.
-        private void btnBorrar_Click(object sender,EventArgs e)
+        private void btnBorrar_Click(object sender, EventArgs e)
         {
-            idSeleccionado=0;txtNombre.Clear();txtMarca.Clear();txtCompra.Clear();txtVenta.Clear();txtMinimo.Clear();txtCantidad.Clear();txtMotivo.Clear();txtOrden.Clear();cmbCategoria.SelectedIndex=-1;
+            idSeleccionado = 0;
+            txtNombre.Clear();
+            txtMarca.Clear();
+            txtCompra.Clear();
+            txtVenta.Clear();
+            txtMinimo.Clear();
+            txtCantidad.Clear();
+            txtMotivo.Clear();
+            txtOrden.Clear();
+            cmbCategoria.SelectedIndex = -1;
         }
         //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e) { Close(); }

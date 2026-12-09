@@ -85,7 +85,10 @@ namespace Proyecto_4_parcial.Presentacion
                 }
                 MostrarDetalle();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Metodo para mostrar los servicios capturados y actualiza el total de la orden.
@@ -126,7 +129,10 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show("Orden guardada correctamente.");
                 Limpiar();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Metodo para cargar la orden seleccionada para consultar sus datos.
@@ -134,29 +140,29 @@ namespace Proyecto_4_parcial.Presentacion
         {
             OrdenServicio orden = negocio.ObtenerOrden(id);
             idSeleccionado = orden.Id;
-                ClienteId = orden.ClienteId;
-                VehiculoId = orden.VehiculoId;
-                MecanicoId = orden.MecanicoId;
-                Fecha = orden.Fecha;
-                FechaEstimadaEntrega = orden.FechaEstimadaEntrega;
-                Kilometraje = orden.KilometrajeIngreso.ToString();
-                totalRefacciones = orden.TotalRefacciones;
-                Descripcion = orden.Descripcion;
-                txtDiagnostico.Text = orden.Diagnostico;
-                chkAutorizada.Checked = orden.Autorizada;
-                lblOrdenActual.Text = "Orden #" + orden.Id + " · " + orden.Estado;
-                detalles.Clear();
-                foreach (DetalleOrdenServicio detalle in orden.Servicios)
-                {
-                    DetalleOrdenServicio copia = new DetalleOrdenServicio(detalle.ServicioId, detalle.Nombre, detalle.Cantidad, detalle.Precio);
-                    copia.Descuento = detalle.Descuento;
-                    copia.Observaciones = detalle.Observaciones;
-                    detalles.Add(copia);
-                }
-                MostrarDetalle();
-                bool editable = !negocio.OrdenCerrada(orden.Estado);
-                HabilitarCampos(editable);
-                btnGuardar.Enabled = editable;
+            ClienteId = orden.ClienteId;
+            VehiculoId = orden.VehiculoId;
+            MecanicoId = orden.MecanicoId;
+            Fecha = orden.Fecha;
+            FechaEstimadaEntrega = orden.FechaEstimadaEntrega;
+            Kilometraje = orden.KilometrajeIngreso.ToString();
+            totalRefacciones = orden.TotalRefacciones;
+            Descripcion = orden.Descripcion;
+            txtDiagnostico.Text = orden.Diagnostico;
+            chkAutorizada.Checked = orden.Autorizada;
+            lblOrdenActual.Text = "Orden #" + orden.Id + " · " + orden.Estado;
+            detalles.Clear();
+            foreach (DetalleOrdenServicio detalle in orden.Servicios)
+            {
+                DetalleOrdenServicio copia = new DetalleOrdenServicio(detalle.ServicioId, detalle.Nombre, detalle.Cantidad, detalle.Precio);
+                copia.Descuento = detalle.Descuento;
+                copia.Observaciones = detalle.Observaciones;
+                detalles.Add(copia);
+            }
+            MostrarDetalle();
+            bool editable = !negocio.OrdenCerrada(orden.Estado);
+            HabilitarCampos(editable);
+            btnGuardar.Enabled = editable;
         }
 
         //Metodo para limpiar la orden capturada para comenzar otra captura.
@@ -186,7 +192,10 @@ namespace Proyecto_4_parcial.Presentacion
                 Limpiar();
                 CargarDatos();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para cerrar el formulario.
@@ -209,7 +218,11 @@ namespace Proyecto_4_parcial.Presentacion
                 cmbCliente.SelectedIndex = -1;
                 foreach (Cliente cliente in cmbCliente.Items)
                 {
-                    if (cliente.Id == value) { cmbCliente.SelectedItem = cliente; return; }
+                    if (cliente.Id == value)
+                    {
+                        cmbCliente.SelectedItem = cliente;
+                        return;
+                    }
                 }
             }
         }
@@ -227,7 +240,11 @@ namespace Proyecto_4_parcial.Presentacion
                 cmbVehiculo.SelectedIndex = -1;
                 foreach (Vehiculo vehiculo in cmbVehiculo.Items)
                 {
-                    if (vehiculo.Id == value) { cmbVehiculo.SelectedItem = vehiculo; return; }
+                    if (vehiculo.Id == value)
+                    {
+                        cmbVehiculo.SelectedItem = vehiculo;
+                        return;
+                    }
                 }
             }
         }
@@ -245,7 +262,11 @@ namespace Proyecto_4_parcial.Presentacion
                 cmbMecanico.SelectedIndex = -1;
                 foreach (Mecanico mecanico in cmbMecanico.Items)
                 {
-                    if (mecanico.Id == value) { cmbMecanico.SelectedItem = mecanico; return; }
+                    if (mecanico.Id == value)
+                    {
+                        cmbMecanico.SelectedItem = mecanico;
+                        return;
+                    }
                 }
             }
         }

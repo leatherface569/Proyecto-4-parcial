@@ -12,7 +12,11 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmConsultaOrdenes()
         {
             InitializeComponent();
-            dgvDetalle.Columns.Add("Tipo","Tipo"); dgvDetalle.Columns.Add("Descripcion","Descripción"); dgvDetalle.Columns.Add("Cantidad","Cantidad"); dgvDetalle.Columns.Add("Precio","Precio / importe"); dgvDetalle.Columns.Add("Subtotal","Subtotal");
+            dgvDetalle.Columns.Add("Tipo", "Tipo");
+            dgvDetalle.Columns.Add("Descripcion", "Descripción");
+            dgvDetalle.Columns.Add("Cantidad", "Cantidad");
+            dgvDetalle.Columns.Add("Precio", "Precio / importe");
+            dgvDetalle.Columns.Add("Subtotal", "Subtotal");
             dgvDatos.Columns.Add("Id", "Id");
             dgvDatos.Columns.Add("ClienteId", "Id cliente");
             dgvDatos.Columns.Add("VehiculoId", "Id vehículo");
@@ -74,7 +78,10 @@ namespace Proyecto_4_parcial.Presentacion
                         orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para buscar el registro y mostrar el resultado en la tabla.
@@ -89,7 +96,10 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico,
                     orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
@@ -104,9 +114,12 @@ namespace Proyecto_4_parcial.Presentacion
                 cmbEstado.SelectedItem = orden.Estado;
                 btnVerCaptura.Enabled = true;
                 btnCambiarEstado.Enabled = orden.Estado != "Entregada" && orden.Estado != "Cancelada";
-                btnDetalle_Click(sender,e);
+                btnDetalle_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para abrir la captura de la orden seleccionada.
@@ -116,12 +129,19 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 FrmOrdenes formulario = new FrmOrdenes(negocio);
                 try { formulario.CargarOrden(idSeleccionado); }
-                catch { formulario.Dispose(); throw; }
+                catch
+                {
+                    formulario.Dispose();
+                    throw;
+                }
                 formulario.MdiParent = MdiParent;
                 formulario.Show();
                 Close();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Metodo para quita la orden seleccionada y limpia sus detalles y el importe del pago.
@@ -154,7 +174,10 @@ namespace Proyecto_4_parcial.Presentacion
                 LimpiarSeleccion();
                 btnMostrar_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para cerrar el formulario.
@@ -186,9 +209,17 @@ namespace Proyecto_4_parcial.Presentacion
                     pagado += pago.Importe;
                     dgvDetalle.Rows.Add("Pago", pago.Fecha.ToShortDateString(), 1, pago.Importe, pago.Importe);
                 }
-                lblSaldo.Text = "Total: " + orden.Total.ToString("C2") + " · Pagado: " + pagado.ToString("C2") + " · Saldo: " + (orden.Estado == "Cancelada" ? 0 : orden.Total - pagado).ToString("C2");
+                decimal saldo = orden.Total - pagado;
+                if (orden.Estado == "Cancelada")
+                {
+                    saldo = 0;
+                }
+                lblSaldo.Text = "Total: " + orden.Total.ToString("C2") + " · Pagado: " + pagado.ToString("C2") + " · Saldo: " + saldo.ToString("C2");
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para mostrar el historial del registro seleccionado.
         private void btnHistorial_Click(object sender, EventArgs e)
@@ -208,7 +239,10 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDetalle.Rows.Add(cambio.FechaCambio, cambio.EstadoAnterior, cambio.EstadoNuevo,
                         cambio.UsuarioCambio, cambio.Observaciones);
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para registrar el pago y actualizar el saldo de la orden.
@@ -222,9 +256,14 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 negocio.RegistrarPago(idSeleccionado, Convert.ToDecimal(txtPago.Text));
-                MessageBox.Show("Pago registrado."); txtPago.Clear(); btnDetalle_Click(sender,e);
+                MessageBox.Show("Pago registrado.");
+                txtPago.Clear();
+                btnDetalle_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
     }

@@ -23,7 +23,10 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["Carga"].HeaderText = "Órdenes";
             dgvDatos.Columns["Carga"].MinimumWidth = 90;
             dgvDatos.Columns["Disponibilidad"].MinimumWidth = 145;
-            dgvCarga.Columns.Add("Id","Orden"); dgvCarga.Columns.Add("Vehiculo","Vehículo"); dgvCarga.Columns.Add("Falla","Falla"); dgvCarga.Columns.Add("Estado","Estado");
+            dgvCarga.Columns.Add("Id", "Orden");
+            dgvCarga.Columns.Add("Vehiculo", "Vehículo");
+            dgvCarga.Columns.Add("Falla", "Falla");
+            dgvCarga.Columns.Add("Estado", "Estado");
             dgvDatos.Columns["Id"].FillWeight = 45;
             dgvDatos.Columns["Nombre"].FillWeight = 260;
             dgvDatos.Columns["Telefono"].FillWeight = 150;
@@ -70,7 +73,10 @@ namespace Proyecto_4_parcial.Presentacion
                     AgregarFila(registro, cargas);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para buscar el registro y mostrar el resultado en la tabla.
@@ -233,7 +239,11 @@ namespace Proyecto_4_parcial.Presentacion
             string disponibilidad = "Disponible";
             foreach (FilaReporte carga in cargas)
             {
-                if (carga.Id == mecanico.Id) { cantidad = carga.Cantidad; disponibilidad = carga.Estado; }
+                if (carga.Id == mecanico.Id)
+                {
+                    cantidad = carga.Cantidad;
+                    disponibilidad = carga.Estado;
+                }
             }
             dgvDatos.Rows.Add(mecanico.Id, mecanico.Nombre, mecanico.Telefono, mecanico.Especialidad, cantidad, disponibilidad);
         }
@@ -246,7 +256,10 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvCarga.Rows.Clear();
                 foreach (OrdenServicio orden in negocio.CargaMecanico(idSeleccionado)) dgvCarga.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para asignar el registro seleccionado a la orden indicada.
         private void btnAsignar_Click(object sender, EventArgs e)
@@ -254,9 +267,13 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 negocio.AsignarMecanico(Convert.ToInt32(txtOrden.Text), idSeleccionado, txtActividad.Text);
-                MessageBox.Show("Mecánico asignado."); btnCarga_Click(sender,e);
+                MessageBox.Show("Mecánico asignado.");
+                btnCarga_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
     }

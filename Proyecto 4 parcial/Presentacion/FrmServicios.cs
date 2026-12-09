@@ -27,7 +27,7 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["Precio"].DefaultCellStyle.Format = "C2";
             dgvDatos.Columns["Descripcion"].HeaderText = "Descripción";
 
-            dgvDatos.Columns.Add("Activo","Activo");
+            dgvDatos.Columns.Add("Activo", "Activo");
         }
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmServicios(TallerServicio servicio) : this()
@@ -68,7 +68,10 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDatos.Rows.Add(registro.Id, registro.Nombre, registro.Descripcion, registro.Precio, registro.DuracionEstimadaMinutos, registro.Activo);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para buscar el registro y mostrar el resultado en la tabla.

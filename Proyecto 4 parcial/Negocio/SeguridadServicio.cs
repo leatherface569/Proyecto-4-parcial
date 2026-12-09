@@ -89,13 +89,6 @@ IF COL_LENGTH('dbo.OrdenesServicio','FechaAutorizacion') IS NULL
             }
         }
 
-        //Metodo para validar el nombre de usuario y la longitud de la contraseña.
-        private void ValidarClave(string nombre, string clave)
-        {
-            if (string.IsNullOrWhiteSpace(nombre) || nombre.Trim().Length > 50) throw new ArgumentException("Escribe un usuario de hasta 50 caracteres.");
-            if (string.IsNullOrWhiteSpace(clave) || clave.Length < 8 || clave.Length > 128) throw new ArgumentException("La contraseña debe tener entre 8 y 128 caracteres y no estar vacía.");
-        }
-
         //Metodo para generar una sal y el hash de la contraseña para guardar su comprobación.
         private void AsignarClave(UsuarioAplicacion usuario, string clave)
         {
@@ -122,53 +115,5 @@ IF COL_LENGTH('dbo.OrdenesServicio','FechaAutorizacion') IS NULL
             }
         }
 
-        //Metodo para permitir al administrador consultar las cuentas registradas.
-        public List<UsuarioAplicacion> ObtenerUsuarios(UsuarioAplicacion sesion)
-        {
-            if (sesion == null || RevisarSesion(sesion).Perfil != "Administrador") throw new UnauthorizedAccessException("Solo el administrador puede consultar usuarios.");
-            using (AppDbContext context = new AppDbContext()) return context.Usuarios.OrderBy(u => u.Id).ToList();
-        }
-
-        //Metodo para validar y guarda una cuenta respetando los permisos del administrador.
-        public void GuardarUsuario(UsuarioAplicacion sesion, UsuarioAplicacion usuario, string clave)
-        {
-            if (sesion == null || RevisarSesion(sesion).Perfil != "Administrador") throw new UnauthorizedAccessException("Solo el administrador puede administrar usuarios.");
-            if (usuario.Perfil != "Administrador" && usuario.Perfil != "Recepcion" && usuario.Perfil != "Mecanico" && usuario.Perfil != "Almacen") throw new ArgumentException("Selecciona un perfil.");
-            if (string.IsNullOrWhiteSpace(usuario.NombreUsuario) || usuario.NombreUsuario.Length > 50) throw new ArgumentException("Escribe un nombre de usuario válido.");
-            using (AppDbContext context = new AppDbContext())
-            {
-                if (context.Usuarios.Any(u => u.NombreUsuario == usuario.NombreUsuario && u.Id != usuario.Id)) throw new ArgumentException("Ese usuario ya existe.");
-                if (usuario.Perfil == "Mecanico")
-                {
-                    if (usuario.MecanicoId == null) throw new ArgumentException("Relaciona el perfil con un mecánico.");
-                    if (usuario.Activo && !context.Mecanicos.Any(m => m.Id == usuario.MecanicoId && m.Activo)) throw new ArgumentException("Relaciona el perfil con un mecánico activo.");
-                }
-                else usuario.MecanicoId = null;
-                if (usuario.Id == sesion.Id && (!usuario.Activo || usuario.Perfil != "Administrador")) throw new ArgumentException("No puedes quitar tu propio acceso de administrador.");
-                UsuarioAplicacion guardado;
-                if (usuario.Id == 0)
-                {
-                    ValidarClave(usuario.NombreUsuario, clave);
-                    guardado = usuario;
-                    AsignarClave(guardado, clave);
-                    context.Usuarios.Add(guardado);
-                }
-                else
-                {
-                    guardado = context.Usuarios.FirstOrDefault(u => u.Id == usuario.Id);
-                    if (guardado == null) throw new ArgumentException("El usuario no existe.");
-                    guardado.NombreUsuario = usuario.NombreUsuario.Trim();
-                    guardado.Perfil = usuario.Perfil;
-                    guardado.MecanicoId = usuario.MecanicoId;
-                    guardado.Activo = usuario.Activo;
-                    if (!string.IsNullOrEmpty(clave))
-                    {
-                        ValidarClave(usuario.NombreUsuario, clave);
-                        AsignarClave(guardado, clave);
-                    }
-                }
-                context.SaveChanges();
-            }
-        }
     }
 }

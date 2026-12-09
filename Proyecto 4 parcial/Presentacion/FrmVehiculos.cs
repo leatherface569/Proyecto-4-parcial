@@ -40,7 +40,7 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Columns["ClienteId"].HeaderText = "ID cliente";
             dgvDatos.Columns["NumeroSerie"].HeaderText = "Serie (17)";
 
-            dgvDatos.Columns.Add("Activo","Activo");
+            dgvDatos.Columns.Add("Activo", "Activo");
         }
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmVehiculos(TallerServicio servicio) : this()
@@ -56,11 +56,16 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 if (!ValidarDuplicados(negocio.ObtenerVehiculos(), idSeleccionado)) return;
+                int? caracteristica = null;
+                if (!string.IsNullOrWhiteSpace(txtCaracteristica.Text))
+                {
+                    caracteristica = Convert.ToInt32(txtCaracteristica.Text);
+                }
                 Vehiculo vehiculo = Vehiculo.Crear(idSeleccionado, ClienteId,
                     Tipo, NumeroSerie.Trim(), Placa.Trim(),
                     Marca.Trim(), Modelo.Trim(),
                     Convert.ToInt32(Anio), Convert.ToInt32(Kilometraje),
-                    string.IsNullOrWhiteSpace(txtCaracteristica.Text) ? null : Convert.ToInt32(txtCaracteristica.Text));
+                    caracteristica);
                 negocio.GuardarVehiculo(vehiculo);
                 MessageBox.Show("Vehículo guardado correctamente.");
                 idSeleccionado = 0;
@@ -86,7 +91,10 @@ namespace Proyecto_4_parcial.Presentacion
                         vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para buscar el registro y mostrar el resultado en la tabla.
@@ -167,9 +175,15 @@ namespace Proyecto_4_parcial.Presentacion
             txtCaracteristica.Clear();
             switch (cmbTipo.Text)
             {
-                case "Motocicleta": lblCaracteristica.Text = "Cilindrada (cc):"; break;
-                case "Camioneta": lblCaracteristica.Text = "Capacidad de carga (kg):"; break;
-                default: lblCaracteristica.Text = "Número de puertas:"; break;
+                case "Motocicleta":
+                    lblCaracteristica.Text = "Cilindrada (cc):";
+                    break;
+                case "Camioneta":
+                    lblCaracteristica.Text = "Capacidad de carga (kg):";
+                    break;
+                default:
+                    lblCaracteristica.Text = "Número de puertas:";
+                    break;
             }
         }
 
@@ -182,7 +196,10 @@ namespace Proyecto_4_parcial.Presentacion
                 //Se llama mediante Vehiculo y se ejecuta la revisión de la clase derivada.
                 MessageBox.Show(vehiculo.DescribirRevision(), "Revisión sugerida");
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para cerrar el formulario.

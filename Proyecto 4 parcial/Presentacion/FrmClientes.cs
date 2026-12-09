@@ -68,7 +68,10 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para buscar clientes por nombre, teléfono, correo o ID.
@@ -261,7 +264,10 @@ namespace Proyecto_4_parcial.Presentacion
                 formulario.MdiParent = MdiParent;
                 formulario.Show();
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
     }

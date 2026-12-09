@@ -18,7 +18,11 @@ namespace Proyecto_4_parcial.Modelos
         //Metodo para describir la revisión que corresponde al tipo de vehículo.
         public override string DescribirRevision()
         {
-            string dato = NumeroPuertas == null ? "" : " Revisar también los cierres de sus " + NumeroPuertas + " puertas.";
+            string dato = "";
+            if (NumeroPuertas != null)
+            {
+                dato = " Revisar también los cierres de sus " + NumeroPuertas + " puertas.";
+            }
             return "Automóvil: revisar frenos, dirección, suspensión y niveles de líquidos." + dato + " Consultar los intervalos del fabricante.";
         }
     }

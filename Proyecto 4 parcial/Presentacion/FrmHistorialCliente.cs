@@ -48,7 +48,10 @@ namespace Proyecto_4_parcial.Presentacion
                     formulario.ShowDialog(this);
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         //Boton para cerrar el formulario.

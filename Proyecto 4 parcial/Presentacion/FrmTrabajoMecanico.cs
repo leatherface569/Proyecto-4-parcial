@@ -10,8 +10,13 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmTrabajoMecanico()
         {
             InitializeComponent();
-            txtDiagnostico.MaxLength=200;txtActividad.MaxLength=200;
-            dgvDatos.Columns.Add("Id","Orden");dgvDatos.Columns.Add("Vehiculo","Vehículo");dgvDatos.Columns.Add("Falla","Falla");dgvDatos.Columns.Add("Estado","Estado");dgvDatos.Columns.Add("Entrega","Entrega estimada");
+            txtDiagnostico.MaxLength = 200;
+            txtActividad.MaxLength = 200;
+            dgvDatos.Columns.Add("Id", "Orden");
+            dgvDatos.Columns.Add("Vehiculo", "Vehículo");
+            dgvDatos.Columns.Add("Falla", "Falla");
+            dgvDatos.Columns.Add("Estado", "Estado");
+            dgvDatos.Columns.Add("Entrega", "Entrega estimada");
             dgvDatos.CellClick += dgvDatos_CellClick;
             cmbMecanico.SelectedIndexChanged += cmbMecanico_SelectedIndexChanged;
         }
@@ -19,6 +24,11 @@ namespace Proyecto_4_parcial.Presentacion
         private int ordenSeleccionada;
         //Evento para limpiar la orden anterior cuando se cambia de mecánico.
         private void cmbMecanico_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LimpiarSeleccion();
+        }
+        //Metodo para limpiar la orden y los datos del trabajo anterior.
+        private void LimpiarSeleccion()
         {
             ordenSeleccionada = 0;
             dgvDatos.Rows.Clear();
@@ -30,22 +40,38 @@ namespace Proyecto_4_parcial.Presentacion
         //Constructor del formulario que recibe el servicio de negocio.
         public FrmTrabajoMecanico(TallerServicio servicio) : this()
         {
-            negocio=servicio;
-            if(negocio.UsuarioActual.Perfil=="Administrador") foreach(Mecanico mecanico in negocio.ObtenerMecanicos())cmbMecanico.Items.Add(mecanico);
-            else cmbMecanico.Items.Add(negocio.ObtenerMiMecanico());
-            if(cmbMecanico.Items.Count>0)cmbMecanico.SelectedIndex=0;
+            negocio = servicio;
+            if (negocio.UsuarioActual.Perfil == "Administrador")
+            {
+                foreach (Mecanico mecanico in negocio.ObtenerMecanicos())
+                {
+                    cmbMecanico.Items.Add(mecanico);
+                }
+            }
+            else
+            {
+                cmbMecanico.Items.Add(negocio.ObtenerMiMecanico());
+            }
+            if (cmbMecanico.Items.Count > 0) cmbMecanico.SelectedIndex = 0;
         }
         //Boton para consultar los registros y mostrarlos en la tabla.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
             try
             {
-                if(cmbMecanico.SelectedIndex<0)throw new ArgumentException("Selecciona un mecánico.");
-                ordenSeleccionada=0;lblOrden.Text="Selecciona una orden de la tabla.";txtDiagnostico.Clear();txtActividad.Clear();txtHoras.Text="0";
-                dgvDatos.Rows.Clear();
-                foreach(OrdenServicio orden in negocio.CargaMecanico(((Mecanico)cmbMecanico.SelectedItem).Id)) dgvDatos.Rows.Add(orden.Id,orden.DatosVehiculo,orden.Descripcion,orden.Estado,orden.FechaEstimadaEntrega);
+                if (cmbMecanico.SelectedIndex < 0) throw new ArgumentException("Selecciona un mecánico.");
+                LimpiarSeleccion();
+                Mecanico mecanico = (Mecanico)cmbMecanico.SelectedItem;
+                foreach (OrdenServicio orden in negocio.CargaMecanico(mecanico.Id))
+                {
+                    dgvDatos.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion,
+                        orden.Estado, orden.FechaEstimadaEntrega);
+                }
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para guardar el diagnóstico, las horas y la actividad de la orden seleccionada.
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -60,27 +86,47 @@ namespace Proyecto_4_parcial.Presentacion
             if (errorProvider1.HasErrors) return;
             try
             {
-                if(cmbMecanico.SelectedIndex<0)throw new ArgumentException("Selecciona un mecánico.");
-                negocio.GuardarTrabajo(ordenSeleccionada,((Mecanico)cmbMecanico.SelectedItem).Id,txtDiagnostico.Text,Convert.ToDecimal(txtHoras.Text),txtActividad.Text);
-                MessageBox.Show("Trabajo guardado.");btnMostrar_Click(sender,e);
+                Mecanico mecanico = (Mecanico)cmbMecanico.SelectedItem;
+                negocio.GuardarTrabajo(ordenSeleccionada, mecanico.Id, txtDiagnostico.Text, horas, txtActividad.Text);
+                MessageBox.Show("Trabajo guardado.");
+                btnMostrar_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
-        private void dgvDatos_CellClick(object sender,DataGridViewCellEventArgs e)
+        private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if(e.RowIndex<0)return;
+            if (e.RowIndex < 0) return;
             try
             {
-                ordenSeleccionada=Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
-                int mecanicoId=((Mecanico)cmbMecanico.SelectedItem).Id;
-                foreach(OrdenServicio orden in negocio.CargaMecanico(mecanicoId)) if(orden.Id==ordenSeleccionada)txtDiagnostico.Text=orden.Diagnostico;
-                AsignacionMecanico asignacion=negocio.ObtenerAsignacion(ordenSeleccionada,mecanicoId);
-                txtHoras.Text=asignacion==null ? "0" : asignacion.HorasTrabajadas.ToString();txtActividad.Text=asignacion==null ? "" : asignacion.ActividadRealizada;
-                lblOrden.Text="Orden #"+ordenSeleccionada;
+                ordenSeleccionada = Convert.ToInt32(dgvDatos.Rows[e.RowIndex].Cells[0].Value);
+                Mecanico mecanico = (Mecanico)cmbMecanico.SelectedItem;
+                int mecanicoId = mecanico.Id;
+                foreach (OrdenServicio orden in negocio.CargaMecanico(mecanicoId))
+                {
+                    if (orden.Id == ordenSeleccionada)
+                    {
+                        txtDiagnostico.Text = orden.Diagnostico;
+                    }
+                }
+                AsignacionMecanico asignacion = negocio.ObtenerAsignacion(ordenSeleccionada, mecanicoId);
+                txtHoras.Text = "0";
+                txtActividad.Clear();
+                if (asignacion != null)
+                {
+                    txtHoras.Text = asignacion.HorasTrabajadas.ToString();
+                    txtActividad.Text = asignacion.ActividadRealizada;
+                }
+                lblOrden.Text = "Orden #" + ordenSeleccionada;
             }
-            catch(Exception ex){MessageBox.Show(ex.GetBaseException().Message);}
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e) { Close(); }

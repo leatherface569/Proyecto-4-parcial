@@ -10,8 +10,11 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmCategorias()
         {
             InitializeComponent();
-            txtNombre.MaxLength = 60; txtDescripcion.MaxLength = 200;
-            dgvDatos.Columns.Add("Id","ID"); dgvDatos.Columns.Add("Nombre","Nombre"); dgvDatos.Columns.Add("Descripcion","Descripción");
+            txtNombre.MaxLength = 60;
+            txtDescripcion.MaxLength = 200;
+            dgvDatos.Columns.Add("Id", "ID");
+            dgvDatos.Columns.Add("Nombre", "Nombre");
+            dgvDatos.Columns.Add("Descripcion", "Descripción");
             dgvDatos.CellClick += dgvDatos_CellClick;
         }
 
@@ -28,10 +31,18 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 CategoriaRefaccion categoria = new CategoriaRefaccion();
-                categoria.Id = idSeleccionado; categoria.Nombre = txtNombre.Text.Trim(); categoria.Descripcion = txtDescripcion.Text.Trim();
-                negocio.GuardarCategoria(categoria); MessageBox.Show("Categoría guardada."); btnBorrar_Click(sender,e); btnMostrar_Click(sender,e);
+                categoria.Id = idSeleccionado;
+                categoria.Nombre = txtNombre.Text.Trim();
+                categoria.Descripcion = txtDescripcion.Text.Trim();
+                negocio.GuardarCategoria(categoria);
+                MessageBox.Show("Categoría guardada.");
+                btnBorrar_Click(sender, e);
+                btnMostrar_Click(sender, e);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
         //Boton para consultar los registros y mostrarlos en la tabla.
         private void btnMostrar_Click(object sender, EventArgs e)
@@ -39,9 +50,12 @@ namespace Proyecto_4_parcial.Presentacion
             try
             {
                 dgvDatos.Rows.Clear();
-                foreach (CategoriaRefaccion categoria in negocio.ObtenerCategorias()) dgvDatos.Rows.Add(categoria.Id,categoria.Nombre,categoria.Descripcion);
+                foreach (CategoriaRefaccion categoria in negocio.ObtenerCategorias()) dgvDatos.Rows.Add(categoria.Id, categoria.Nombre, categoria.Descripcion);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
@@ -53,7 +67,12 @@ namespace Proyecto_4_parcial.Presentacion
             txtDescripcion.Text = Convert.ToString(dgvDatos.Rows[e.RowIndex].Cells[2].Value);
         }
         //Boton para limpiar la captura y quitar la selección actual.
-        private void btnBorrar_Click(object sender, EventArgs e) { idSeleccionado=0; txtNombre.Clear(); txtDescripcion.Clear(); }
+        private void btnBorrar_Click(object sender, EventArgs e)
+        {
+            idSeleccionado = 0;
+            txtNombre.Clear();
+            txtDescripcion.Clear();
+        }
         //Boton para cerrar el formulario.
         private void btnCerrar_Click(object sender, EventArgs e) { Close(); }
 

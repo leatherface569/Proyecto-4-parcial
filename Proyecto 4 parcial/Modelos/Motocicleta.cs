@@ -18,7 +18,11 @@ namespace Proyecto_4_parcial.Modelos
         //Metodo para describir la revisión que corresponde al tipo de vehículo.
         public override string DescribirRevision()
         {
-            string dato = Cilindrada == null ? "" : " Motor de " + Cilindrada + " cc.";
+            string dato = "";
+            if (Cilindrada != null)
+            {
+                dato = " Motor de " + Cilindrada + " cc.";
+            }
             return "Motocicleta: revisar transmisión, tensión y lubricación de cadena cuando corresponda, frenos y neumáticos." + dato + " Consultar los intervalos del fabricante.";
         }
     }

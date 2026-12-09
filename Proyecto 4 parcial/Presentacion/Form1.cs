@@ -18,7 +18,11 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmClientes) { abierto.Activate(); return; }
+                    if (abierto is FrmClientes)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmClientes formulario = new FrmClientes(negocio);
@@ -38,7 +42,11 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmVehiculos) { abierto.Activate(); return; }
+                    if (abierto is FrmVehiculos)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmVehiculos formulario = new FrmVehiculos(negocio);
@@ -59,7 +67,11 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmServicios) { abierto.Activate(); return; }
+                    if (abierto is FrmServicios)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmServicios formulario = new FrmServicios(negocio);
@@ -80,7 +92,11 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmMecanicos) { abierto.Activate(); return; }
+                    if (abierto is FrmMecanicos)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmMecanicos formulario = new FrmMecanicos(negocio);
@@ -101,7 +117,11 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmOrdenes) { abierto.Activate(); return; }
+                    if (abierto is FrmOrdenes)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmOrdenes formulario = new FrmOrdenes(negocio);
@@ -122,7 +142,11 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmConsultaOrdenes) { abierto.Activate(); return; }
+                    if (abierto is FrmConsultaOrdenes)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio);
@@ -162,14 +186,21 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Almacen");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmRefacciones) { abierto.Activate(); return; }
+                    if (abierto is FrmRefacciones)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmRefacciones formulario = new FrmRefacciones(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para abrir el módulo y activar su ventana si ya está abierta.
@@ -180,14 +211,21 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Almacen");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmCategorias) { abierto.Activate(); return; }
+                    if (abierto is FrmCategorias)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmCategorias formulario = new FrmCategorias(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para abrir el módulo y activar su ventana si ya está abierta.
@@ -198,14 +236,21 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Recepcion,Almacen");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmReportes) { abierto.Activate(); return; }
+                    if (abierto is FrmReportes)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmReportes formulario = new FrmReportes(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para abrir el módulo y activar su ventana si ya está abierta.
@@ -216,14 +261,21 @@ namespace Proyecto_4_parcial
                 negocio.ValidarPermiso("Mecanico");
                 foreach (Form abierto in MdiChildren)
                 {
-                    if (abierto is FrmTrabajoMecanico) { abierto.Activate(); return; }
+                    if (abierto is FrmTrabajoMecanico)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
                     abierto.Close();
                 }
                 FrmTrabajoMecanico formulario = new FrmTrabajoMecanico(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message);
+            }
         }
 
         //Evento para cerrar la sesión y volver a la ventana de acceso.
