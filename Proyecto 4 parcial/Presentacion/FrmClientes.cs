@@ -50,6 +50,14 @@ namespace Proyecto_4_parcial.Presentacion
                 LimpiarCampos();
                 btnMostrar_Click(sender, e);
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -67,6 +75,14 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
                 }
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -81,6 +97,14 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 foreach (Cliente cliente in negocio.BuscarClientes(txtBuscar.Text))
                     dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe un ID válido, solo con números.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -103,6 +127,14 @@ namespace Proyecto_4_parcial.Presentacion
                 Apellidos = cliente.Apellidos;
                 Direccion = cliente.Direccion;
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -124,6 +156,14 @@ namespace Proyecto_4_parcial.Presentacion
                     btnMostrar_Click(sender, e);
                     MessageBox.Show("Cliente dado de baja correctamente.");
                 }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -302,6 +342,14 @@ namespace Proyecto_4_parcial.Presentacion
                 FrmHistorialCliente formulario = new FrmHistorialCliente(negocio, idSeleccionado);
                 formulario.MdiParent = MdiParent;
                 formulario.Show();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

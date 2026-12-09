@@ -84,6 +84,14 @@ namespace Proyecto_4_parcial.Presentacion
                 btnBorrar_Click(sender, e);
                 btnMostrar_Click(sender, e);
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -110,6 +118,14 @@ namespace Proyecto_4_parcial.Presentacion
                     }
                 }
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -130,6 +146,14 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show("Movimiento registrado.");
                 btnMostrar_Click(sender, e);
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe una cantidad válida para el movimiento.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -144,6 +168,14 @@ namespace Proyecto_4_parcial.Presentacion
                 negocio.AgregarRefaccionOrden(Convert.ToInt32(txtOrden.Text), idSeleccionado, Convert.ToInt32(txtCantidad.Text));
                 MessageBox.Show("Refacción agregada a la orden y stock actualizado.");
                 btnMostrar_Click(sender, e);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe un ID de orden válido, solo con números.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -162,6 +194,14 @@ namespace Proyecto_4_parcial.Presentacion
                     btnBorrar_Click(sender, e);
                     btnMostrar_Click(sender, e);
                 }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -191,6 +231,14 @@ namespace Proyecto_4_parcial.Presentacion
                                 cmbCategoria.SelectedItem = categoria;
                     }
                 }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

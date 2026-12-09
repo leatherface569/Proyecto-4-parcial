@@ -46,6 +46,14 @@ namespace Proyecto_4_parcial.Presentacion
                 btnBorrar_Click(sender, e);
                 btnMostrar_Click(sender, e);
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -60,6 +68,14 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDatos.Rows.Clear();
                 foreach (CategoriaRefaccion categoria in negocio.ObtenerCategorias())
                     dgvDatos.Rows.Add(categoria.Id, categoria.Nombre, categoria.Descripcion);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

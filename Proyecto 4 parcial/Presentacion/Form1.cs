@@ -33,6 +33,14 @@ namespace Proyecto_4_parcial
                 formulario.MdiParent = this;
                 formulario.Show();
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -59,6 +67,14 @@ namespace Proyecto_4_parcial
                 FrmVehiculos formulario = new FrmVehiculos(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -87,6 +103,14 @@ namespace Proyecto_4_parcial
                 formulario.MdiParent = this;
                 formulario.Show();
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -113,6 +137,14 @@ namespace Proyecto_4_parcial
                 FrmMecanicos formulario = new FrmMecanicos(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -141,6 +173,14 @@ namespace Proyecto_4_parcial
                 formulario.MdiParent = this;
                 formulario.Show();
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -167,6 +207,14 @@ namespace Proyecto_4_parcial
                 FrmConsultaOrdenes formulario = new FrmConsultaOrdenes(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -214,6 +262,14 @@ namespace Proyecto_4_parcial
                 formulario.MdiParent = this;
                 formulario.Show();
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -240,6 +296,14 @@ namespace Proyecto_4_parcial
                 FrmCategorias formulario = new FrmCategorias(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -268,6 +332,14 @@ namespace Proyecto_4_parcial
                 formulario.MdiParent = this;
                 formulario.Show();
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -294,6 +366,14 @@ namespace Proyecto_4_parcial
                 FrmTrabajoMecanico formulario = new FrmTrabajoMecanico(negocio);
                 formulario.MdiParent = this;
                 formulario.Show();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

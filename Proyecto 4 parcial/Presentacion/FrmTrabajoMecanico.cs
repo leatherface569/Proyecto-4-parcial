@@ -73,6 +73,14 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDatos.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado, orden.FechaEstimadaEntrega);
                 }
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -102,6 +110,14 @@ namespace Proyecto_4_parcial.Presentacion
                 negocio.GuardarTrabajo(ordenSeleccionada, mecanico.Id, txtDiagnostico.Text, horas, txtActividad.Text);
                 MessageBox.Show("Trabajo guardado.");
                 btnMostrar_Click(sender, e);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -137,6 +153,14 @@ namespace Proyecto_4_parcial.Presentacion
                 }
 
                 lblOrden.Text = "Orden #" + ordenSeleccionada;
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

@@ -55,6 +55,14 @@ namespace Proyecto_4_parcial.Presentacion
                 LimpiarCampos();
                 btnMostrar_Click(sender, e);
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -73,6 +81,14 @@ namespace Proyecto_4_parcial.Presentacion
                     AgregarFila(registro, cargas);
                 }
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -88,6 +104,14 @@ namespace Proyecto_4_parcial.Presentacion
                 int id = Convert.ToInt32(txtBuscar.Text);
                 Mecanico registro = negocio.ObtenerMecanico(id);
                 AgregarFila(registro, negocio.DisponibilidadMecanicos());
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe un ID válido, solo con números.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -107,6 +131,14 @@ namespace Proyecto_4_parcial.Presentacion
                 Nombre = registro.Nombre;
                 Telefono = registro.Telefono;
                 Especialidad = registro.Especialidad;
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -129,6 +161,14 @@ namespace Proyecto_4_parcial.Presentacion
                     btnMostrar_Click(sender, e);
                     MessageBox.Show("Registro dado de baja correctamente.");
                 }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -282,6 +322,14 @@ namespace Proyecto_4_parcial.Presentacion
                 foreach (OrdenServicio orden in negocio.CargaMecanico(idSeleccionado))
                     dgvCarga.Rows.Add(orden.Id, orden.DatosVehiculo, orden.Descripcion, orden.Estado);
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -296,6 +344,14 @@ namespace Proyecto_4_parcial.Presentacion
                 negocio.AsignarMecanico(Convert.ToInt32(txtOrden.Text), idSeleccionado, txtActividad.Text);
                 MessageBox.Show("Mecánico asignado.");
                 btnCarga_Click(sender, e);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe un ID de orden válido, solo con números.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

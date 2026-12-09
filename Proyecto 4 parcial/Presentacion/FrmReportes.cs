@@ -80,6 +80,14 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDatos.Columns[5].Visible = cmbReporte.Text == "Saldos pendientes" || cmbReporte.Text == "Productividad de mecánicos";
                 dgvDatos.Columns[4].Visible = cmbReporte.Text != "Stock bajo";
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -102,6 +110,14 @@ namespace Proyecto_4_parcial.Presentacion
                     formulario.StartPosition = FormStartPosition.CenterParent;
                     formulario.ShowDialog(this);
                 }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

@@ -66,6 +66,14 @@ namespace Proyecto_4_parcial.Presentacion
                 detalles.Add(nuevo);
                 MostrarDetalle();
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe una cantidad válida, solo con números.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 errorProvider1.SetError(txtCantidad, ex.Message);
@@ -91,6 +99,14 @@ namespace Proyecto_4_parcial.Presentacion
                 }
 
                 MostrarDetalle();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -137,6 +153,14 @@ namespace Proyecto_4_parcial.Presentacion
                 negocio.GuardarOrden(orden);
                 MessageBox.Show("Orden guardada correctamente.");
                 Limpiar();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -200,6 +224,14 @@ namespace Proyecto_4_parcial.Presentacion
             {
                 Limpiar();
                 CargarDatos();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {

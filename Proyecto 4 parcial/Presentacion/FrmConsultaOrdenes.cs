@@ -77,6 +77,14 @@ namespace Proyecto_4_parcial.Presentacion
                     dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico, orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
                 }
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
@@ -93,6 +101,14 @@ namespace Proyecto_4_parcial.Presentacion
                 LimpiarSeleccion();
                 dgvDatos.Rows.Clear();
                 dgvDatos.Rows.Add(orden.Id, orden.NombreCliente, orden.DatosVehiculo, orden.NombreMecanico, orden.Fecha.ToShortDateString(), orden.Descripcion, orden.Estado, orden.Total);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Escribe un ID válido, solo con números.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -114,6 +130,14 @@ namespace Proyecto_4_parcial.Presentacion
                 btnVerCaptura.Enabled = true;
                 btnCambiarEstado.Enabled = orden.Estado != "Entregada" && orden.Estado != "Cancelada";
                 btnDetalle_Click(sender, e);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -140,6 +164,14 @@ namespace Proyecto_4_parcial.Presentacion
                 formulario.MdiParent = MdiParent;
                 formulario.Show();
                 Close();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -177,6 +209,14 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show("Estado actualizado correctamente.");
                 LimpiarSeleccion();
                 btnMostrar_Click(sender, e);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -226,6 +266,14 @@ namespace Proyecto_4_parcial.Presentacion
 
                 lblSaldo.Text = "Total: " + orden.Total.ToString("C2") + " · Pagado: " + pagado.ToString("C2") + " · Saldo: " + saldo.ToString("C2");
             }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
@@ -248,6 +296,14 @@ namespace Proyecto_4_parcial.Presentacion
                 dgvDetalle.Columns[0].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                 foreach (HistorialEstadoOrden cambio in historial)
                     dgvDetalle.Rows.Add(cambio.FechaCambio, cambio.EstadoAnterior, cambio.EstadoNuevo, cambio.UsuarioCambio, cambio.Observaciones);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
@@ -272,6 +328,14 @@ namespace Proyecto_4_parcial.Presentacion
                 MessageBox.Show("Pago registrado.");
                 txtPago.Clear();
                 btnDetalle_Click(sender, e);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
             }
             catch (Exception ex)
             {
