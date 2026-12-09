@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("OrdenRefacciones")]
+    //Representa una refacción consumida por una orden y conserva la cantidad y el precio de esa operación.
     public class OrdenRefaccion
     {
         [System.ComponentModel.DataAnnotations.Schema.NotMapped]

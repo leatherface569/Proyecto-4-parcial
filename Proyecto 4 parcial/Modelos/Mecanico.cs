@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("Mecanicos")]
+    //Representa los datos de contacto, especialidad y estado de un mecánico.
     public class Mecanico
     {
         [Key]
@@ -18,11 +19,15 @@ namespace Proyecto_4_parcial.Modelos
         public DateTime FechaContratacion { get; set; } = DateTime.Today;
 
         //Constructor de la clase Mecanico.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public Mecanico()
         {
         }
 
         //Constructor de la clase Mecanico.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public Mecanico(int id, string nombre, string telefono, string especialidad)
         {
             Id = id;

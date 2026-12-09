@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("Pagos")]
+    //Representa un abono de una orden con su fecha e importe.
     public class Pago
     {
         [Key]

@@ -6,6 +6,8 @@ namespace Proyecto_4_parcial.Presentacion
     public partial class FrmAcceso : Form
     {
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public FrmAcceso()
         {
             InitializeComponent();
@@ -21,6 +23,8 @@ namespace Proyecto_4_parcial.Presentacion
 
         public UsuarioAplicacion Usuario;
         //Boton para validar los datos de acceso e iniciar la sesión.
+        //Valida la captura y solicita la autenticación; solamente devuelve OK cuando el usuario y la
+        //contraseña son correctos.
         private void btnIngresar_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
@@ -53,6 +57,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cancelar el acceso y cerrar el formulario.
+        //Devuelve Cancel y cierra el acceso para que el programa no abra la ventana principal.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;

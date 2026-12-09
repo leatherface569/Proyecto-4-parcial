@@ -7,6 +7,8 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public FrmHistorialCliente()
         {
             InitializeComponent();
@@ -25,6 +27,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Constructor del formulario que recibe el servicio de negocio.
+        //Recibe la misma instancia de negocio para conservar el usuario y sus permisos al trabajar en este
+        //formulario.
         public FrmHistorialCliente(TallerServicio servicio, int clienteId) : this()
         {
             negocio = servicio;
@@ -65,6 +69,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
+        //Cierra esta ventana y permite continuar utilizando el formulario principal.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();

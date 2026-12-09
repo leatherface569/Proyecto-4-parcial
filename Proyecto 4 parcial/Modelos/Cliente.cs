@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("Clientes")]
+    //Representa los datos del propietario y su estado activo dentro del taller.
     public class Cliente
     {
         [Key]
@@ -18,11 +19,15 @@ namespace Proyecto_4_parcial.Modelos
         public DateTime FechaRegistro { get; set; } = DateTime.Now;
 
         //Constructor de la clase Cliente.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public Cliente()
         {
         }
 
         //Constructor de la clase Cliente.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public Cliente(int id, string nombre, string telefono, string correo)
         {
             Id = id;

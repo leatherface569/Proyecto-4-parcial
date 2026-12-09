@@ -10,6 +10,8 @@ namespace Proyecto_4_parcial.Presentacion
         private decimal totalRefacciones = 0;
         private List<DetalleOrdenServicio> detalles = new List<DetalleOrdenServicio>();
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public FrmOrdenes()
         {
             InitializeComponent();
@@ -25,6 +27,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Constructor del formulario que recibe el servicio de negocio.
+        //Recibe la misma instancia de negocio para conservar el usuario y sus permisos al trabajar en este
+        //formulario.
         public FrmOrdenes(TallerServicio servicio) : this()
         {
             negocio = servicio;
@@ -41,6 +45,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para agregar el servicio seleccionado al detalle de la orden.
+        //Agrega el servicio a la lista de captura de la orden; todavía debe guardarse la orden para
+        //conservarlo en la base.
         private void btnAgregarServicio_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
@@ -82,6 +88,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para quitar el servicio seleccionado de la captura.
+        //Retira el servicio seleccionado de la captura y vuelve a calcular el detalle mostrado.
         private void btnQuitarServicio_Click(object sender, EventArgs e)
         {
             try
@@ -130,9 +137,11 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para validar y guardar los datos capturados.
+        //Obtiene los valores capturados y llama a la capa de negocio; los catch muestran el problema si no
+        //se completa la operación.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos())
+            if (ValidarCampos() == false)
                 return;
             try
             {
@@ -194,7 +203,7 @@ namespace Proyecto_4_parcial.Presentacion
             }
 
             MostrarDetalle();
-            bool editable = !negocio.OrdenCerrada(orden.Estado);
+            bool editable = negocio.OrdenCerrada(orden.Estado) == false;
             HabilitarCampos(editable);
             btnGuardar.Enabled = editable;
         }
@@ -218,6 +227,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para limpiar la captura y quitar la selección actual.
+        //Restablece la captura para comenzar otro registro; este botón no elimina filas de la base de
+        //datos.
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             try
@@ -240,6 +251,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
+        //Cierra esta ventana y permite continuar utilizando el formulario principal.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();

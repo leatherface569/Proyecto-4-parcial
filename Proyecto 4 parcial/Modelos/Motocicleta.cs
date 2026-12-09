@@ -2,11 +2,14 @@
 
 namespace Proyecto_4_parcial.Modelos
 {
+    //Representa una motocicleta y conserva su cilindrada como característica propia.
     public class Motocicleta : Vehiculo
     {
         public int? Cilindrada { get; private set; }
 
         //Constructor de la clase Motocicleta.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public Motocicleta()
         {
             Tipo = "Motocicleta";
@@ -21,7 +24,9 @@ namespace Proyecto_4_parcial.Modelos
             }
         }
 
-        //Metodo para validar y cambia el dato propio del tipo de vehículo.
+        //Metodo para validar y cambiar el dato propio del tipo de vehículo.
+        //Acepta una cilindrada mayor que cero o null si todavía no se captura; después asigna el dato a la
+        //propiedad del modelo.
         public override void CambiarCaracteristica(int? valor)
         {
             if (valor != null && valor <= 0)
@@ -30,6 +35,8 @@ namespace Proyecto_4_parcial.Modelos
         }
 
         //Metodo para describir la revisión que corresponde al tipo de vehículo.
+        //El override permite que cada tipo responda con su propia revisión al llamarlo mediante Vehiculo;
+        //solamente devuelve texto y no modifica la base.
         public override string DescribirRevision()
         {
             string dato = "";

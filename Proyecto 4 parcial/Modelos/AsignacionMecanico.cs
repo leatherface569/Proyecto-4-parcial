@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("AsignacionesMecanicos")]
+    //Relaciona un mecánico con una orden y conserva su actividad y las horas trabajadas.
     public class AsignacionMecanico
     {
         [System.ComponentModel.DataAnnotations.Schema.NotMapped]

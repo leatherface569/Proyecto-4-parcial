@@ -10,6 +10,8 @@ namespace Proyecto_4_parcial.Presentacion
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public FrmVehiculos()
         {
             InitializeComponent();
@@ -41,6 +43,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Constructor del formulario que recibe el servicio de negocio.
+        //Recibe la misma instancia de negocio para conservar el usuario y sus permisos al trabajar en este
+        //formulario.
         public FrmVehiculos(TallerServicio servicio) : this()
         {
             negocio = servicio;
@@ -48,16 +52,18 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para validar y guardar los datos capturados.
+        //Obtiene los valores capturados y llama a la capa de negocio; los catch muestran el problema si no
+        //se completa la operación.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos())
+            if (ValidarCampos() == false)
                 return;
             try
             {
-                if (!ValidarDuplicados(negocio.ObtenerVehiculos(), idSeleccionado))
+                if (ValidarDuplicados(negocio.ObtenerVehiculos(), idSeleccionado) == false)
                     return;
                 int? caracteristica = null;
-                if (!string.IsNullOrWhiteSpace(txtCaracteristica.Text))
+                if (string.IsNullOrWhiteSpace(txtCaracteristica.Text) == false)
                 {
                     caracteristica = Convert.ToInt32(txtCaracteristica.Text);
                 }
@@ -84,6 +90,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para consultar los registros y mostrarlos en la tabla.
+        //Limpia los resultados anteriores y agrega a la tabla los registros que devuelve la capa de
+        //negocio.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
             try
@@ -109,6 +117,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para buscar el registro y mostrar el resultado en la tabla.
+        //Lee el criterio de búsqueda y muestra el resultado; los catch explican los errores para que se
+        //pueda corregir la captura.
         private void btnBuscar_Click(object sender, EventArgs e)
         {
             dgvDatos.Rows.Clear();
@@ -133,6 +143,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
+        //Lee el Id de la fila seleccionada y carga sus datos para consultarlos o modificarlos sin crear
+        //otro registro.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -196,6 +208,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para limpiar la captura y quitar la selección actual.
+        //Restablece la captura para comenzar otro registro; este botón no elimina filas de la base de
+        //datos.
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             idSeleccionado = 0;
@@ -246,6 +260,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
+        //Cierra esta ventana y permite continuar utilizando el formulario principal.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();
@@ -414,7 +429,7 @@ namespace Proyecto_4_parcial.Presentacion
                 string permitidos = "abcdefghijklmnopqrstuvwxyz0123456789-";
                 foreach (char caracter in txtPlaca.Text.Trim().ToLower())
                 {
-                    if (!permitidos.Contains(caracter.ToString()))
+                    if (permitidos.Contains(caracter.ToString()) == false)
                     {
                         errorProvider1.SetError(txtPlaca, "La placa solo admite letras, números o guiones.");
                         correcto = false;
@@ -436,7 +451,7 @@ namespace Proyecto_4_parcial.Presentacion
             }
 
             int anio;
-            if (txtAnio.Text.Length != 4 || !int.TryParse(txtAnio.Text, out anio))
+            if (txtAnio.Text.Length != 4 || int.TryParse(txtAnio.Text, out anio) == false)
             {
                 errorProvider1.SetError(txtAnio, "El año debe tener 4 dígitos.");
                 correcto = false;
@@ -448,7 +463,7 @@ namespace Proyecto_4_parcial.Presentacion
             }
 
             int kilometraje;
-            if (!int.TryParse(txtKilometraje.Text, out kilometraje))
+            if (int.TryParse(txtKilometraje.Text, out kilometraje) == false)
             {
                 errorProvider1.SetError(txtKilometraje, "El kilometraje debe ser un número entero.");
                 correcto = false;
@@ -460,9 +475,9 @@ namespace Proyecto_4_parcial.Presentacion
             }
 
             int caracteristica;
-            if (!string.IsNullOrWhiteSpace(txtCaracteristica.Text))
+            if (string.IsNullOrWhiteSpace(txtCaracteristica.Text) == false)
             {
-                if (!int.TryParse(txtCaracteristica.Text, out caracteristica) || caracteristica <= 0)
+                if (int.TryParse(txtCaracteristica.Text, out caracteristica) == false || caracteristica <= 0)
                 {
                     errorProvider1.SetError(txtCaracteristica, "Escribe un número entero mayor que cero.");
                     correcto = false;

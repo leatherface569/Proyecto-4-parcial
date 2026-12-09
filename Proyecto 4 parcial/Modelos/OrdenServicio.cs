@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("OrdenesServicio")]
+    //Relaciona el vehículo, su responsable, fechas y estado; también mantiene los servicios de la captura.
     public class OrdenServicio
     {
         [Key]
@@ -49,6 +50,8 @@ namespace Proyecto_4_parcial.Modelos
         }
 
         //Metodo para agregar un servicio válido a la orden y evita que se repita.
+        //Valida cantidad, precio y descuento antes de agregar el detalle; rechaza el servicio si ya está en
+        //la lista.
         public void AgregarServicio(DetalleOrdenServicio detalle)
         {
             if (detalle == null || detalle.Cantidad <= 0 || detalle.Precio <= 0 || detalle.Descuento < 0 || detalle.Descuento > detalle.Cantidad * detalle.Precio)
@@ -60,6 +63,7 @@ namespace Proyecto_4_parcial.Modelos
         }
 
         //Metodo para limpiar la lista interna antes de volver a cargar los servicios de la orden.
+        //Vacía los detalles en memoria; por sí solo este método no elimina registros de SQL Server.
         public void LimpiarServicios()
         {
             servicios.Clear();
@@ -92,11 +96,15 @@ namespace Proyecto_4_parcial.Modelos
         public decimal TotalRefacciones { get; set; }
 
         //Constructor de la clase OrdenServicio.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public OrdenServicio()
         {
         }
 
         //Constructor de la clase OrdenServicio.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         public OrdenServicio(int id, int clienteId, int vehiculoId, int mecanicoId, DateTime fecha, string descripcion, List<DetalleOrdenServicio> servicios)
         {
             Id = id;

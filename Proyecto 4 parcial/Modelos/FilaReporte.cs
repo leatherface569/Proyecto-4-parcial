@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Proyecto_4_parcial.Modelos
 {
+    //Recibe las columnas de las consultas de reportes para poder mostrarlas en el formulario.
     public class FilaReporte
     {
         public int Id { get; set; }

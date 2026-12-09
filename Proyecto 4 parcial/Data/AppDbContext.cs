@@ -22,12 +22,16 @@ namespace Proyecto_4_parcial.Data
         public DbSet<FilaReporte> Reportes { get; set; }
 
         //Metodo para configurar la conexión con SQL Server.
+        //UseSqlServer indica la instancia y la base que utiliza el programa; esta conexión usa la cuenta de
+        //Windows.
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(@"Server=ALDOOO\SQLEXPRESS03;Database=BD_TallerMecanico;Trusted_Connection=true;TrustServerCertificate=true;");
         }
 
         //Metodo para configurar las relaciones, llaves y tipos de datos de las tablas.
+        //Relaciona los modelos con sus columnas, llaves y tipos; también configura la herencia de los
+        //vehículos en una sola tabla.
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             //El tipo guardado en SQL Server indica qué clase de vehículo debe crear Entity Framework.

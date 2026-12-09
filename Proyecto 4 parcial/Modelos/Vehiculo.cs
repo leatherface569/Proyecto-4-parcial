@@ -4,6 +4,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("Vehiculos")]
+    //Reúne los datos comunes de los vehículos; sus clases hijas completan la característica y la revisión
+    //de cada tipo.
     public abstract class Vehiculo
     {
         [Key, Column("IdVehiculo")]
@@ -23,6 +25,8 @@ namespace Proyecto_4_parcial.Modelos
         public bool Activo { get; set; } = true;
 
         //Constructor de la clase Vehiculo.
+        //Prepara una instancia del modelo; la información solo se guarda cuando la capa de datos realiza la
+        //operación correspondiente.
         protected Vehiculo()
         {
         }
@@ -52,7 +56,7 @@ namespace Proyecto_4_parcial.Modelos
         [NotMapped]
         public abstract int? Caracteristica { get; }
 
-        //Metodo para validar y cambia el dato propio del tipo de vehículo.
+        //Metodo para validar y cambiar el dato propio del tipo de vehículo.
         public abstract void CambiarCaracteristica(int? valor);
         //Metodo para describir la revisión que corresponde al tipo de vehículo.
         public abstract string DescribirRevision();

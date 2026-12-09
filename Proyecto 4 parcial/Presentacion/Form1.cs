@@ -7,6 +7,8 @@ namespace Proyecto_4_parcial
     {
         private TallerServicio negocio = new TallerServicio();
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public Form1()
         {
             InitializeComponent();
@@ -224,6 +226,8 @@ namespace Proyecto_4_parcial
 
         public bool CambiarUsuario;
         //Constructor del formulario que recibe el servicio de negocio.
+        //Recibe la misma instancia de negocio para conservar el usuario y sus permisos al trabajar en este
+        //formulario.
         public Form1(TallerServicio servicio) : this()
         {
             negocio = servicio;

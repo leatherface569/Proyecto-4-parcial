@@ -5,7 +5,8 @@ namespace Proyecto_4_parcial
 {
     internal static class Program
     {
-        //Metodo para iniciar el acceso y abre el formulario principal con el usuario autenticado.
+        //Metodo para iniciar el acceso y abrir el formulario principal con el usuario autenticado.
+        //Si se cierra la sesión, repite el acceso; si se cancela o se cierra el programa, termina la ejecución.
         [STAThread]
         static void Main()
         {

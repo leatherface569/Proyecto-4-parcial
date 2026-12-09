@@ -8,6 +8,8 @@ namespace Proyecto_4_parcial.Presentacion
         private TallerServicio negocio = new TallerServicio();
         private string reporteConsultado = "";
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public FrmReportes()
         {
             InitializeComponent();
@@ -27,6 +29,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Constructor del formulario que recibe el servicio de negocio.
+        //Recibe la misma instancia de negocio para conservar el usuario y sus permisos al trabajar en este
+        //formulario.
         public FrmReportes(TallerServicio servicio) : this()
         {
             negocio = servicio;
@@ -47,13 +51,15 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para consultar el reporte seleccionado y mostrar sus resultados.
+        //Solicita el reporte elegido y coloca sus filas en la tabla; ajusta las columnas según el tipo de
+        //resultado.
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
             int vehiculoId;
             if (cmbReporte.SelectedIndex < 0)
                 errorProvider1.SetError(cmbReporte, "Selecciona un reporte.");
-            if (cmbReporte.Text == "Historial por vehículo" && (!int.TryParse(txtId.Text, out vehiculoId) || vehiculoId <= 0))
+            if (cmbReporte.Text == "Historial por vehículo" && (int.TryParse(txtId.Text, out vehiculoId) == false || vehiculoId <= 0))
                 errorProvider1.SetError(txtId, "Escribe el ID del vehículo.");
             if (errorProvider1.HasErrors)
                 return;
@@ -126,6 +132,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
+        //Cierra esta ventana y permite continuar utilizando el formulario principal.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();

@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("Refacciones")]
+    //Representa un repuesto del inventario con categoría, precios, stock y mínimo de existencias.
     public class Refaccion
     {
         [System.ComponentModel.DataAnnotations.Schema.NotMapped]

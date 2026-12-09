@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Proyecto_4_parcial.Modelos
 {
     [Table("HistorialEstadosOrden")]
+    //Representa un cambio de estado e identifica la orden, los estados, la fecha y el usuario del cambio.
     public class HistorialEstadoOrden
     {
         [Key]

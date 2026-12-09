@@ -7,6 +7,8 @@ namespace Proyecto_4_parcial.Datos
     public class TallerDatos : ITallerDatos
     {
         //Metodo para obtener la lista de clientes.
+        //Consulta mediante AppDbContext y devuelve una lista de objetos que la capa de presentación puede
+        //recorrer.
         public List<Cliente> MostrarClientes()
         {
             using (AppDbContext context = new AppDbContext())
@@ -16,6 +18,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para consultar cliente.
+        //Busca el registro solicitado en SQL Server y devuelve el modelo; si no existe o está inactivo,
+        //lanza una excepción.
         public Cliente ObtenerCliente(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -28,6 +32,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar cliente.
+        //Agrega el registro cuando su Id es cero; si ya tiene Id, busca el existente y actualiza sus datos
+        //antes de guardar.
         public void GuardarCliente(Cliente registro)
         {
             using (AppDbContext context = new AppDbContext())
@@ -51,6 +57,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para dar de baja cliente.
+        //Cambia el estado activo del registro para conservarlo en la base y mantener sus relaciones
+        //históricas.
         public void EliminarCliente(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -64,6 +72,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para obtener la lista de vehículos.
+        //Consulta mediante AppDbContext y devuelve una lista de objetos que la capa de presentación puede
+        //recorrer.
         public List<Vehiculo> MostrarVehiculos()
         {
             using (AppDbContext context = new AppDbContext())
@@ -73,6 +83,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para consultar vehículo.
+        //Busca el registro solicitado en SQL Server y devuelve el modelo; si no existe o está inactivo,
+        //lanza una excepción.
         public Vehiculo ObtenerVehiculo(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -85,6 +97,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar vehículo.
+        //Agrega el registro cuando su Id es cero; si ya tiene Id, busca el existente y actualiza sus datos
+        //antes de guardar.
         public void GuardarVehiculo(Vehiculo registro)
         {
             using (AppDbContext context = new AppDbContext())
@@ -99,9 +113,22 @@ namespace Proyecto_4_parcial.Datos
                     //Al cambiar el tipo se conserva el Id del vehículo y sus relaciones con las órdenes.
                     if (guardado.Tipo != registro.Tipo)
                     {
-                        int? puertas = registro is Automovil ? registro.Caracteristica : null;
-                        int? cilindrada = registro is Motocicleta ? registro.Caracteristica : null;
-                        int? carga = registro is Camioneta ? registro.Caracteristica : null;
+                        int? puertas = null;
+                        int? cilindrada = null;
+                        int? carga = null;
+                        if (registro is Automovil)
+                        {
+                            puertas = registro.Caracteristica;
+                        }
+                        else if (registro is Motocicleta)
+                        {
+                            cilindrada = registro.Caracteristica;
+                        }
+                        else if (registro is Camioneta)
+                        {
+                            carga = registro.Caracteristica;
+                        }
+
                         context.Database.ExecuteSqlInterpolated($@"UPDATE dbo.Vehiculos SET
                             IdCliente={registro.ClienteId}, TipoVehiculo={registro.Tipo},
                             NumeroSerie={registro.NumeroSerie}, Placa={registro.Placa}, Marca={registro.Marca},
@@ -120,6 +147,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para dar de baja vehículo.
+        //Cambia el estado activo del registro para conservarlo en la base y mantener sus relaciones
+        //históricas.
         public void EliminarVehiculo(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -133,6 +162,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para obtener la lista de servicios.
+        //Consulta mediante AppDbContext y devuelve una lista de objetos que la capa de presentación puede
+        //recorrer.
         public List<Servicio> MostrarServicios()
         {
             using (AppDbContext context = new AppDbContext())
@@ -142,6 +173,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para consultar servicio.
+        //Busca el registro solicitado en SQL Server y devuelve el modelo; si no existe o está inactivo,
+        //lanza una excepción.
         public Servicio ObtenerServicio(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -154,6 +187,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar servicio.
+        //Agrega el registro cuando su Id es cero; si ya tiene Id, busca el existente y actualiza sus datos
+        //antes de guardar.
         public void GuardarServicio(Servicio registro)
         {
             using (AppDbContext context = new AppDbContext())
@@ -176,6 +211,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para dar de baja servicio.
+        //Cambia el estado activo del registro para conservarlo en la base y mantener sus relaciones
+        //históricas.
         public void EliminarServicio(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -189,6 +226,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para obtener la lista de mecánicos.
+        //Consulta mediante AppDbContext y devuelve una lista de objetos que la capa de presentación puede
+        //recorrer.
         public List<Mecanico> MostrarMecanicos()
         {
             using (AppDbContext context = new AppDbContext())
@@ -198,6 +237,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para consultar mecánico.
+        //Busca el registro solicitado en SQL Server y devuelve el modelo; si no existe o está inactivo,
+        //lanza una excepción.
         public Mecanico ObtenerMecanico(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -210,6 +251,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar mecánico.
+        //Agrega el registro cuando su Id es cero; si ya tiene Id, busca el existente y actualiza sus datos
+        //antes de guardar.
         public void GuardarMecanico(Mecanico registro)
         {
             using (AppDbContext context = new AppDbContext())
@@ -232,6 +275,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para dar de baja mecánico.
+        //Cambia el estado activo del registro para conservarlo en la base y mantener sus relaciones
+        //históricas.
         public void EliminarMecanico(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -252,6 +297,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para obtener la lista de órdenes.
+        //Consulta mediante AppDbContext y devuelve una lista de objetos que la capa de presentación puede
+        //recorrer.
         public List<OrdenServicio> MostrarOrdenes()
         {
             using (AppDbContext context = new AppDbContext())
@@ -263,6 +310,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para consultar orden.
+        //Busca el registro solicitado en SQL Server y devuelve el modelo; si no existe, lanza una
+        //excepción.
         public OrdenServicio ObtenerOrden(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -278,6 +327,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para cargar los servicios, los nombres y el total de refacciones de las órdenes.
+        //Completa los datos de las órdenes con nombres, servicios y totales para que el formulario pueda
+        //mostrarlos.
         private void CargarDetalles(AppDbContext context, List<OrdenServicio> ordenes)
         {
             List<int> ids = new List<int>();
@@ -336,6 +387,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar orden.
+        //Guarda cabecera, servicios y asignación del responsable dentro de una transacción para evitar
+        //cambios parciales.
         public void GuardarOrden(OrdenServicio orden, string usuario)
         {
             using (AppDbContext context = new AppDbContext())
@@ -345,7 +398,15 @@ namespace Proyecto_4_parcial.Datos
                 bool nueva = orden.Id == 0;
                 if (nueva)
                 {
-                    orden.FechaAutorizacion = orden.Autorizada ? DateTime.Now : null;
+                    if (orden.Autorizada)
+                    {
+                        orden.FechaAutorizacion = DateTime.Now;
+                    }
+                    else
+                    {
+                        orden.FechaAutorizacion = null;
+                    }
+
                     context.Ordenes.Add(orden);
                 }
                 else
@@ -365,7 +426,7 @@ namespace Proyecto_4_parcial.Datos
                     guardada.Autorizada = orden.Autorizada;
                     if (orden.Autorizada && guardada.FechaAutorizacion == null)
                         guardada.FechaAutorizacion = DateTime.Now;
-                    if (!orden.Autorizada)
+                    if (orden.Autorizada == false)
                         guardada.FechaAutorizacion = null;
                     List<DetalleOrdenServicio> anteriores = context.OrdenServicios.Where(detalle => detalle.OrdenId == orden.Id).ToList();
                     context.OrdenServicios.RemoveRange(anteriores);
@@ -387,7 +448,7 @@ namespace Proyecto_4_parcial.Datos
                     context.HistorialEstados.Add(historial);
                 }
 
-                if (!context.Asignaciones.Any(a => a.OrdenId == orden.Id && a.MecanicoId == orden.MecanicoId))
+                if (context.Asignaciones.Any(a => a.OrdenId == orden.Id && a.MecanicoId == orden.MecanicoId) == false)
                 {
                     AsignacionMecanico asignacion = new AsignacionMecanico();
                     asignacion.OrdenId = orden.Id;
@@ -402,6 +463,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para cambiar el estado de la orden respetando las transiciones permitidas.
+        //Comprueba el estado anterior y aplica el cambio con una transacción para conservar la consistencia
+        //del historial.
         public void CambiarEstadoOrden(int id, string estadoAnterior, string estadoNuevo, string usuario)
         {
             using (AppDbContext context = new AppDbContext())
@@ -453,6 +516,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para consultar las órdenes abiertas en las que participa el mecánico.
+        //Incluye las órdenes del responsable o de sus asignaciones y excluye las terminadas, entregadas y
+        //canceladas.
         public List<OrdenServicio> CargaMecanico(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -465,6 +530,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para asignar el mecánico a una orden abierta o actualiza su actividad.
+        //Exige una orden abierta; crea la asignación si no existe o actualiza la actividad si ya estaba
+        //registrada.
         public void AsignarMecanico(int ordenId, int mecanicoId, string actividad)
         {
             using (AppDbContext context = new AppDbContext())
@@ -529,6 +596,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar categoría.
+        //Agrega el registro cuando su Id es cero; si ya tiene Id, busca el existente y actualiza sus datos
+        //antes de guardar.
         public void GuardarCategoria(CategoriaRefaccion categoria)
         {
             using (AppDbContext context = new AppDbContext())
@@ -551,11 +620,13 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para guardar refacción.
+        //Agrega el registro cuando su Id es cero; si ya tiene Id, busca el existente y actualiza sus datos
+        //antes de guardar.
         public void GuardarRefaccion(Refaccion refaccion)
         {
             using (AppDbContext context = new AppDbContext())
             {
-                if (!context.Categorias.Any(c => c.Id == refaccion.CategoriaId))
+                if (context.Categorias.Any(c => c.Id == refaccion.CategoriaId) == false)
                     throw new ArgumentException("Selecciona una categoría registrada.");
                 if (refaccion.Id == 0)
                 {
@@ -580,6 +651,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para dar de baja refacción.
+        //Cambia el estado activo del registro para conservarlo en la base y mantener sus relaciones
+        //históricas.
         public void EliminarRefaccion(int id)
         {
             using (AppDbContext context = new AppDbContext())
@@ -595,6 +668,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para registrar una entrada o salida de inventario mediante el procedimiento de SQL Server.
+        //Ejecuta el procedimiento con una cantidad positiva para entrada o negativa para salida y conserva
+        //el motivo.
         public void RegistrarMovimiento(int id, int cantidad, string motivo)
         {
             using (AppDbContext context = new AppDbContext())
@@ -609,6 +684,8 @@ namespace Proyecto_4_parcial.Datos
         }
 
         //Metodo para registrar el pago mediante SQL Server, que valida el saldo pendiente.
+        //Ejecuta sp_RegistrarPago con el Id de la orden y el importe para que SQL Server valide y guarde el
+        //abono.
         public void RegistrarPago(int ordenId, decimal importe)
         {
             using (AppDbContext context = new AppDbContext())

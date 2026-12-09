@@ -5,9 +5,11 @@ namespace Proyecto_4_parcial.Negocio
 {
     public class TallerServicio
     {
-        //La interfaz permite usar los métodos de datos desde la capa de negocio.
-        private ITallerDatos datos = new TallerDatos();
+        //La clase de datos permite consultar y guardar la información del taller.
+        private TallerDatos datos = new TallerDatos();
         //Metodo para consultar clientes.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<Cliente> ObtenerClientes()
         {
             ValidarPermiso("Recepcion");
@@ -15,13 +17,17 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar vehículos.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<Vehiculo> ObtenerVehiculos()
         {
             ValidarPermiso("Recepcion");
             return datos.MostrarVehiculos();
         }
 
-        // Cada validación lanza una excepción si la información es incorrecta.
+        //Cada validación lanza una excepción si la información es incorrecta.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarCliente(Cliente cliente)
         {
             ValidarPermiso("Recepcion");
@@ -41,6 +47,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar y guardar los datos del registro de vehículo.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarVehiculo(Vehiculo vehiculo)
         {
             ValidarPermiso("Recepcion");
@@ -63,6 +71,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar un texto obligatorio y su longitud máxima.
+        //Cuando está vacío o supera el límite, lanza una excepción para detener el guardado y explicar qué
+        //campo revisar.
         private void ValidarTexto(string texto, string campo, int maximo)
         {
             if (string.IsNullOrWhiteSpace(texto))
@@ -71,6 +81,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para revisar la longitud de un texto que puede ser opcional.
+        //Permite que el texto sea null, pero impide superar el tamaño indicado para el campo.
         private void ValidarLongitud(string texto, string campo, int maximo)
         {
             if (texto != null && texto.Length > maximo)
@@ -78,6 +89,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que una cantidad o importe sea mayor que cero.
+        //Se reutiliza para cantidades, precios e importes; cero y los números negativos se rechazan.
         private void ValidarPositivo(decimal numero, string campo)
         {
             if (numero <= 0)
@@ -85,12 +97,14 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que se capture el nombre del cliente.
+        //Reutiliza la validación de texto para exigir el nombre del cliente y limitarlo a 50 caracteres.
         private void ValidarNombre(string nombre)
         {
             ValidarTexto(nombre, "el nombre del cliente", 50);
         }
 
         //Metodo para comprobar que el teléfono tenga diez dígitos.
+        //Primero exige diez caracteres y después revisa que cada uno sea un dígito.
         private void ValidarTelefono(string telefono)
         {
             if (string.IsNullOrWhiteSpace(telefono) || telefono.Length != 10)
@@ -100,7 +114,7 @@ namespace Proyecto_4_parcial.Negocio
 
             foreach (char numero in telefono)
             {
-                if (!char.IsDigit(numero))
+                if (char.IsDigit(numero) == false)
                 {
                     throw new ArgumentException("El teléfono solo puede contener números.");
                 }
@@ -108,6 +122,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que se capture un correo y que tenga el formato esperado.
+        //Exige una dirección no vacía y comprueba que contenga @ y punto; no verifica si la cuenta existe.
         private void ValidarCorreo(string correo)
         {
             if (string.IsNullOrWhiteSpace(correo))
@@ -115,13 +130,14 @@ namespace Proyecto_4_parcial.Negocio
                 throw new ArgumentException("El correo es obligatorio.");
             }
 
-            if (!correo.Contains("@") || !correo.Contains("."))
+            if (correo.Contains("@") == false || correo.Contains(".") == false)
             {
                 throw new ArgumentException("El correo no es válido.");
             }
         }
 
         //Metodo para revisar que el teléfono no esté registrado en otro cliente activo.
+        //Compara con los clientes activos y excluye el mismo Id para permitir modificar su registro.
         private void ValidarTelefonoDuplicado(Cliente cliente)
         {
             foreach (Cliente registrado in datos.MostrarClientes())
@@ -134,6 +150,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que el propietario sea un cliente activo registrado.
+        //Busca el Id entre los clientes activos para evitar asociar un vehículo con un propietario
+        //inexistente.
         private void ValidarPropietario(int clienteId)
         {
             foreach (Cliente cliente in datos.MostrarClientes())
@@ -148,6 +166,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que se haya seleccionado un tipo de vehículo permitido.
+        //El switch acepta automóvil, motocicleta o camioneta; cualquier otro texto produce una excepción.
         private void ValidarTipo(string tipo)
         {
             switch (tipo)
@@ -162,6 +181,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que el número de serie tenga 17 caracteres.
+        //Revisa que la serie no esté vacía y tenga exactamente 17 caracteres antes de guardarla.
         private void ValidarNumeroSerie(string serie)
         {
             if (string.IsNullOrWhiteSpace(serie) || serie.Length != 17)
@@ -171,6 +191,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar la longitud de la placa y los caracteres permitidos.
+        //Comprueba su longitud y recorre los caracteres para aceptar únicamente letras, números o guiones.
         private void ValidarPlaca(string placa)
         {
             if (string.IsNullOrWhiteSpace(placa) || placa.Length < 5 || placa.Length > 10)
@@ -181,7 +202,7 @@ namespace Proyecto_4_parcial.Negocio
             string permitidos = "abcdefghijklmnopqrstuvwxyz0123456789-";
             foreach (char caracter in placa.ToLower())
             {
-                if (!permitidos.Contains(caracter.ToString()))
+                if (permitidos.Contains(caracter.ToString()) == false)
                 {
                     throw new ArgumentException("La placa solo admite letras, números o guiones.");
                 }
@@ -201,6 +222,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que el año esté dentro del rango permitido.
+        //Acepta años desde 1900 hasta el año siguiente al actual; fuera de ese intervalo rechaza el dato.
         private void ValidarAnio(int anio)
         {
             if (anio < 1900 || anio > DateTime.Today.Year + 1)
@@ -210,6 +232,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para impedir registrar un kilometraje negativo.
+        //Permite cero o una cantidad positiva, porque un vehículo no puede tener un kilometraje negativo.
         private void ValidarKilometraje(int kilometraje)
         {
             if (kilometraje < 0)
@@ -219,6 +242,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para revisar que la placa no esté registrada en otro vehículo activo.
+        //Excluye el vehículo que se está editando y compara las placas sin distinguir mayúsculas de
+        //minúsculas.
         private void ValidarPlacaDuplicada(Vehiculo vehiculo)
         {
             foreach (Vehiculo registrado in datos.MostrarVehiculos())
@@ -231,6 +256,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para revisar que la serie no esté registrada en otro vehículo activo.
+        //Excluye el mismo vehículo y rechaza una serie que ya utiliza otro registro activo.
         private void ValidarSerieDuplicada(Vehiculo vehiculo)
         {
             foreach (Vehiculo registrado in datos.MostrarVehiculos())
@@ -252,6 +278,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que el cliente no tenga vehículos activos antes de darlo de baja.
+        //Se consulta antes de la baja del cliente para conservar la relación con sus vehículos activos.
         private void ValidarClienteSinVehiculos(int clienteId)
         {
             foreach (Vehiculo vehiculo in datos.MostrarVehiculos())
@@ -270,7 +297,7 @@ namespace Proyecto_4_parcial.Negocio
             ValidarSeleccion(id, "vehículo");
             foreach (OrdenServicio orden in datos.MostrarOrdenes())
             {
-                if (orden.VehiculoId == id && !OrdenCerrada(orden.Estado))
+                if (orden.VehiculoId == id && OrdenCerrada(orden.Estado) == false)
                     throw new ArgumentException("El vehículo tiene órdenes sin terminar.");
             }
 
@@ -278,6 +305,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que se haya seleccionado un registro de la tabla.
+        //Rechaza un Id igual o menor que cero para pedir que se seleccione un registro de la tabla.
         private void ValidarSeleccion(int id, string registro)
         {
             if (id <= 0)
@@ -287,6 +315,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar cliente.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public Cliente ObtenerCliente(int id)
         {
             ValidarPermiso("Recepcion");
@@ -295,6 +325,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar vehículo.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public Vehiculo ObtenerVehiculo(int id)
         {
             ValidarPermiso("Recepcion");
@@ -303,6 +335,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar servicios.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<Servicio> ObtenerServicios()
         {
             ValidarPermiso("Recepcion,Mecanico");
@@ -310,6 +344,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar mecánicos.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<Mecanico> ObtenerMecanicos()
         {
             ValidarPermiso("Recepcion");
@@ -317,6 +353,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar órdenes.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<OrdenServicio> ObtenerOrdenes()
         {
             ValidarPermiso("Recepcion");
@@ -324,6 +362,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar servicio.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public Servicio ObtenerServicio(int id)
         {
             ValidarPermiso("Recepcion,Mecanico");
@@ -332,6 +372,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar mecánico.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public Mecanico ObtenerMecanico(int id)
         {
             ValidarPermiso("Recepcion");
@@ -340,6 +382,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar orden.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public OrdenServicio ObtenerOrden(int id)
         {
             ValidarPermiso("Recepcion");
@@ -348,6 +392,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar y guardar los datos del registro de servicio.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarServicio(Servicio servicio)
         {
             ValidarPermiso("");
@@ -362,6 +408,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que no se repita el nombre de un servicio activo.
+        //Permite editar el mismo servicio, pero impide usar el nombre de otro servicio activo.
         private void ValidarServicioDuplicado(Servicio servicio)
         {
             foreach (Servicio registrado in datos.MostrarServicios())
@@ -372,6 +419,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar y guardar los datos del registro de mecánico.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarMecanico(Mecanico mecanico)
         {
             ValidarPermiso("");
@@ -387,6 +436,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar que el teléfono no pertenezca a otro mecánico activo.
+        //Compara los teléfonos de los mecánicos activos y omite el registro que se está modificando.
         private void ValidarTelefonoMecanico(Mecanico mecanico)
         {
             foreach (Mecanico registrado in datos.MostrarMecanicos())
@@ -403,7 +453,7 @@ namespace Proyecto_4_parcial.Negocio
             ValidarSeleccion(id, "servicio");
             foreach (OrdenServicio orden in datos.MostrarOrdenes())
             {
-                if (!OrdenCerrada(orden.Estado))
+                if (OrdenCerrada(orden.Estado) == false)
                 {
                     foreach (DetalleOrdenServicio detalle in orden.Servicios)
                     {
@@ -423,7 +473,7 @@ namespace Proyecto_4_parcial.Negocio
             ValidarSeleccion(id, "mecánico");
             foreach (OrdenServicio orden in datos.MostrarOrdenes())
             {
-                if (orden.MecanicoId == id && !OrdenCerrada(orden.Estado))
+                if (orden.MecanicoId == id && OrdenCerrada(orden.Estado) == false)
                     throw new ArgumentException("El mecánico tiene órdenes sin terminar.");
             }
 
@@ -431,6 +481,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar y guardar los datos del registro de orden.
+        //Valida los datos, el estado y los servicios antes de guardar la orden.
         public void GuardarOrden(OrdenServicio orden)
         {
             ValidarPermiso("Recepcion");
@@ -443,6 +494,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para conservar el estado y las condiciones de una orden existente.
+        //Las órdenes nuevas comienzan en Recibida; las existentes conservan su estado y se rechazan si ya
+        //están cerradas.
         private void PrepararEstadoOrden(OrdenServicio orden)
         {
             if (orden.Id == 0)
@@ -454,12 +507,14 @@ namespace Proyecto_4_parcial.Negocio
             OrdenServicio registrada = ObtenerOrden(orden.Id);
             if (OrdenCerrada(registrada.Estado))
                 throw new EstadoOrdenException("Una orden terminada no se puede modificar.");
-            if (registrada.Estado == "En reparacion" && (!orden.Autorizada || string.IsNullOrWhiteSpace(orden.Diagnostico)))
+            if (registrada.Estado == "En reparacion" && (orden.Autorizada == false || string.IsNullOrWhiteSpace(orden.Diagnostico)))
                 throw new EstadoOrdenException("Una orden en reparación debe conservar su diagnóstico y autorización.");
             orden.Estado = registrada.Estado;
         }
 
         //Metodo para revisar propietario, vehículo, fechas y textos de la orden.
+        //Comprueba que el vehículo pertenezca al cliente y después revisa al responsable, el kilometraje,
+        //las fechas y los textos.
         private void ValidarDatosOrden(OrdenServicio orden)
         {
             ObtenerCliente(orden.ClienteId);
@@ -474,6 +529,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para impedir fechas incompatibles en la orden.
+        //Impide que el ingreso sea futuro o que la entrega estimada quede antes del ingreso.
         private void ValidarFechasOrden(OrdenServicio orden)
         {
             if (orden.FechaEstimadaEntrega < orden.Fecha)
@@ -483,6 +539,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para revisar los servicios de la orden y evitar que se repitan.
+        //Exige por lo menos un servicio y reúne sus identificadores para detectar servicios repetidos.
         private void ValidarServiciosOrden(OrdenServicio orden)
         {
             if (orden.Servicios.Count == 0)
@@ -498,6 +555,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para comprobar cantidad, precio y descuento de cada servicio.
+        //Comprueba que el servicio exista y que su cantidad, precio y descuento tengan valores válidos.
         private void ValidarDetalleOrden(DetalleOrdenServicio detalle)
         {
             if (detalle == null)
@@ -518,6 +576,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para indicar si la orden está terminada, entregada o cancelada.
+        //Devuelve true para Terminada, Entregada y Cancelada; ese resultado se utiliza para impedir
+        //modificaciones normales.
         public bool OrdenCerrada(string estado)
         {
             switch (estado)
@@ -532,6 +592,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para cambiar el estado de la orden respetando las transiciones permitidas.
+        //El switch comprueba el siguiente estado y exige diagnóstico y autorización para iniciar la
+        //reparación.
         public void CambiarEstadoOrden(int id, string estado)
         {
             ValidarPermiso("Recepcion");
@@ -556,9 +618,9 @@ namespace Proyecto_4_parcial.Negocio
                     break;
             }
 
-            if (estado == "En reparacion" && (!orden.Autorizada || string.IsNullOrWhiteSpace(orden.Diagnostico)))
+            if (estado == "En reparacion" && (orden.Autorizada == false || string.IsNullOrWhiteSpace(orden.Diagnostico)))
                 throw new EstadoOrdenException("Registra el diagnóstico y la autorización del cliente antes de iniciar la reparación.");
-            if (!permitido)
+            if (permitido == false)
                 throw new EstadoOrdenException("Selecciona el siguiente estado de la orden o cancela una orden abierta.");
             datos.CambiarEstadoOrden(id, orden.Estado, estado, usuario.NombreUsuario);
         }
@@ -586,6 +648,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para revisar la sesión y comprueba si el perfil tiene permiso para la operación.
+        //Consulta de nuevo la sesión; el administrador tiene acceso y los demás perfiles se comparan con
+        //los permitidos.
         public void ValidarPermiso(string perfiles)
         {
             usuario = new SeguridadServicio().RevisarSesion(usuario);
@@ -632,6 +696,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar las órdenes abiertas en las que participa el mecánico.
+        //Permite consultar el trabajo según el perfil; un mecánico solo puede consultar sus propias
+        //asignaciones.
         public List<OrdenServicio> CargaMecanico(int id)
         {
             ValidarPermiso("Recepcion,Mecanico");
@@ -641,6 +707,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar la actividad y las horas del mecánico en una orden.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public AsignacionMecanico ObtenerAsignacion(int ordenId, int mecanicoId)
         {
             ValidarPermiso("Recepcion,Mecanico");
@@ -650,6 +718,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para asignar el mecánico a una orden abierta o actualiza su actividad.
+        //Comprueba el permiso, el mecánico y la actividad antes de solicitar su asignación.
         public void AsignarMecanico(int ordenId, int mecanicoId, string actividad)
         {
             ValidarPermiso("Recepcion");
@@ -659,6 +728,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para guardar el diagnóstico, las horas y la actividad del mecánico asignado.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarTrabajo(int ordenId, int mecanicoId, string diagnostico, decimal horas, string actividad)
         {
             ValidarPermiso("Mecanico");
@@ -672,6 +743,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar categorías.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<CategoriaRefaccion> ObtenerCategorias()
         {
             ValidarPermiso("Almacen,Recepcion");
@@ -679,6 +752,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para consultar refacciones.
+        //Comprueba el permiso del usuario y solicita la información a TallerDatos para devolverla al
+        //formulario.
         public List<Refaccion> ObtenerRefacciones()
         {
             ValidarPermiso("Almacen,Recepcion");
@@ -686,6 +761,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar y guardar los datos del registro de categoría.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarCategoria(CategoriaRefaccion categoria)
         {
             ValidarPermiso("Almacen");
@@ -697,6 +774,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para validar y guardar los datos del registro de refacción.
+        //Revisa los permisos y los datos antes de enviarlos a TallerDatos; una excepción detiene la
+        //operación cuando encuentra un problema.
         public void GuardarRefaccion(Refaccion refaccion)
         {
             ValidarPermiso("Almacen");
@@ -717,6 +796,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para registrar una entrada o salida de inventario mediante el procedimiento de SQL Server.
+        //Revisa la cantidad y el motivo antes de solicitar el movimiento de inventario.
         public void RegistrarMovimiento(int id, int cantidad, string motivo)
         {
             ValidarPermiso("Almacen");
@@ -734,6 +814,7 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para registrar el pago mediante SQL Server, que valida el saldo pendiente.
+        //Exige un importe positivo antes de enviar el pago al procedimiento de SQL Server.
         public void RegistrarPago(int ordenId, decimal importe)
         {
             ValidarPermiso("Recepcion");
@@ -782,6 +863,8 @@ namespace Proyecto_4_parcial.Negocio
         }
 
         //Metodo para obtener el mecánico relacionado con el usuario que inició sesión.
+        //Obtiene la ficha relacionada con la cuenta conectada para mostrar únicamente el trabajo de ese
+        //mecánico.
         public Mecanico ObtenerMiMecanico()
         {
             ValidarPermiso("Mecanico");

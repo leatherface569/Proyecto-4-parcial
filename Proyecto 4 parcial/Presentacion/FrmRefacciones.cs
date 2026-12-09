@@ -7,6 +7,8 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         //Constructor del formulario que inicializa los controles.
+        //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
+        //la ventana.
         public FrmRefacciones()
         {
             InitializeComponent();
@@ -41,6 +43,8 @@ namespace Proyecto_4_parcial.Presentacion
 
         private int idSeleccionado;
         //Constructor del formulario que recibe el servicio de negocio.
+        //Recibe la misma instancia de negocio para conservar el usuario y sus permisos al trabajar en este
+        //formulario.
         public FrmRefacciones(TallerServicio servicio) : this()
         {
             negocio = servicio;
@@ -49,6 +53,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para validar y guardar los datos capturados.
+        //Obtiene los valores capturados y llama a la capa de negocio; los catch muestran el problema si no
+        //se completa la operación.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
@@ -60,11 +66,11 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtMarca, "Escribe la marca.");
             decimal compra, venta;
             int minimo;
-            if (!decimal.TryParse(txtCompra.Text, out compra) || compra < 0)
+            if (decimal.TryParse(txtCompra.Text, out compra) == false || compra < 0)
                 errorProvider1.SetError(txtCompra, "Escribe un precio válido.");
-            if (!decimal.TryParse(txtVenta.Text, out venta) || venta < 0)
+            if (decimal.TryParse(txtVenta.Text, out venta) == false || venta < 0)
                 errorProvider1.SetError(txtVenta, "Escribe un precio válido.");
-            if (!int.TryParse(txtMinimo.Text, out minimo) || minimo < 0)
+            if (int.TryParse(txtMinimo.Text, out minimo) == false || minimo < 0)
                 errorProvider1.SetError(txtMinimo, "Escribe un mínimo válido.");
             if (errorProvider1.HasErrors)
                 return;
@@ -99,6 +105,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para consultar los registros y mostrarlos en la tabla.
+        //Limpia los resultados anteriores y agrega a la tabla los registros que devuelve la capa de
+        //negocio.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
             try
@@ -112,7 +120,7 @@ namespace Proyecto_4_parcial.Presentacion
                         estado = "Stock bajo";
                     }
 
-                    if (!chkBajo.Checked || refaccion.Stock <= refaccion.StockMinimo)
+                    if (chkBajo.Checked == false || refaccion.Stock <= refaccion.StockMinimo)
                     {
                         dgvDatos.Rows.Add(refaccion.Id, refaccion.Nombre, refaccion.Marca, refaccion.CategoriaId, refaccion.PrecioCompra, refaccion.PrecioVenta, refaccion.Stock, refaccion.StockMinimo, estado, refaccion.ValorInventario);
                     }
@@ -133,6 +141,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para registrar la entrada o salida de la refacción seleccionada.
+        //Lee la refacción, cantidad y motivo; negocio solicita a SQL Server registrar el movimiento y
+        //actualizar el stock.
         private void btnMovimiento_Click(object sender, EventArgs e)
         {
             try
@@ -161,6 +171,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para asignar el registro seleccionado a la orden indicada.
+        //Utiliza el Id de una orden ya guardada, el mecánico seleccionado y su actividad para registrar la
+        //asignación.
         private void btnAsignar_Click(object sender, EventArgs e)
         {
             try
@@ -210,6 +222,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
+        //Lee el Id de la fila seleccionada y carga sus datos para consultarlos o modificarlos sin crear
+        //otro registro.
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -247,6 +261,8 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para limpiar la captura y quitar la selección actual.
+        //Restablece la captura para comenzar otro registro; este botón no elimina filas de la base de
+        //datos.
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             idSeleccionado = 0;
@@ -262,6 +278,7 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         //Boton para cerrar el formulario.
+        //Cierra esta ventana y permite continuar utilizando el formulario principal.
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();
