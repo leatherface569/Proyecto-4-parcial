@@ -9,6 +9,7 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
+        private bool datosCargados = false;
         private bool soloDelMecanico = true;
         //Constructor del formulario que inicializa los controles.
         //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
@@ -16,6 +17,15 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmMecanicos()
         {
             InitializeComponent();
+            new LimiteTexto(txtEspecialidad);
+            new LimiteTexto(txtNombre);
+            new LimiteTexto(txtBuscar);
+            new LimiteTexto(txtActividad);
+
+            new LimiteTexto(txtTelefono, 9999999999m, 0);
+            new LimiteTexto(txtOrden, int.MaxValue, 0);
+
+            Shown += MostrarAlAbrir;
             dgvDatos.Columns.Add("Id", "Id");
             dgvDatos.Columns.Add("Nombre", "Nombre");
             dgvDatos.Columns.Add("Telefono", "Telefono");
@@ -83,6 +93,9 @@ namespace Proyecto_4_parcial.Presentacion
         //negocio.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
+            if (sender == btnMostrar)
+                txtBuscar.Clear();
+
             try
             {
                 dgvDatos.Rows.Clear();
@@ -97,6 +110,8 @@ namespace Proyecto_4_parcial.Presentacion
                     AgregarFila(registro, cargas);
                 }
                 dgvDatos.ClearSelection();
+                datosCargados = true;
+                FiltrarDatos();
             }
             catch (FormatException)
             {
@@ -112,30 +127,11 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
-        //Boton para buscar el registro y mostrar el resultado en la tabla.
-        //Lee el criterio de búsqueda y muestra el resultado; los catch explican los errores para que se
-        //pueda corregir la captura.
+        //Boton para aplicar el texto de búsqueda a todas las columnas de la tabla.
+        //El mismo filtro se ejecuta al escribir y no necesita convertir el texto en un Id.
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            dgvDatos.Rows.Clear();
-            try
-            {
-                int id = Convert.ToInt32(txtBuscar.Text);
-                Mecanico registro = negocio.ObtenerMecanico(id);
-                AgregarFila(registro, negocio.DisponibilidadMecanicos());
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Escribe un ID válido, solo con números.");
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            txtBuscar_TextChanged(sender, e);
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
@@ -339,10 +335,10 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDatos.Rows.Add(mecanico.Id, mecanico.Nombre, mecanico.Telefono, mecanico.Especialidad, cantidad, disponibilidad);
         }
 
-        //Boton para consultar las órdenes abiertas del mecánico seleccionado.
+        //Metodo para actualizar las órdenes del mecánico seleccionado.
         //Muestra las órdenes pendientes del mecánico seleccionado para conocer el trabajo que tiene
         //asignado.
-        private void btnCarga_Click(object sender, EventArgs e)
+        private void MostrarTrabajo()
         {
             try
             {
@@ -492,12 +488,57 @@ namespace Proyecto_4_parcial.Presentacion
         {
             if (soloDelMecanico && idSeleccionado > 0)
             {
-                btnCarga_Click(sender, e);
+                MostrarTrabajo();
             }
             else
             {
                 btnMostrarOrdenes_Click(sender, e);
             }
+        }
+
+        //Evento para cargar la tabla al abrir la vista sin necesitar el botón Mostrar.
+        private void MostrarAlAbrir(object sender, EventArgs e)
+        {
+            if (datosCargados == false && dgvDatos.Rows.Count == 0)
+                btnMostrar_Click(sender, e);
+        }
+
+        //Evento para actualizar las coincidencias en cada cambio del texto de búsqueda.
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            if (datosCargados == false)
+            {
+                btnMostrar_Click(sender, e);
+                return;
+            }
+
+            idSeleccionado = 0;
+            txtNombre.Clear();
+            txtTelefono.Clear();
+            txtEspecialidad.Clear();
+            txtOrden.Clear();
+            txtActividad.Clear();
+            dgvCarga.Rows.Clear();
+            lblAsignacion.Text = "Selecciona un mecánico de la tabla.";
+            FiltrarDatos();
+        }
+
+        //Metodo para buscar en todas las columnas sin consultar la base por cada letra.
+        //Al vaciar la búsqueda se vuelven a mostrar las filas; nunca se eliminan registros de la base.
+        private void FiltrarDatos()
+        {
+            string busqueda = txtBuscar.Text.Trim().ToLower();
+            dgvDatos.CurrentCell = null;
+            foreach (DataGridViewRow fila in dgvDatos.Rows)
+            {
+                string datos = "";
+                foreach (DataGridViewCell celda in fila.Cells)
+                    datos += Convert.ToString(celda.FormattedValue) + " ";
+
+                fila.Visible = datos.ToLower().Contains(busqueda);
+            }
+
+            dgvDatos.ClearSelection();
         }
     }
 }

@@ -23,10 +23,10 @@ namespace Proyecto_4_parcial.Data
 
         //Metodo para configurar la conexión con SQL Server.
         //UseSqlServer indica la instancia y la base que utiliza el programa; esta conexión usa la cuenta de
-        //Windows.
+        //Windows. El puerto evita depender de SQL Browser para encontrar la instancia.
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(@"Server=ALDOOO\SQLEXPRESS03;Database=BD_TallerMecanico;Trusted_Connection=true;TrustServerCertificate=true;");
+            optionsBuilder.UseSqlServer(@"Server=ALDOOO\SQLEXPRESS03,1433;Database=BD_TallerMecanico;Trusted_Connection=true;TrustServerCertificate=true;");
         }
 
         //Metodo para configurar las relaciones, llaves y tipos de datos de las tablas.

@@ -50,7 +50,6 @@
         {
             components = new System.ComponentModel.Container();
             errorProvider1 = new ErrorProvider(components);
-            errorProvider1.ContainerControl = this;
             lblCantidad = new Label();
             lblNombre = new Label();
             txtNombre = new TextBox();
@@ -81,217 +80,358 @@
             btnAsignar = new Button();
             lblAyuda = new Label();
             dgvDatos = new DataGridView();
-            SuspendLayout();
             lblTituloVista = new Label();
-            lblTituloVista.Name = "lblTituloVista";
-            lblTituloVista.Text = "6.1 Refacciones e inventario";
-            lblTituloVista.Location = new Point(20, 12);
-            lblTituloVista.Size = new Size(1060, 32);
-            lblTituloVista.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTituloVista.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            Controls.Add(lblTituloVista);
             lblPaso1 = new Label();
-            lblPaso1.Name = "lblPaso1";
-            lblPaso1.Text = "1. Registra la refacción y sus precios";
-            lblPaso1.Location = new Point(20, 49);
-            lblPaso1.Size = new Size(1060, 25);
-            lblPaso1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPaso1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            Controls.Add(lblPaso1);
             lblPaso2 = new Label();
-            lblPaso2.Name = "lblPaso2";
-            lblPaso2.Text = "2. Consulta y selecciona la refacción del inventario";
-            lblPaso2.Location = new Point(20, 248);
-            lblPaso2.Size = new Size(1060, 25);
-            lblPaso2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPaso2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            Controls.Add(lblPaso2);
             lblPaso3 = new Label();
-            lblPaso3.Name = "lblPaso3";
-            lblPaso3.Text = "3. Registra una entrada, una salida o un consumo por orden";
-            lblPaso3.Location = new Point(20, 490);
-            lblPaso3.Size = new Size(1060, 25);
-            lblPaso3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPaso3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            Controls.Add(lblPaso3);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDatos).BeginInit();
+            SuspendLayout();
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
+            // lblCantidad
+            // 
+            lblCantidad.Location = new Point(525, 465);
+            lblCantidad.Name = "lblCantidad";
+            lblCantidad.Size = new Size(130, 25);
+            lblCantidad.TabIndex = 20;
+            lblCantidad.Text = "Cantidad:";
+            // 
+            // lblNombre
+            // 
+            lblNombre.Location = new Point(20, 100);
             lblNombre.Name = "lblNombre";
-            lblNombre.Location = new Point(20, 80);
-            lblNombre.Size = new Size(180, 30);
+            lblNombre.Size = new Size(180, 24);
+            lblNombre.TabIndex = 4;
             lblNombre.Text = "Nombre:";
-            Controls.Add(lblNombre);
-            txtNombre.TabIndex = 0;
+            // 
+            // txtNombre
+            // 
+            txtNombre.Location = new Point(20, 127);
+            txtNombre.MaxLength = 100;
             txtNombre.Name = "txtNombre";
-            txtNombre.Location = new Point(20, 105);
-            txtNombre.Size = new Size(250, 30);
-            Controls.Add(txtNombre);
+            txtNombre.Size = new Size(330, 30);
+            txtNombre.TabIndex = 2;
+            // 
+            // lblMarca
+            // 
+            lblMarca.Location = new Point(20, 165);
             lblMarca.Name = "lblMarca";
-            lblMarca.Location = new Point(290, 80);
             lblMarca.Size = new Size(180, 30);
+            lblMarca.TabIndex = 5;
             lblMarca.Text = "Marca:";
-            Controls.Add(lblMarca);
-            txtMarca.TabIndex = 1;
+            // 
+            // txtMarca
+            // 
+            txtMarca.Location = new Point(20, 192);
+            txtMarca.MaxLength = 40;
             txtMarca.Name = "txtMarca";
-            txtMarca.Location = new Point(290, 105);
-            txtMarca.Size = new Size(200, 30);
-            Controls.Add(txtMarca);
+            txtMarca.Size = new Size(330, 30);
+            txtMarca.TabIndex = 3;
+            // 
+            // lblCategoria
+            // 
+            lblCategoria.Location = new Point(20, 230);
             lblCategoria.Name = "lblCategoria";
-            lblCategoria.Location = new Point(510, 80);
             lblCategoria.Size = new Size(180, 30);
+            lblCategoria.TabIndex = 6;
             lblCategoria.Text = "Categoría:";
-            Controls.Add(lblCategoria);
-            cmbCategoria.TabIndex = 2;
-            cmbCategoria.Name = "cmbCategoria";
-            cmbCategoria.Location = new Point(510, 105);
-            cmbCategoria.Size = new Size(270, 30);
+            // 
+            // cmbCategoria
+            // 
             cmbCategoria.DropDownStyle = ComboBoxStyle.DropDownList;
-            Controls.Add(cmbCategoria);
+            cmbCategoria.Location = new Point(20, 257);
+            cmbCategoria.Name = "cmbCategoria";
+            cmbCategoria.Size = new Size(330, 31);
+            cmbCategoria.TabIndex = 4;
+            // 
+            // lblCompra
+            // 
+            lblCompra.Location = new Point(20, 295);
             lblCompra.Name = "lblCompra";
-            lblCompra.Location = new Point(20, 140);
-            lblCompra.Size = new Size(180, 30);
+            lblCompra.Size = new Size(155, 30);
+            lblCompra.TabIndex = 7;
             lblCompra.Text = "Precio de compra:";
-            Controls.Add(lblCompra);
-            txtCompra.TabIndex = 3;
+            // 
+            // txtCompra
+            // 
+            txtCompra.Location = new Point(20, 322);
+            txtCompra.MaxLength = 11;
             txtCompra.Name = "txtCompra";
-            txtCompra.Location = new Point(20, 165);
-            txtCompra.Size = new Size(170, 30);
-            Controls.Add(txtCompra);
+            txtCompra.Size = new Size(155, 30);
+            txtCompra.TabIndex = 5;
+            // 
+            // lblVenta
+            // 
+            lblVenta.Location = new Point(195, 295);
             lblVenta.Name = "lblVenta";
-            lblVenta.Location = new Point(210, 140);
-            lblVenta.Size = new Size(180, 30);
+            lblVenta.Size = new Size(169, 30);
+            lblVenta.TabIndex = 8;
             lblVenta.Text = "Precio de venta:";
-            Controls.Add(lblVenta);
-            txtVenta.TabIndex = 4;
+            // 
+            // txtVenta
+            // 
+            txtVenta.Location = new Point(195, 322);
+            txtVenta.MaxLength = 11;
             txtVenta.Name = "txtVenta";
-            txtVenta.Location = new Point(210, 165);
-            txtVenta.Size = new Size(170, 30);
-            Controls.Add(txtVenta);
+            txtVenta.Size = new Size(155, 30);
+            txtVenta.TabIndex = 6;
+            // 
+            // lblMinimo
+            // 
+            lblMinimo.Location = new Point(20, 360);
             lblMinimo.Name = "lblMinimo";
-            lblMinimo.Location = new Point(400, 140);
             lblMinimo.Size = new Size(180, 30);
+            lblMinimo.TabIndex = 9;
             lblMinimo.Text = "Stock mínimo:";
-            Controls.Add(lblMinimo);
-            txtMinimo.TabIndex = 5;
+            // 
+            // txtMinimo
+            // 
+            txtMinimo.Location = new Point(20, 387);
+            txtMinimo.MaxLength = 10;
             txtMinimo.Name = "txtMinimo";
-            txtMinimo.Location = new Point(400, 165);
-            txtMinimo.Size = new Size(140, 30);
-            Controls.Add(txtMinimo);
-            btnGuardar.TabIndex = 6;
+            txtMinimo.Size = new Size(155, 30);
+            txtMinimo.TabIndex = 7;
+            // 
+            // btnGuardar
+            // 
+            btnGuardar.Location = new Point(20, 440);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Location = new Point(20, 208);
-            btnGuardar.Size = new Size(100, 30);
+            btnGuardar.Size = new Size(155, 34);
+            btnGuardar.TabIndex = 8;
             btnGuardar.Text = "Guardar";
             btnGuardar.Click += btnGuardar_Click;
-            Controls.Add(btnGuardar);
-            btnMostrar.TabIndex = 7;
+            // 
+            // btnMostrar
+            // 
+            btnMostrar.Location = new Point(370, 100);
             btnMostrar.Name = "btnMostrar";
-            btnMostrar.Location = new Point(135, 208);
-            btnMostrar.Size = new Size(100, 30);
-            btnMostrar.Text = "Mostrar";
+            btnMostrar.Size = new Size(155, 34);
+            btnMostrar.TabIndex = 0;
+            btnMostrar.Text = "Mostrar todos";
             btnMostrar.Click += btnMostrar_Click;
-            Controls.Add(btnMostrar);
-            btnBorrar.TabIndex = 8;
+            // 
+            // btnBorrar
+            // 
+            btnBorrar.Location = new Point(195, 440);
             btnBorrar.Name = "btnBorrar";
-            btnBorrar.Location = new Point(250, 208);
-            btnBorrar.Size = new Size(100, 30);
-            btnBorrar.Text = "Borrar";
+            btnBorrar.Size = new Size(155, 34);
+            btnBorrar.TabIndex = 9;
+            btnBorrar.Text = "Borrar captura";
             btnBorrar.Click += btnBorrar_Click;
-            Controls.Add(btnBorrar);
-            btnDarDeBaja.TabIndex = 9;
+            // 
+            // btnDarDeBaja
+            // 
+            btnDarDeBaja.Location = new Point(20, 485);
             btnDarDeBaja.Name = "btnDarDeBaja";
-            btnDarDeBaja.Location = new Point(365, 208);
-            btnDarDeBaja.Size = new Size(120, 30);
+            btnDarDeBaja.Size = new Size(155, 34);
+            btnDarDeBaja.TabIndex = 10;
             btnDarDeBaja.Text = "Dar de baja";
             btnDarDeBaja.Click += btnDarDeBaja_Click;
-            Controls.Add(btnDarDeBaja);
-            chkBajo.TabIndex = 10;
+            // 
+            // chkBajo
+            // 
+            chkBajo.Location = new Point(550, 100);
             chkBajo.Name = "chkBajo";
-            chkBajo.Location = new Point(510, 208);
-            chkBajo.Size = new Size(200, 30);
+            chkBajo.Size = new Size(240, 30);
+            chkBajo.TabIndex = 1;
             chkBajo.Text = "Solo stock bajo";
-            Controls.Add(chkBajo);
-            btnCerrar.TabIndex = 11;
+            // 
+            // btnCerrar
+            // 
+            btnCerrar.Location = new Point(195, 485);
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Location = new Point(730, 208);
-            btnCerrar.Size = new Size(100, 30);
+            btnCerrar.Size = new Size(155, 34);
+            btnCerrar.TabIndex = 11;
             btnCerrar.Text = "Cerrar";
             btnCerrar.Click += btnCerrar_Click;
-            Controls.Add(btnCerrar);
+            // 
+            // lblMovimiento
+            // 
+            lblMovimiento.Location = new Point(370, 465);
             lblMovimiento.Name = "lblMovimiento";
-            lblMovimiento.Location = new Point(20, 519);
-            lblMovimiento.Size = new Size(600, 30);
-            lblMovimiento.Text = "Movimiento de la refacción seleccionada:";
-            Controls.Add(lblMovimiento);
-            cmbMovimiento.TabIndex = 13;
-            cmbMovimiento.Name = "cmbMovimiento";
-            cmbMovimiento.Location = new Point(20, 551);
-            cmbMovimiento.Size = new Size(120, 30);
+            lblMovimiento.Size = new Size(155, 25);
+            lblMovimiento.TabIndex = 12;
+            lblMovimiento.Text = "Movimiento:";
+            // 
+            // cmbMovimiento
+            // 
             cmbMovimiento.DropDownStyle = ComboBoxStyle.DropDownList;
-            Controls.Add(cmbMovimiento);
-            txtCantidad.TabIndex = 14;
+            cmbMovimiento.Location = new Point(370, 492);
+            cmbMovimiento.Name = "cmbMovimiento";
+            cmbMovimiento.Size = new Size(130, 31);
+            cmbMovimiento.TabIndex = 12;
+            // 
+            // txtCantidad
+            // 
+            txtCantidad.Location = new Point(525, 492);
+            txtCantidad.MaxLength = 10;
             txtCantidad.Name = "txtCantidad";
-            txtCantidad.Location = new Point(240, 551);
-            txtCantidad.Size = new Size(80, 30);
-            Controls.Add(txtCantidad);
+            txtCantidad.Size = new Size(100, 30);
+            txtCantidad.TabIndex = 13;
+            // 
+            // lblMotivo
+            // 
+            lblMotivo.Location = new Point(370, 535);
             lblMotivo.Name = "lblMotivo";
-            lblMotivo.Location = new Point(335, 553);
-            lblMotivo.Size = new Size(70, 30);
+            lblMotivo.Size = new Size(710, 25);
+            lblMotivo.TabIndex = 14;
             lblMotivo.Text = "Motivo:";
-            Controls.Add(lblMotivo);
-            txtMotivo.TabIndex = 15;
+            // 
+            // txtMotivo
+            // 
+            txtMotivo.Location = new Point(370, 562);
+            txtMotivo.MaxLength = 200;
             txtMotivo.Name = "txtMotivo";
-            txtMotivo.Location = new Point(410, 551);
-            txtMotivo.Size = new Size(240, 30);
-            Controls.Add(txtMotivo);
-            btnMovimiento.TabIndex = 12;
+            txtMotivo.Size = new Size(710, 30);
+            txtMotivo.TabIndex = 14;
+            // 
+            // btnMovimiento
+            // 
+            btnMovimiento.Location = new Point(370, 610);
             btnMovimiento.Name = "btnMovimiento";
-            btnMovimiento.Location = new Point(670, 548);
-            btnMovimiento.Size = new Size(190, 30);
+            btnMovimiento.Size = new Size(205, 34);
+            btnMovimiento.TabIndex = 15;
             btnMovimiento.Text = "Registrar movimiento";
             btnMovimiento.Click += btnMovimiento_Click;
-            Controls.Add(btnMovimiento);
+            // 
+            // lblOrden
+            // 
+            lblOrden.Location = new Point(600, 610);
             lblOrden.Name = "lblOrden";
-            lblOrden.Location = new Point(20, 601);
-            lblOrden.Size = new Size(170, 30);
-            lblOrden.Text = "Asignar a orden ID:";
-            Controls.Add(lblOrden);
-            txtOrden.TabIndex = 17;
+            lblOrden.Size = new Size(165, 30);
+            lblOrden.TabIndex = 16;
+            lblOrden.Text = "O agregar a orden ID:";
+            // 
+            // txtOrden
+            // 
+            txtOrden.Location = new Point(770, 610);
+            txtOrden.MaxLength = 10;
             txtOrden.Name = "txtOrden";
-            txtOrden.Location = new Point(200, 598);
             txtOrden.Size = new Size(90, 30);
-            Controls.Add(txtOrden);
-            btnAsignar.TabIndex = 16;
+            txtOrden.TabIndex = 16;
+            // 
+            // btnAsignar
+            // 
+            btnAsignar.Location = new Point(870, 610);
             btnAsignar.Name = "btnAsignar";
-            btnAsignar.Location = new Point(310, 596);
-            btnAsignar.Size = new Size(170, 30);
+            btnAsignar.Size = new Size(210, 34);
+            btnAsignar.TabIndex = 17;
             btnAsignar.Text = "Agregar a orden";
             btnAsignar.Click += btnAsignar_Click;
-            Controls.Add(btnAsignar);
+            // 
+            // lblAyuda
+            // 
+            lblAyuda.Location = new Point(370, 653);
             lblAyuda.Name = "lblAyuda";
-            lblAyuda.Location = new Point(20, 643);
-            lblAyuda.Size = new Size(1050, 30);
-            lblAyuda.Text = "Escribe cantidad y selecciona una refacción en la tabla. El stock se modifica mediante movimientos.";
-            Controls.Add(lblAyuda);
-            dgvDatos.Name = "dgvDatos";
-            dgvDatos.Location = new Point(20, 282);
-            dgvDatos.Size = new Size(1060, 190);
-            dgvDatos.ReadOnly = true;
+            lblAyuda.Size = new Size(710, 38);
+            lblAyuda.TabIndex = 18;
+            lblAyuda.Text = "Usa la cantidad indicada para el movimiento o para agregar la refacción a una orden.";
+            // 
+            // dgvDatos
+            // 
             dgvDatos.AllowUserToAddRows = false;
             dgvDatos.AllowUserToDeleteRows = false;
-            dgvDatos.MultiSelect = false;
-            dgvDatos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvDatos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDatos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            Controls.Add(dgvDatos);
+            dgvDatos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            dgvDatos.ColumnHeadersHeight = 29;
+            dgvDatos.Location = new Point(370, 145);
+            dgvDatos.MultiSelect = false;
+            dgvDatos.Name = "dgvDatos";
+            dgvDatos.ReadOnly = true;
+            dgvDatos.RowHeadersWidth = 51;
+            dgvDatos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvDatos.Size = new Size(710, 250);
+            dgvDatos.TabIndex = 19;
+            // 
+            // lblTituloVista
+            // 
+            lblTituloVista.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTituloVista.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTituloVista.Location = new Point(20, 12);
+            lblTituloVista.Name = "lblTituloVista";
+            lblTituloVista.Size = new Size(1060, 32);
+            lblTituloVista.TabIndex = 0;
+            lblTituloVista.Text = "6.1 Refacciones e inventario";
+            // 
+            // lblPaso1
+            // 
+            lblPaso1.AutoSize = true;
+            lblPaso1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPaso1.Location = new Point(20, 60);
+            lblPaso1.Name = "lblPaso1";
+            lblPaso1.Size = new Size(193, 23);
+            lblPaso1.TabIndex = 1;
+            lblPaso1.Text = "1. Registra la refacción";
+            // 
+            // lblPaso2
+            // 
+            lblPaso2.AutoSize = true;
+            lblPaso2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPaso2.Location = new Point(370, 60);
+            lblPaso2.Name = "lblPaso2";
+            lblPaso2.Size = new Size(306, 23);
+            lblPaso2.TabIndex = 2;
+            lblPaso2.Text = "2. Muestra y selecciona una refacción";
+            // 
+            // lblPaso3
+            // 
+            lblPaso3.AutoSize = true;
+            lblPaso3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPaso3.Location = new Point(370, 425);
+            lblPaso3.Name = "lblPaso3";
+            lblPaso3.Size = new Size(444, 23);
+            lblPaso3.TabIndex = 3;
+            lblPaso3.Text = "3. Registra el movimiento de la refacción seleccionada";
+            // 
+            // FrmRefacciones
+            // 
+            AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
-            lblCantidad.Name = "lblCantidad";
-            lblCantidad.Text = "Cantidad:";
-            lblCantidad.Location = new Point(155, 553);
-            lblCantidad.Size = new Size(80, 25);
+            AutoScroll = true;
+            ClientSize = new Size(1100, 700);
+            Controls.Add(lblTituloVista);
+            Controls.Add(lblPaso1);
+            Controls.Add(lblPaso2);
+            Controls.Add(lblPaso3);
+            Controls.Add(lblNombre);
+            Controls.Add(txtNombre);
+            Controls.Add(lblMarca);
+            Controls.Add(txtMarca);
+            Controls.Add(lblCategoria);
+            Controls.Add(cmbCategoria);
+            Controls.Add(lblCompra);
+            Controls.Add(txtCompra);
+            Controls.Add(lblVenta);
+            Controls.Add(txtVenta);
+            Controls.Add(lblMinimo);
+            Controls.Add(txtMinimo);
+            Controls.Add(btnGuardar);
+            Controls.Add(btnMostrar);
+            Controls.Add(btnBorrar);
+            Controls.Add(btnDarDeBaja);
+            Controls.Add(chkBajo);
+            Controls.Add(btnCerrar);
+            Controls.Add(lblMovimiento);
+            Controls.Add(cmbMovimiento);
+            Controls.Add(txtCantidad);
+            Controls.Add(lblMotivo);
+            Controls.Add(txtMotivo);
+            Controls.Add(btnMovimiento);
+            Controls.Add(lblOrden);
+            Controls.Add(txtOrden);
+            Controls.Add(btnAsignar);
+            Controls.Add(lblAyuda);
+            Controls.Add(dgvDatos);
             Controls.Add(lblCantidad);
             Font = new Font("Segoe UI", 10F);
-            ClientSize = new Size(1100, 700);
             Name = "FrmRefacciones";
             Text = "6.1 Refacciones e inventario";
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDatos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

@@ -15,6 +15,12 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmOrdenes()
         {
             InitializeComponent();
+            new LimiteTexto(txtDescripcion);
+            new LimiteTexto(txtDiagnostico);
+
+            new LimiteTexto(txtKilometraje, int.MaxValue, 0);
+            new LimiteTexto(txtCantidad, int.MaxValue, 0);
+
             dgvDetalle.Columns.Add("ServicioId", "Id servicio");
             dgvDetalle.Columns.Add("Nombre", "Servicio");
             dgvDetalle.Columns.Add("Cantidad", "Cantidad");

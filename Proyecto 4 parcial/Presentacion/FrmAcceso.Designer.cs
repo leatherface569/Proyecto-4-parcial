@@ -43,6 +43,7 @@
             lblTituloVista.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Controls.Add(lblTituloVista);
             lblPaso1 = new Label();
+            lblPaso1.AutoSize = true;
             lblPaso1.Name = "lblPaso1";
             lblPaso1.Text = "2. Inicia sesión para entrar al sistema";
             lblPaso1.Location = new Point(20, 235);
@@ -75,6 +76,7 @@
             // 
             txtUsuario.Location = new Point(25, 123);
             txtUsuario.Name = "txtUsuario";
+            txtUsuario.MaxLength = 50;
             txtUsuario.Size = new Size(350, 30);
             txtUsuario.TabIndex = 0;
             // 
@@ -90,6 +92,7 @@
             // 
             txtClave.Location = new Point(25, 193);
             txtClave.Name = "txtClave";
+            txtClave.MaxLength = 128;
             txtClave.Size = new Size(350, 30);
             txtClave.TabIndex = 1;
             // 

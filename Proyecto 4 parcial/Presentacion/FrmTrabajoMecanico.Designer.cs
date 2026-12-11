@@ -11,7 +11,6 @@
         private ErrorProvider errorProvider1;
         private Label lblMecanico;
         private ComboBox cmbMecanico;
-        private Button btnMostrar;
         private Button btnCerrar;
         private Label lblOrden;
         private Label lblDiagnostico;
@@ -36,7 +35,6 @@
             errorProvider1.ContainerControl = this;
             lblMecanico = new Label();
             cmbMecanico = new ComboBox();
-            btnMostrar = new Button();
             btnCerrar = new Button();
             lblOrden = new Label();
             lblDiagnostico = new Label();
@@ -58,33 +56,37 @@
             lblTituloVista.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Controls.Add(lblTituloVista);
             lblPaso1 = new Label();
+            lblPaso1.AutoSize = true;
             lblPaso1.Name = "lblPaso1";
-            lblPaso1.Text = "1. Selecciona el mecánico y consulta sus órdenes asignadas";
-            lblPaso1.Location = new Point(20, 49);
-            lblPaso1.Size = new Size(1060, 25);
+            lblPaso1.Text = "1. Selecciona al mecánico";
+            lblPaso1.Location = new Point(20, 60);
+            lblPaso1.Size = new Size(330, 40);
             lblPaso1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPaso1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblPaso1.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             Controls.Add(lblPaso1);
             lblPaso2 = new Label();
+            lblPaso2.AutoSize = true;
             lblPaso2.Name = "lblPaso2";
-            lblPaso2.Text = "2. Selecciona la orden en la que vas a trabajar";
-            lblPaso2.Location = new Point(20, 129);
-            lblPaso2.Size = new Size(1060, 25);
+            lblPaso2.Text = "2. Selecciona una orden asignada";
+            lblPaso2.Location = new Point(370, 60);
+            lblPaso2.Size = new Size(710, 28);
             lblPaso2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPaso2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblPaso2.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             Controls.Add(lblPaso2);
             lblPaso3 = new Label();
+            lblPaso3.AutoSize = true;
             lblPaso3.Name = "lblPaso3";
-            lblPaso3.Text = "3. Registra el diagnóstico, las horas y la actividad realizada";
-            lblPaso3.Location = new Point(20, 436);
-            lblPaso3.Size = new Size(1060, 25);
+            lblPaso3.Text = "3. Registra el trabajo realizado";
+            lblPaso3.Location = new Point(20, 310);
+            lblPaso3.Size = new Size(330, 45);
             lblPaso3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPaso3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblPaso3.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             Controls.Add(lblPaso3);
             // 
             // lblMecanico
             // 
-            lblMecanico.Location = new Point(20, 85);
+            lblMecanico.Location = new Point(20, 100);
+            lblMecanico.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             lblMecanico.Name = "lblMecanico";
             lblMecanico.Size = new Size(94, 30);
             lblMecanico.TabIndex = 0;
@@ -93,40 +95,37 @@
             // cmbMecanico
             // 
             cmbMecanico.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbMecanico.Location = new Point(120, 82);
+            cmbMecanico.Location = new Point(20, 130);
+            cmbMecanico.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             cmbMecanico.Name = "cmbMecanico";
-            cmbMecanico.Size = new Size(300, 31);
-            cmbMecanico.TabIndex = 2;
+            cmbMecanico.Size = new Size(330, 30);
+            cmbMecanico.TabIndex = 0;
             // 
-            // btnMostrar
             // 
-            btnMostrar.Location = new Point(440, 80);
-            btnMostrar.Name = "btnMostrar";
-            btnMostrar.Size = new Size(180, 30);
-            btnMostrar.TabIndex = 0;
-            btnMostrar.Text = "Mostrar asignadas";
-            btnMostrar.Click += btnMostrar_Click;
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(640, 80);
+            btnCerrar.Location = new Point(20, 180);
+            btnCerrar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(100, 30);
-            btnCerrar.TabIndex = 1;
+            btnCerrar.Size = new Size(330, 34);
+            btnCerrar.TabIndex = 2;
             btnCerrar.Text = "Cerrar";
             btnCerrar.Click += btnCerrar_Click;
             // 
             // lblOrden
             // 
-            lblOrden.Location = new Point(20, 395);
+            lblOrden.Location = new Point(370, 625);
+            lblOrden.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             lblOrden.Name = "lblOrden";
-            lblOrden.Size = new Size(1000, 30);
+            lblOrden.Size = new Size(710, 35);
             lblOrden.TabIndex = 4;
             lblOrden.Text = "Selecciona una orden de la tabla.";
             // 
             // lblDiagnostico
             // 
-            lblDiagnostico.Location = new Point(20, 475);
+            lblDiagnostico.Location = new Point(20, 370);
+            lblDiagnostico.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             lblDiagnostico.Name = "lblDiagnostico";
             lblDiagnostico.Size = new Size(180, 30);
             lblDiagnostico.TabIndex = 5;
@@ -134,14 +133,17 @@
             // 
             // txtDiagnostico
             // 
-            txtDiagnostico.Location = new Point(20, 505);
+            txtDiagnostico.Location = new Point(20, 397);
+            txtDiagnostico.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             txtDiagnostico.Name = "txtDiagnostico";
-            txtDiagnostico.Size = new Size(620, 30);
+            txtDiagnostico.MaxLength = 200;
+            txtDiagnostico.Size = new Size(330, 28);
             txtDiagnostico.TabIndex = 3;
             // 
             // lblHoras
             // 
-            lblHoras.Location = new Point(660, 475);
+            lblHoras.Location = new Point(20, 440);
+            lblHoras.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             lblHoras.Name = "lblHoras";
             lblHoras.Size = new Size(180, 30);
             lblHoras.TabIndex = 7;
@@ -149,14 +151,17 @@
             // 
             // txtHoras
             // 
-            txtHoras.Location = new Point(660, 505);
+            txtHoras.Location = new Point(20, 467);
+            txtHoras.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             txtHoras.Name = "txtHoras";
-            txtHoras.Size = new Size(170, 30);
+            txtHoras.MaxLength = 6;
+            txtHoras.Size = new Size(155, 28);
             txtHoras.TabIndex = 4;
             // 
             // lblActividad
             // 
-            lblActividad.Location = new Point(20, 550);
+            lblActividad.Location = new Point(20, 510);
+            lblActividad.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             lblActividad.Name = "lblActividad";
             lblActividad.Size = new Size(180, 30);
             lblActividad.TabIndex = 9;
@@ -164,17 +169,20 @@
             // 
             // txtActividad
             // 
-            txtActividad.Location = new Point(20, 580);
+            txtActividad.Location = new Point(20, 537);
+            txtActividad.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             txtActividad.Name = "txtActividad";
-            txtActividad.Size = new Size(620, 30);
-            txtActividad.TabIndex = 6;
+            txtActividad.MaxLength = 200;
+            txtActividad.Size = new Size(330, 28);
+            txtActividad.TabIndex = 5;
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(660, 577);
+            btnGuardar.Location = new Point(20, 590);
+            btnGuardar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(170, 30);
-            btnGuardar.TabIndex = 5;
+            btnGuardar.Size = new Size(330, 36);
+            btnGuardar.TabIndex = 6;
             btnGuardar.Text = "Guardar trabajo";
             btnGuardar.Click += btnGuardar_Click;
             // 
@@ -183,15 +191,15 @@
             dgvDatos.AllowUserToAddRows = false;
             dgvDatos.AllowUserToDeleteRows = false;
             dgvDatos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dgvDatos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDatos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
             dgvDatos.ColumnHeadersHeight = 29;
-            dgvDatos.Location = new Point(20, 165);
+            dgvDatos.Location = new Point(370, 105);
             dgvDatos.MultiSelect = false;
             dgvDatos.Name = "dgvDatos";
             dgvDatos.ReadOnly = true;
             dgvDatos.RowHeadersWidth = 51;
             dgvDatos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvDatos.Size = new Size(1060, 215);
+            dgvDatos.Size = new Size(710, 500);
             dgvDatos.TabIndex = 12;
             // 
             // FrmTrabajoMecanico
@@ -201,7 +209,6 @@
             ClientSize = new Size(1100, 700);
             Controls.Add(lblMecanico);
             Controls.Add(cmbMecanico);
-            Controls.Add(btnMostrar);
             Controls.Add(btnCerrar);
             Controls.Add(lblOrden);
             Controls.Add(lblDiagnostico);
@@ -216,6 +223,7 @@
             Name = "FrmTrabajoMecanico";
             Text = "8. Mi trabajo";
             ((System.ComponentModel.ISupportInitialize)dgvDatos).EndInit();
+            AutoScroll = true;
             ResumeLayout(false);
             PerformLayout();
         }

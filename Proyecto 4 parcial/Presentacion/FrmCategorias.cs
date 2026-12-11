@@ -12,6 +12,9 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmCategorias()
         {
             InitializeComponent();
+            new LimiteTexto(txtNombre);
+            new LimiteTexto(txtDescripcion);
+
             txtNombre.MaxLength = 60;
             txtDescripcion.MaxLength = 200;
             dgvDatos.Columns.Add("Id", "ID");

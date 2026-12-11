@@ -12,6 +12,16 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmRefacciones()
         {
             InitializeComponent();
+            new LimiteTexto(txtNombre);
+            new LimiteTexto(txtMarca);
+            new LimiteTexto(txtMotivo);
+
+            new LimiteTexto(txtCompra, 99999999.99m, 2);
+            new LimiteTexto(txtVenta, 99999999.99m, 2);
+            new LimiteTexto(txtMinimo, int.MaxValue, 0);
+            new LimiteTexto(txtCantidad, int.MaxValue, 0);
+            new LimiteTexto(txtOrden, int.MaxValue, 0);
+
             cmbMovimiento.Items.Add("Entrada");
             cmbMovimiento.Items.Add("Salida");
             cmbMovimiento.SelectedIndex = 0;

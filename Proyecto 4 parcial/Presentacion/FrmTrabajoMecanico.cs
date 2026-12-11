@@ -12,6 +12,11 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmTrabajoMecanico()
         {
             InitializeComponent();
+            new LimiteTexto(txtDiagnostico);
+            new LimiteTexto(txtActividad);
+
+            new LimiteTexto(txtHoras, 999.99m, 2);
+
             txtDiagnostico.MaxLength = 200;
             txtActividad.MaxLength = 200;
             dgvDatos.Columns.Add("Id", "Orden");
@@ -24,10 +29,12 @@ namespace Proyecto_4_parcial.Presentacion
         }
 
         private int ordenSeleccionada;
-        //Evento para limpiar la orden anterior cuando se cambia de mecánico.
+        //Evento para mostrar las órdenes del mecánico elegido y limpiar la selección anterior.
         private void cmbMecanico_SelectedIndexChanged(object sender, EventArgs e)
         {
             LimpiarSeleccion();
+            if (cmbMecanico.SelectedIndex >= 0)
+                MostrarOrdenes();
         }
 
         //Metodo para limpiar la orden y los datos del trabajo anterior.
@@ -65,10 +72,10 @@ namespace Proyecto_4_parcial.Presentacion
                 cmbMecanico.SelectedIndex = 0;
         }
 
-        //Boton para consultar los registros y mostrarlos en la tabla.
+        //Metodo para consultar las órdenes del mecánico y mostrarlas en la tabla.
         //Limpia los resultados anteriores y agrega a la tabla los registros que devuelve la capa de
         //negocio.
-        private void btnMostrar_Click(object sender, EventArgs e)
+        private void MostrarOrdenes()
         {
             try
             {
@@ -111,7 +118,7 @@ namespace Proyecto_4_parcial.Presentacion
                 errorProvider1.SetError(txtActividad, "Escribe la actividad.");
             decimal horas;
             if (decimal.TryParse(txtHoras.Text, out horas) == false || horas < 0 || horas > 9999)
-                errorProvider1.SetError(txtHoras, "Escribe horas entre 0 y 9999.");
+                errorProvider1.SetError(txtHoras, "Escribe horas entre 0 y 999.99.");
             if (errorProvider1.HasErrors)
                 return;
             try
@@ -119,7 +126,7 @@ namespace Proyecto_4_parcial.Presentacion
                 Mecanico mecanico = (Mecanico)cmbMecanico.SelectedItem;
                 negocio.GuardarTrabajo(ordenSeleccionada, mecanico.Id, txtDiagnostico.Text, horas, txtActividad.Text);
                 MessageBox.Show("Trabajo guardado.");
-                btnMostrar_Click(sender, e);
+                MostrarOrdenes();
             }
             catch (FormatException)
             {

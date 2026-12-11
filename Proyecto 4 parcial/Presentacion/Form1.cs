@@ -233,6 +233,7 @@ namespace Proyecto_4_parcial
             negocio = servicio;
             string perfil = negocio.UsuarioActual.Perfil;
             bool administrador = perfil == "Administrador";
+            crearUsuarioMenu.Visible = administrador;
             bool recepcion = administrador || perfil == "Recepcion";
             clientesMenu.Enabled = recepcion;
             vehiculosMenu.Enabled = recepcion;
@@ -382,6 +383,33 @@ namespace Proyecto_4_parcial
             catch (Exception ex)
             {
                 MessageBox.Show(ex.GetBaseException().Message);
+            }
+        }
+
+        //Evento para abrir la captura de una cuenta nueva con los permisos del administrador.
+        private void crearUsuarioMenu_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                negocio.ValidarPermiso("Administrador");
+                foreach (Form abierto in MdiChildren)
+                {
+                    if (abierto is FrmCrearUsuario)
+                    {
+                        abierto.Activate();
+                        return;
+                    }
+
+                    abierto.Close();
+                }
+
+                FrmCrearUsuario formulario = new FrmCrearUsuario(negocio);
+                formulario.MdiParent = this;
+                formulario.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
 

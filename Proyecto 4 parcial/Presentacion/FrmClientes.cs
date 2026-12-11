@@ -9,12 +9,22 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
+        private bool datosCargados = false;
         //Constructor del formulario que inicializa los controles.
         //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
         //la ventana.
         public FrmClientes()
         {
             InitializeComponent();
+            new LimiteTexto(txtDireccion);
+            new LimiteTexto(txtApellidos);
+            new LimiteTexto(txtCorreo);
+            new LimiteTexto(txtNombre);
+            new LimiteTexto(txtBuscar);
+
+            new LimiteTexto(txtTelefono, 9999999999m, 0);
+
+            Shown += MostrarAlAbrir;
             dgvDatos.Columns.Add("Id", "Id");
             dgvDatos.Columns.Add("Nombre", "Nombre");
             dgvDatos.Columns.Add("Telefono", "Teléfono");
@@ -75,6 +85,9 @@ namespace Proyecto_4_parcial.Presentacion
         //negocio.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
+            if (sender == btnMostrar)
+                txtBuscar.Clear();
+
             try
             {
                 dgvDatos.Rows.Clear();
@@ -82,6 +95,8 @@ namespace Proyecto_4_parcial.Presentacion
                 {
                     dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
                 }
+                datosCargados = true;
+                FiltrarDatos();
             }
             catch (FormatException)
             {
@@ -97,29 +112,11 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
-        //Boton para buscar clientes por nombre, teléfono, correo o ID.
-        //Lee el criterio de búsqueda y muestra el resultado; los catch explican los errores para que se
-        //pueda corregir la captura.
+        //Boton para aplicar el texto de búsqueda a todas las columnas de la tabla.
+        //El mismo filtro se ejecuta al escribir y no necesita convertir el texto en un Id.
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            dgvDatos.Rows.Clear();
-            try
-            {
-                foreach (Cliente cliente in negocio.BuscarClientes(txtBuscar.Text))
-                    dgvDatos.Rows.Add(cliente.Id, cliente.Nombre, cliente.Telefono, cliente.Correo, cliente.Apellidos, cliente.Direccion);
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Escribe un ID válido, solo con números.");
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            txtBuscar_TextChanged(sender, e);
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
@@ -348,28 +345,48 @@ namespace Proyecto_4_parcial.Presentacion
             errorProvider1.Clear();
         }
 
-        //Boton para consultar los vehículos y las órdenes del cliente seleccionado.
-        private void btnHistorial_Click(object sender, EventArgs e)
+
+        //Evento para cargar la tabla al abrir la vista sin necesitar el botón Mostrar.
+        private void MostrarAlAbrir(object sender, EventArgs e)
         {
-            try
+            if (datosCargados == false && dgvDatos.Rows.Count == 0)
+                btnMostrar_Click(sender, e);
+        }
+
+        //Evento para actualizar las coincidencias en cada cambio del texto de búsqueda.
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            if (datosCargados == false)
             {
-                negocio.ObtenerCliente(idSeleccionado);
-                FrmHistorialCliente formulario = new FrmHistorialCliente(negocio, idSeleccionado);
-                formulario.MdiParent = MdiParent;
-                formulario.Show();
+                btnMostrar_Click(sender, e);
+                return;
             }
-            catch (FormatException)
+
+            idSeleccionado = 0;
+            txtNombre.Clear();
+            txtApellidos.Clear();
+            txtTelefono.Clear();
+            txtCorreo.Clear();
+            txtDireccion.Clear();
+            FiltrarDatos();
+        }
+
+        //Metodo para buscar en todas las columnas sin consultar la base por cada letra.
+        //Al vaciar la búsqueda se vuelven a mostrar las filas; nunca se eliminan registros de la base.
+        private void FiltrarDatos()
+        {
+            string busqueda = txtBuscar.Text.Trim().ToLower();
+            dgvDatos.CurrentCell = null;
+            foreach (DataGridViewRow fila in dgvDatos.Rows)
             {
-                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
+                string datos = "";
+                foreach (DataGridViewCell celda in fila.Cells)
+                    datos += Convert.ToString(celda.FormattedValue) + " ";
+
+                fila.Visible = datos.ToLower().Contains(busqueda);
             }
-            catch (OverflowException)
-            {
-                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.GetBaseException().Message);
-            }
+
+            dgvDatos.ClearSelection();
         }
     }
 }

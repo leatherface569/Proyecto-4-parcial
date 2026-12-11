@@ -11,6 +11,9 @@ namespace Proyecto_4_parcial.Presentacion
         public FrmAcceso()
         {
             InitializeComponent();
+            new LimiteTexto(txtUsuario);
+            new LimiteTexto(txtClave);
+
             txtClave.UseSystemPasswordChar = true;
             txtUsuario.MaxLength = 50;
             txtClave.MaxLength = 128;

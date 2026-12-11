@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Proyecto_4_parcial.Data;
 using Proyecto_4_parcial.Modelos;
 
@@ -407,7 +408,27 @@ namespace Proyecto_4_parcial.Datos
                         orden.FechaAutorizacion = null;
                     }
 
-                    context.Ordenes.Add(orden);
+                    //El procedimiento crea la orden, el responsable y el estado inicial juntos.
+                    //El selector captura una fecha sin hora; para hoy se utiliza el final del día.
+                    if (orden.FechaEstimadaEntrega.Date == DateTime.Today && orden.FechaEstimadaEntrega < DateTime.Now)
+                    {
+                        orden.FechaEstimadaEntrega = DateTime.Today.AddDays(1).AddSeconds(-1);
+                    }
+                    SqlParameter idOrden = new SqlParameter("@IdOrden", System.Data.SqlDbType.Int);
+                    idOrden.Direction = System.Data.ParameterDirection.Output;
+                    context.Database.ExecuteSqlRaw(
+                        "EXEC dbo.sp_RegistrarOrden @IdVehiculo={0}, @IdMecanico={1}, @Kilometraje={2}, @Falla={3}, @FechaEstimada={4}, @IdOrden={5} OUTPUT",
+                        orden.VehiculoId, orden.MecanicoId, orden.KilometrajeIngreso, orden.Descripcion,
+                        orden.FechaEstimadaEntrega, idOrden);
+                    orden.Id = Convert.ToInt32(idOrden.Value);
+                    OrdenServicio creada = context.Ordenes.First(dato => dato.Id == orden.Id);
+                    creada.Fecha = orden.Fecha;
+                    creada.Diagnostico = orden.Diagnostico;
+                    creada.Autorizada = orden.Autorizada;
+                    creada.FechaAutorizacion = orden.FechaAutorizacion;
+                    creada.Observaciones = orden.Observaciones;
+                    HistorialEstadoOrden inicial = context.HistorialEstados.First(dato => dato.OrdenId == orden.Id);
+                    inicial.UsuarioCambio = usuario;
                 }
                 else
                 {
@@ -439,14 +460,6 @@ namespace Proyecto_4_parcial.Datos
                     context.OrdenServicios.Add(detalle);
                 }
 
-                if (nueva)
-                {
-                    HistorialEstadoOrden historial = new HistorialEstadoOrden();
-                    historial.OrdenId = orden.Id;
-                    historial.EstadoNuevo = "Recibida";
-                    historial.UsuarioCambio = usuario;
-                    context.HistorialEstados.Add(historial);
-                }
 
                 if (context.Asignaciones.Any(a => a.OrdenId == orden.Id && a.MecanicoId == orden.MecanicoId) == false)
                 {

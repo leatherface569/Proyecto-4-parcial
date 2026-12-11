@@ -15,6 +15,7 @@
         private ToolStripMenuItem categoriasMenu;
         private ToolStripMenuItem reportesMenu;
         private ToolStripMenuItem trabajoMenu;
+        private ToolStripMenuItem crearUsuarioMenu;
         private ToolStripMenuItem sesionMenu;
         private void InitializeComponent()
         {
@@ -31,6 +32,7 @@
             categoriasMenu = new ToolStripMenuItem();
             reportesMenu = new ToolStripMenuItem();
             trabajoMenu = new ToolStripMenuItem();
+            crearUsuarioMenu = new ToolStripMenuItem();
             sesionMenu = new ToolStripMenuItem();
             menuPrincipal.SuspendLayout();
             SuspendLayout();
@@ -38,7 +40,7 @@
             // menuPrincipal
             // 
             menuPrincipal.ImageScalingSize = new Size(20, 20);
-            menuPrincipal.Items.AddRange(new ToolStripItem[] { clientesMenu, vehiculosMenu, serviciosMenu, mecanicosMenu, ordenesMenu, inventarioMenu, reportesMenu, trabajoMenu, sesionMenu });
+            menuPrincipal.Items.AddRange(new ToolStripItem[] { clientesMenu, vehiculosMenu, serviciosMenu, mecanicosMenu, ordenesMenu, inventarioMenu, reportesMenu, trabajoMenu, crearUsuarioMenu, sesionMenu });
             menuPrincipal.Location = new Point(0, 0);
             menuPrincipal.Name = "menuPrincipal";
             menuPrincipal.Size = new Size(1200, 28);
@@ -87,6 +89,10 @@
             trabajoMenu.Name = "trabajoMenu";
             trabajoMenu.Text = "8. Mi trabajo";
             trabajoMenu.Click += trabajoMenu_Click;
+            crearUsuarioMenu.Name = "crearUsuarioMenu";
+            crearUsuarioMenu.Text = "9. Crear usuario";
+            crearUsuarioMenu.Visible = false;
+            crearUsuarioMenu.Click += crearUsuarioMenu_Click;
             sesionMenu.Name = "sesionMenu";
             sesionMenu.Text = "Cerrar sesión";
             sesionMenu.Click += sesionMenu_Click;

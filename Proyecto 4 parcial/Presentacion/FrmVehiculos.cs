@@ -9,12 +9,25 @@ namespace Proyecto_4_parcial.Presentacion
     {
         private TallerServicio negocio = new TallerServicio();
         private int idSeleccionado = 0;
+        private bool datosCargados = false;
+        private LimiteTexto limiteCaracteristica;
         //Constructor del formulario que inicializa los controles.
         //InitializeComponent crea los controles; aquí se completan las propiedades necesarias para utilizar
         //la ventana.
         public FrmVehiculos()
         {
             InitializeComponent();
+            new LimiteTexto(txtSerie);
+            new LimiteTexto(txtPlaca);
+            new LimiteTexto(txtMarca);
+            new LimiteTexto(txtModelo);
+            new LimiteTexto(txtBuscar);
+
+            new LimiteTexto(txtAnio, DateTime.Today.Year + 1, 0);
+            new LimiteTexto(txtKilometraje, int.MaxValue, 0);
+            limiteCaracteristica = new LimiteTexto(txtCaracteristica, int.MaxValue, 0);
+
+            Shown += MostrarAlAbrir;
             cmbTipo.Items.Add("Automóvil");
             cmbTipo.Items.Add("Motocicleta");
             cmbTipo.Items.Add("Camioneta");
@@ -94,6 +107,9 @@ namespace Proyecto_4_parcial.Presentacion
         //negocio.
         private void btnMostrar_Click(object sender, EventArgs e)
         {
+            if (sender == btnMostrar)
+                txtBuscar.Clear();
+
             try
             {
                 dgvDatos.Rows.Clear();
@@ -101,6 +117,8 @@ namespace Proyecto_4_parcial.Presentacion
                 {
                     dgvDatos.Rows.Add(vehiculo.Id, vehiculo.ClienteId, vehiculo.Tipo, vehiculo.NumeroSerie, vehiculo.Placa, vehiculo.Marca, vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
                 }
+                datosCargados = true;
+                FiltrarDatos();
             }
             catch (FormatException)
             {
@@ -116,30 +134,11 @@ namespace Proyecto_4_parcial.Presentacion
             }
         }
 
-        //Boton para buscar el registro y mostrar el resultado en la tabla.
-        //Lee el criterio de búsqueda y muestra el resultado; los catch explican los errores para que se
-        //pueda corregir la captura.
+        //Boton para aplicar el texto de búsqueda a todas las columnas de la tabla.
+        //El mismo filtro se ejecuta al escribir y no necesita convertir el texto en un Id.
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            dgvDatos.Rows.Clear();
-            try
-            {
-                int id = Convert.ToInt32(txtBuscar.Text);
-                Vehiculo vehiculo = negocio.ObtenerVehiculo(id);
-                dgvDatos.Rows.Add(vehiculo.Id, vehiculo.ClienteId, vehiculo.Tipo, vehiculo.NumeroSerie, vehiculo.Placa, vehiculo.Marca, vehiculo.Modelo, vehiculo.Anio, vehiculo.Kilometraje, vehiculo.Activo);
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Escribe un ID válido, solo con números.");
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            txtBuscar_TextChanged(sender, e);
         }
 
         //Evento para cargar los datos del registro seleccionado en la tabla.
@@ -222,6 +221,9 @@ namespace Proyecto_4_parcial.Presentacion
         private void cmbTipo_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtCaracteristica.Clear();
+            limiteCaracteristica.Maximo = int.MaxValue;
+            limiteCaracteristica.Minimo = 0;
+            txtCaracteristica.MaxLength = 10;
             switch (cmbTipo.Text)
             {
                 case "Motocicleta":
@@ -231,31 +233,11 @@ namespace Proyecto_4_parcial.Presentacion
                     lblCaracteristica.Text = "Capacidad de carga (kg):";
                     break;
                 default:
-                    lblCaracteristica.Text = "Número de puertas:";
+                    lblCaracteristica.Text = "Número de puertas (2-5):";
+                    limiteCaracteristica.Maximo = 5;
+                    limiteCaracteristica.Minimo = 2;
+                    txtCaracteristica.MaxLength = 1;
                     break;
-            }
-        }
-
-        //Boton para mostrar la revisión del vehículo usando el método de su clase.
-        private void btnRevision_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                Vehiculo vehiculo = negocio.ObtenerVehiculo(idSeleccionado);
-                //Se llama mediante Vehiculo y se ejecuta la revisión de la clase derivada.
-                MessageBox.Show(vehiculo.DescribirRevision(), "Revisión sugerida");
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Revisa los campos numéricos. Escribe un número válido y no dejes el campo vacío.");
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("El número es demasiado grande. Escribe uno dentro del rango permitido.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
             }
         }
 
@@ -530,6 +512,51 @@ namespace Proyecto_4_parcial.Presentacion
             txtAnio.Text = DateTime.Today.Year.ToString();
             txtKilometraje.Text = "0";
             errorProvider1.Clear();
+        }
+
+        //Evento para cargar la tabla al abrir la vista sin necesitar el botón Mostrar.
+        private void MostrarAlAbrir(object sender, EventArgs e)
+        {
+            if (datosCargados == false && dgvDatos.Rows.Count == 0)
+                btnMostrar_Click(sender, e);
+        }
+
+        //Evento para actualizar las coincidencias en cada cambio del texto de búsqueda.
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            if (datosCargados == false)
+            {
+                btnMostrar_Click(sender, e);
+                return;
+            }
+
+            idSeleccionado = 0;
+            txtSerie.Clear();
+            txtPlaca.Clear();
+            txtMarca.Clear();
+            txtModelo.Clear();
+            txtAnio.Clear();
+            txtKilometraje.Clear();
+            txtCaracteristica.Clear();
+            FiltrarDatos();
+        }
+
+        //Metodo para buscar en todas las columnas sin consultar la base por cada letra.
+        //Al vaciar la búsqueda se vuelven a mostrar las filas; nunca se eliminan registros de la base.
+        private void FiltrarDatos()
+        {
+            string busqueda = txtBuscar.Text.Trim().ToLower();
+            dgvDatos.CurrentCell = null;
+            foreach (DataGridViewRow fila in dgvDatos.Rows)
+            {
+                string datos = "";
+                foreach (DataGridViewCell celda in fila.Cells)
+                    datos += Convert.ToString(celda.FormattedValue) + " ";
+
+                fila.Visible = datos.ToLower().Contains(busqueda);
+            }
+
+            dgvDatos.ClearSelection();
         }
     }
 }
