@@ -622,7 +622,22 @@ namespace Proyecto_4_parcial.Negocio
                 throw new EstadoOrdenException("Registra el diagnóstico y la autorización del cliente antes de iniciar la reparación.");
             if (permitido == false)
                 throw new EstadoOrdenException("Selecciona el siguiente estado de la orden o cancela una orden abierta.");
+            if (estado == "Entregada")
+                ValidarPagoCompleto(orden);
+
             datos.CambiarEstadoOrden(id, orden.Estado, estado, usuario.NombreUsuario);
+        }
+
+        //Metodo para impedir la entrega mientras todavía falte dinero por pagar.
+        private void ValidarPagoCompleto(OrdenServicio orden)
+        {
+            decimal pagado = 0;
+            foreach (Pago pago in datos.PagosOrden(orden.Id))
+                pagado += pago.Importe;
+
+            decimal saldo = orden.Total - pagado;
+            if (saldo > 0)
+                throw new EstadoOrdenException("No puedes entregar la orden. Tiene un saldo pendiente de " + saldo.ToString("C2") + ".");
         }
 
         private UsuarioAplicacion usuario;

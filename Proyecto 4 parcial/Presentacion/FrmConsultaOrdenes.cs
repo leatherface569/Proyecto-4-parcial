@@ -204,6 +204,8 @@ namespace Proyecto_4_parcial.Presentacion
             dgvDetalle.Rows.Clear();
             txtPago.Clear();
             lblSaldo.Text = "Selecciona una orden para ver el saldo.";
+            btnPago.Enabled = false;
+            txtPago.Enabled = false;
             cmbEstado.SelectedIndex = -1;
             btnVerCaptura.Enabled = false;
             btnCambiarEstado.Enabled = false;
@@ -286,6 +288,9 @@ namespace Proyecto_4_parcial.Presentacion
                 {
                     saldo = 0;
                 }
+
+                btnPago.Enabled = saldo > 0 && orden.Estado != "Cancelada";
+                txtPago.Enabled = btnPago.Enabled;
 
                 lblSaldo.Text = "Total: " + orden.Total.ToString("C2") + " · Pagado: " + pagado.ToString("C2") + " · Saldo: " + saldo.ToString("C2");
             }
