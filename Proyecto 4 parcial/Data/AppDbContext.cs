@@ -34,11 +34,9 @@ namespace Proyecto_4_parcial.Data
         //vehículos en una sola tabla.
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //El tipo guardado en SQL Server indica qué clase de vehículo debe crear Entity Framework.
             modelBuilder.Entity<Vehiculo>().HasDiscriminator(vehiculo => vehiculo.Tipo).HasValue<Automovil>("Automóvil").HasValue<Motocicleta>("Motocicleta").HasValue<Camioneta>("Camioneta");
             modelBuilder.Entity<AsignacionMecanico>().HasKey(asignacion => new { asignacion.OrdenId, asignacion.MecanicoId });
             modelBuilder.Entity<FilaReporte>().HasNoKey();
-            //Estas tablas tienen triggers; se desactiva OUTPUT para poder guardar con Entity Framework.
             modelBuilder.Entity<Cliente>().ToTable(tabla => tabla.UseSqlOutputClause(false));
             modelBuilder.Entity<OrdenServicio>().ToTable(tabla => tabla.UseSqlOutputClause(false));
             modelBuilder.Entity<Refaccion>().ToTable(tabla => tabla.UseSqlOutputClause(false));
